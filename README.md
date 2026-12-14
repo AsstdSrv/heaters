@@ -1,18 +1,16 @@
 # heate.rs
 
-Plain-English, conversion-focused consumer water heater decision site — combining an interactive near-photoreal 3D cutaway tank, safety thermostat + microscope explorer, live Home Check risk estimator, visual Quote Checker, and honest lead funnel.
+Ultra-simple, 3-screen, conversion-focused water heater decision site — built so a 12-year-old understands it in 2 seconds while staying 100% honest and source-backed.
 
 **Live site (GitHub Pages):** https://asstdsrv.github.io/heaters/
 
-## Highlights
-- **Tap-first hero funnel**: Immediate 3-step lead flow above the fold (`Leaking/no hot water`, `Old/noisy`, `Newer lower-bill`, or `Check a quote`), plus strict email-only report capture.
-- **Interactive 3D water heater**: Still-first WebP paint (`~5 KB`) that lazy-loads real meshopt-compressed `.glb` models (`Gas tank`, `Electric`, `Tankless`, `Heat pump`) with smooth **Age (0–15 yr)** and **Cut it open (0–100%)** sliders, clickable plain-English milestones, and automatic reduced-motion / data-saver still fallback.
-- **Safety thermostat & microscope**: Live `100°F–150°F` slider comparing germ growth (CDC / Wisconsin DHS) and burn times (CPSC), with a one-tap **Add a safe mixer valve** toggle (`140°F` tank / `120°F` faucet) that also tints the 3D tank water.
-- **Live Home Check (`#check`) & Visual Quote Checker (`#quote-check`)**: Never gated behind an email wall; shows honest no-coverage messaging for uncovered ZIPs (try `99501` or any ZIP starting with `5`).
-- **Honesty & sources**: Every statistic links to its official primary source on tap (IBHS, DOE, ENERGY STAR, Ferguson, Federal Register, IRS, CDC, Wisconsin DHS, CPSC). Zero fake urgency, zero pre-ticked consent, plain disclosure that `heate.rs` connects homeowners with independent licensed plumbers and does not install.
+## What makes v2 convert
+- **Screen 1 — 1-Tap Age → Instant Price Reveal + 3-Button 3D Tank**: Visitors tap their tank's age (`Under 6 yrs`, `6–9 yrs`, `10+ years`, `No idea`, or `It's leaking right now`), enter their 5-digit ZIP, and immediately see their ballpark local installed price (`$1,750–$3,100`) alongside a live **Call local pro (2-min estimate)** box and a 1-tap callback/quote form with anti-spam reassurance (*1 local plumber, never shared with 10 companies*). Beside it, a real rotatable WebGL 3D cutaway tank switches cleanly between **Brand new**, **10 years old**, and **About to leak**.
+- **Screen 2 — 3 Plain-English Reasons + 1-Click Safe Hot Water**: Three scannable stat cards (`7 in 10` quit by leaking, `10 years` average life, `1/4 power` with heat-pump units) plus a 1-click toggle comparing a plain `120°F` tank vs. a new tank + safe mixer valve (`140°F` tank / `120°F` faucet).
+- **Screen 3 — Zero-Pressure Call Relief + 1-Line Quote Sanity Check**: Live local-pro call card beside an instant visual `$0–$6,000` quote fairness bar.
+- **Strict honesty built in**: Every stat opens its official source on tap (IBHS, Ferguson, DOE, ENERGY STAR, CDC, CPSC, IRS, Federal Register). Low-risk visitors get a gentle email reminder instead of a hard sell, email-only signups never trigger calls/texts, and uncovered ZIPs (`99501` or any ZIP starting with `5`) hide Call buttons and show an honest no-coverage flow.
 
 ## Run locally
 ```bash
 python3 -m http.server 8080
-# Open http://localhost:8080
 ```

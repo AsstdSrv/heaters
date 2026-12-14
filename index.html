@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>heate.rs — Check Your Water Heater &amp; Get Honest Local Quotes</title>
-  <meta name="description" content="See what happens inside an aging water heater in 3D, check your home's risk in 10 seconds, verify if a plumber quote is fair, and get free local quotes." />
+  <title>heate.rs — Check Your Water Heater &amp; See Your Free Local Price</title>
+  <meta name="description" content="Find out if your water heater is about to leak in 20 seconds, see your local installed price range, and talk to one vetted local plumber with zero spam." />
   <link rel="preload" as="image" href="./stills/gas-tank-50-y10-cut.webp" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -15,15 +15,12 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#top" class="wordmark">heate<span>.</span>rs</a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#safety">Safety</a>
-        <a href="#check">Home Check</a>
-        <a href="#quote-check">Check a quote</a>
-        <a href="#emergency">Emergency</a>
-      </nav>
       <div class="header-cta">
-        <a id="hdr-call" href="tel:+15125550194" class="btn btn-outline btn-sm" onclick="openCallModal(event)">Call (512) 555-0194</a>
-        <button type="button" class="btn btn-primary btn-sm" onclick="focusFunnel()">Get free quotes</button>
+        <a id="hdr-call" href="tel:+15125550194" class="btn btn-outline btn-sm" onclick="openCallModal(event)">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="hdr-call-text">Call (512) 555-0194</span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="focusFunnel()">See my local price</button>
       </div>
     </div>
   </header>
@@ -31,441 +28,203 @@
   <main id="top">
 
     <!-- =================================================================== -->
-    <!-- SECTION 1: HERO — TAP-FIRST CONVERSION + INTERACTIVE 3D TANK        -->
+    <!-- SCREEN 1: HERO — 1-TAP PRICE REVEAL + 3-BUTTON 3D CUTAWAY TANK      -->
     <!-- =================================================================== -->
-    <section class="band band-white" style="border-top:0; padding-top:36px;">
+    <section class="band band-white" style="border-top:0; padding-top:30px;">
       <div class="wrap">
 
-        <!-- EMERGENCY SAFETY BANNER (Auto-shows when leaking/no hot water or Emergency mode) -->
+        <!-- EMERGENCY SHUTOFF BANNER (Shows automatically if leaking or Emergency mode) -->
         <div id="em-banner" hidden class="em-banner" role="region" aria-label="Emergency shutoff steps">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-            <strong style="color:var(--hot); font-size:1.05rem;">Leaking right now? Do these 3 things first:</strong>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <strong style="color:var(--hot); font-size:1.02rem;">Leaking right now? Do these 3 things first:</strong>
             <a id="em-call-btn" href="tel:+15125550194" class="btn btn-primary btn-sm" style="background:var(--hot);" onclick="openCallModal(event)">Call a plumber now</a>
           </div>
           <ol class="em-steps">
-            <li><strong>1. Turn off cold water:</strong> close the shutoff valve on the pipe above the tank.</li>
-            <li><strong>2. Cut the power or gas:</strong> turn the gas dial to OFF, or flip the electric breaker off.</li>
-            <li><strong>3. Stay dry:</strong> keep away from standing water near outlets or extension cords.</li>
+            <li><strong>1. Shut off cold water:</strong> close the valve on the pipe above the tank.</li>
+            <li><strong>2. Cut gas or power:</strong> turn gas dial OFF, or flip the breaker off.</li>
+            <li><strong>3. Stay dry:</strong> keep out of water near wall outlets or cords.</li>
           </ol>
         </div>
 
         <div class="grid-2">
-          <!-- LEFT: Plain Headline + Giant Tap-First Conversion Funnel -->
+          <!-- LEFT: Plain Headline + 1-Tap Instant Price & Quote Card -->
           <div>
-            <h1>Is your water heater about to leak?</h1>
+            <h1>Don’t wait for a $4,000 puddle.</h1>
             <p class="lead">
-              Most tanks quit around <button type="button" class="fact-tap" onclick="openSource('age')">10 years</button>. Almost <button type="button" class="fact-tap" onclick="openSource('leak')">7 out of 10</button> end with water on the floor.
+              Most water heaters quit around <button type="button" class="fact-tap" onclick="openSource('age')">10 years</button>, and <button type="button" class="fact-tap" onclick="openSource('leak')">7 in 10</button> end with water on the floor.
             </p>
 
-            <div id="funnel-box" class="card card-strong" style="margin-top:20px;">
+            <div id="funnel-box" class="card card-strong" style="margin-top:18px;">
               <div id="funnel-content"></div>
             </div>
           </div>
 
-          <!-- RIGHT: Real Interactive Rotatable 3D Tank (Still-first paint -> WebGL .glb) -->
-          <div class="viewer-card" id="heater-3d" data-model-base="./models" data-unit="gas-tank-50" data-age="11" data-cut="78">
-            <div class="stage-badge-row">
-              <div class="unit-pills" role="group" aria-label="Choose water heater type">
-                <button type="button" class="pill-btn active" data-unit-btn="gas-tank-50" onclick="switchUnit('gas-tank-50')">Gas tank</button>
-                <button type="button" class="pill-btn" data-unit-btn="electric-tank-50" onclick="switchUnit('electric-tank-50')">Electric</button>
-                <button type="button" class="pill-btn" data-unit-btn="gas-tankless" onclick="switchUnit('gas-tankless')">Tankless</button>
-                <button type="button" class="pill-btn" data-unit-btn="heat-pump-hybrid" onclick="switchUnit('heat-pump-hybrid')">Heat pump</button>
-              </div>
-              <button type="button" class="reset-btn" onclick="reset3DView()" aria-label="Reset 3D camera">Reset</button>
-            </div>
+          <!-- RIGHT: Real Rotatable 3D Cutaway Tank — JUST 3 SIMPLE BUTTONS -->
+          <div class="viewer-card" id="heater-3d" data-model-base="./models" data-unit="gas-tank-50" data-age="10" data-cut="82">
             <div class="stage-wrap" data-stage>
-              <img id="stage-still" data-still-img src="./stills/gas-tank-50-y10-cut.webp" alt="3D cutaway of an aging water heater showing gritty buildup and a worn rust-blocker rod" class="stage-still" width="640" height="536" />
+              <img id="stage-still" data-still-img src="./stills/gas-tank-50-y10-cut.webp" alt="3D cutaway of a water heater showing rust and mud buildup inside" class="stage-still" width="640" height="552" />
             </div>
 
-            <div class="viewer-controls">
-              <div class="viewer-year-row">
-                <h3 id="viewer-year" class="viewer-year">Year 11</h3>
-                <span id="viewer-mode-tag" class="badge">3D · DRAG TO SPIN</span>
-              </div>
-              <p id="viewer-summary" class="muted" style="font-size:0.9rem; margin-bottom:10px;">
-                Gritty buildup covers the bottom. The rust-blocker rod is almost gone.
-              </p>
-
-              <div class="slider-grid">
-                <label for="age-slider" class="slider-label">Age the tank</label>
-                <input id="age-slider" class="range-input" type="range" min="0" max="15" step="1" value="11" aria-label="Age the water heater in years" oninput="setTankAge(this.value)" />
-
-                <label for="cut-slider" class="slider-label">Cut it open</label>
-                <input id="cut-slider" class="range-input" type="range" min="0" max="100" step="1" value="78" aria-label="Slide to cut open the water heater" oninput="setTankCut(this.value)" />
-              </div>
-
-              <!-- Clickable plain-English age milestones (from Claude, simplified!) -->
-              <div id="milestone-pills" class="milestone-pills" role="group" aria-label="Typical aging milestones"></div>
-              <div id="milestone-note" class="milestone-note" hidden></div>
-
-              <p class="subtle" style="margin:12px 0 0;">
-                Drag to spin · arrow keys rotate. Illustration of typical aging; actual wear varies.
-              </p>
+            <!-- 3 giant buttons instead of 12 confusing sliders -->
+            <div class="stage-3btns" role="group" aria-label="See how a water heater wears out">
+              <button type="button" class="stage-btn" data-stage-yr="0" onclick="pickStage(0)">Brand new</button>
+              <button type="button" class="stage-btn active" data-stage-yr="10" onclick="pickStage(10)">10 years old</button>
+              <button type="button" class="stage-btn stage-btn-warn" data-stage-yr="15" onclick="pickStage(15)">About to leak</button>
             </div>
+
+            <p id="stage-caption" style="margin:12px 0 4px; font-size:0.93rem; font-weight:650; color:var(--ink);">
+              10 years old: rust &amp; mud pile up on the bottom and start eating the tank.
+            </p>
+            <p class="subtle" style="margin:0;">
+              Drag the tank to spin it · Example of normal wear (every home is different).
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 2: SAFETY THERMOSTAT & MICROSCOPE (Best of Claude, Plain!)  -->
+    <!-- SCREEN 2: 3 PLAIN REASONS + 1-CLICK HOT WATER SAFETY                -->
     <!-- =================================================================== -->
-    <section id="safety" class="band band-gray">
-      <div class="wrap grid-2">
-        <div>
-          <span class="eyebrow">Hot water safety made simple</span>
-          <h2>Too cool grows germs. Too hot burns skin.</h2>
-          <p class="lead" style="font-size:1.02rem;">
-            Most tanks sit at <button type="button" class="fact-tap" onclick="openSource('burn')">120°F</button> so nobody gets burned. That's also close to the <button type="button" class="fact-tap" onclick="openSource('germs')">77–113°F</button> zone where germs grow—and old tanks hold gritty buildup where they hide. Drag the slider to see both risks move.
-          </p>
-          <p class="subtle">
-            Sources: <button type="button" class="fact-tap" onclick="openSource('germs')">CDC</button> (germ growth &amp; storage) · <button type="button" class="fact-tap" onclick="openSource('burn')">CPSC</button> (burn times). Moving this also tints the water in the 3D tank above.
-          </p>
-
-          <!-- Dynamic Microscope Illustration -->
-          <div class="microscope-row">
-            <svg id="petri-svg" class="petri-svg" viewBox="0 0 140 140" role="img" aria-label="Illustration of water conditions inside a tank at the selected temperature"></svg>
-            <div>
-              <span class="badge" style="margin-bottom:6px;">Illustration</span>
-              <h3 id="micro-title" style="font-size:0.98rem;">Growth conditions: possible</h3>
-              <p id="micro-desc" class="muted" style="font-size:0.86rem; margin-bottom:6px;">
-                Warm water plus an older tank gives germs more places to shelter.
-              </p>
-              <p class="subtle" style="margin:0;">
-                Shows conditions an old tank can create — not a test of your water.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <span id="temp-readout" class="temp-big mono">120°F</span>
-            <span id="temp-sub" class="muted" style="font-size:0.96rem;">in the tank and at your faucet</span>
-          </div>
-
-          <label for="temp-slider" class="field-label">Thermostat setting</label>
-          <input id="temp-slider" class="range-input" type="range" min="100" max="150" step="1" value="120" aria-label="Water heater thermostat setting in Fahrenheit" oninput="setTempSetting(this.value)" />
-
-          <div class="zone-bar" aria-hidden="true">
-            <div class="z-blue" title="100-113°F: Best germ growth range"></div>
-            <div class="z-slate" title="113-122°F: Growth still possible"></div>
-            <div class="z-gray" title="122-140°F: Transition zone"></div>
-            <div class="z-ember" title="140-150°F: Kills germs, burns skin fast"></div>
-          </div>
-          <div class="zone-ticks mono">
-            <span>100°</span><span>113°</span><span>122°</span><span>140°</span><span>150°</span>
-          </div>
-
-          <div class="status-pair">
-            <div class="status-box">
-              <span class="badge">Germs</span>
-              <div id="germ-title" class="status-title">Edge of growth zone</div>
-              <p id="germ-desc" class="muted" style="font-size:0.84rem; margin:0;">Above the peak range, but growth is still possible up to about 122°F.</p>
-            </div>
-            <div class="status-box">
-              <span class="badge">Skin burns</span>
-              <div id="burn-title" class="status-title">About 5 minutes</div>
-              <p id="burn-desc" class="muted" style="font-size:0.84rem; margin:0;">Time for a serious burn at 120°F at the faucet.</p>
-            </div>
-          </div>
-
-          <button id="mix-btn" type="button" class="btn btn-outline btn-block" onclick="toggleMixerValve()">
-            Add a safe mixer valve
-          </button>
-          <p class="subtle" style="margin:8px 0 14px;">
-            A simple mixer valve on a new heater blends in cold water after the tank—so it stores hot (<button type="button" class="fact-tap" onclick="openSource('mix')">140°F</button>) and pours safe (<button type="button" class="fact-tap" onclick="openSource('mix')">120°F</button>).
-          </p>
-          <button type="button" class="btn btn-safe btn-block" onclick="startSituation('New heater + safe mixer valve', false)">
-            Ask a pro about a safe upgrade →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 3: 3 BIG REASONS NOT TO WAIT (+ Optional "See all 10")      -->
-    <!-- =================================================================== -->
-    <section id="why-replace" class="band band-white">
+    <section class="band band-gray">
       <div class="wrap">
-        <h2>3 big reasons not to wait for a puddle</h2>
-        <p class="muted" style="max-width:600px; margin-bottom:24px;">
-          Every number below links straight to its official source. Tap any underlined number to check it.
-        </p>
+        <h2 style="margin-bottom:20px;">Why people swap an old tank before it pops</h2>
 
         <div class="grid-3">
-          <div class="card-soft">
-            <div class="stat-num mono" style="color:var(--ember);">3 in 4</div>
-            <h3>Quit by age 12</h3>
-            <p class="muted" style="font-size:0.92rem; margin:0;">
-              About <button type="button" class="fact-tap" onclick="openSource('age')">75% fail by age 12</button> (average <button type="button" class="fact-tap" onclick="openSource('age')">10.7 years</button>). In hard-water towns, an unserviced tank can quit in as little as <button type="button" class="fact-tap" onclick="openSource('hard')">6 years</button>.
+          <div class="card">
+            <div class="stat-num mono" style="color:var(--hot);">7 in 10</div>
+            <h3>Quit by leaking</h3>
+            <p class="muted" style="font-size:0.93rem; margin:0;">
+              Almost <button type="button" class="fact-tap" onclick="openSource('leak')">70% fail with a leak or burst</button>, averaging <button type="button" class="fact-tap" onclick="openSource('leak')">$4,000 or more</button> in soaked-floor cleanup.
             </p>
           </div>
-          <div class="card-soft">
-            <div class="stat-num mono" style="color:var(--hot);">$4,000+</div>
-            <h3>Water damage bill</h3>
-            <p class="muted" style="font-size:0.92rem; margin:0;">
-              Almost <button type="button" class="fact-tap" onclick="openSource('leak')">70% fail by leaking or bursting</button>. Soaked floors and drywall average <button type="button" class="fact-tap" onclick="openSource('leak')">$4,000 or more</button> to clean up.
+
+          <div class="card">
+            <div class="stat-num mono" style="color:var(--ember);">10 years</div>
+            <h3>When most give out</h3>
+            <p class="muted" style="font-size:0.93rem; margin:0;">
+              About <button type="button" class="fact-tap" onclick="openSource('age')">3 in 4 quit by age 12</button> — and in hard-water towns, tanks can quit in <button type="button" class="fact-tap" onclick="openSource('hard')">6 years</button>.
             </p>
           </div>
-          <div class="card-soft">
+
+          <div class="card">
             <div class="stat-num mono" style="color:var(--safe);">1/4 power</div>
-            <h3>Lower monthly bills</h3>
-            <p class="muted" style="font-size:0.92rem; margin:0;">
-              Hot water is <button type="button" class="fact-tap" onclick="openSource('energy')">18% of home energy</button>. A certified heat-pump heater uses about <button type="button" class="fact-tap" onclick="openSource('hpwh')">one quarter</button> the power.
+            <h3>Much lower bills</h3>
+            <p class="muted" style="font-size:0.93rem; margin:0;">
+              Hot water is <button type="button" class="fact-tap" onclick="openSource('energy')">18% of your energy bill</button>. New heat-pump tanks use about <button type="button" class="fact-tap" onclick="openSource('hpwh')">one quarter</button> the power.
             </p>
           </div>
         </div>
 
-        <details style="margin-top:20px;">
-          <summary class="link-btn" style="font-size:0.92rem; color:var(--muted);">See all 10 reasons to plan ahead</summary>
-          <div id="all-10-grid" class="grid-10"></div>
-        </details>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 4: LIVE HOME CHECK (Best of Claude + Honest No-Coverage!)   -->
-    <!-- =================================================================== -->
-    <section id="check" class="band band-gray">
-      <div class="wrap grid-2 grid-2-top">
-        <div>
-          <span class="eyebrow">Home Check</span>
-          <h2>Check your home's risk in 10 seconds</h2>
-          <p class="muted" style="margin-bottom:20px;">
-            Start with your ZIP. Every tap sharpens the estimate, and we never hide your answer behind an email wall.
-          </p>
-
-          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-            <div class="field-row">
-              <div>
-                <label for="hc-zip" class="field-label">ZIP code</label>
-                <input id="hc-zip" class="input mono" type="text" inputmode="numeric" maxlength="5" value="78704" oninput="updateHomeCheck()" />
-              </div>
-              <div>
-                <label for="hc-year" class="field-label">Year home built</label>
-                <input id="hc-year" class="input mono" type="number" min="1900" max="2026" value="1996" oninput="updateHomeCheck()" />
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div>
-                <label for="hc-type" class="field-label">Heater type</label>
-                <select id="hc-type" class="select" onchange="updateHomeCheck()">
-                  <option value="tank">Standard tank</option>
-                  <option value="tankless">Gas tankless</option>
-                  <option value="heatpump">Heat pump (hybrid)</option>
-                  <option value="unsure">Not sure</option>
-                </select>
-              </div>
-              <div>
-                <label for="hc-age" class="field-label">Heater age</label>
-                <select id="hc-age" class="select" onchange="updateHomeCheck()">
-                  <option value="unsure">Not sure</option>
-                  <option value="3">0 – 4 years</option>
-                  <option value="6">5 – 7 years</option>
-                  <option value="9">8 – 10 years</option>
-                  <option value="12">11+ years</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <span class="field-label">Noticed any of these?</span>
-              <div class="check-list">
-                <label class="check-item"><input id="sym-rumble" type="checkbox" onchange="updateHomeCheck()" /> Popping or rumbling sounds</label>
-                <label class="check-item"><input id="sym-rust" type="checkbox" onchange="updateHomeCheck()" /> Rusty or cloudy hot water</label>
-                <label class="check-item"><input id="sym-wet" type="checkbox" onchange="updateHomeCheck()" /> Water or dampness near the bottom</label>
-              </div>
-            </div>
-
-            <p class="subtle" style="margin:0;">
-              <span class="badge">Sample</span> Neighborhood figures are sample estimates for this preview. Type <strong>99501</strong> (or any ZIP starting with <strong>5</strong>) to see our honest no-coverage flow.
-            </p>
-          </div>
-        </div>
-
-        <!-- LIVE ESTIMATE RESULT CARD -->
-        <div class="card card-strong">
-          <div id="hc-zip-label" class="subtle" style="font-weight:700; margin-bottom:2px;">Homes near ZIP 78704</div>
-          <h3 id="hc-headline" style="font-size:1.35rem; margin-bottom:4px;">Worth keeping an eye on.</h3>
-
-          <div class="risk-head">
-            <span id="hc-band" class="risk-word" style="color:var(--ember);">Moderate</span>
-            <span id="hc-pct" class="mono" style="font-size:1.1rem; font-weight:800;">18 to 44%</span>
-          </div>
-
-          <div id="hc-segs" class="risk-segs" aria-hidden="true">
-            <div class="risk-seg on-mod"></div>
-            <div class="risk-seg on-mod"></div>
-            <div class="risk-seg"></div>
-            <div class="risk-seg"></div>
-          </div>
-
-          <p class="subtle" style="margin-bottom:8px;">
-            Estimated chance of needing replacement within 24 months.
-            <span id="hc-conf" class="badge">Neighborhood estimate</span>
-          </p>
-
-          <table class="kv-table">
-            <tbody>
-              <tr><td>Homes around you</td><td id="hc-homes">Built around 1996</td></tr>
-              <tr><td>Local water</td><td id="hc-water">Hard</td></tr>
-              <tr><td>Heater age</td><td id="hc-age-out">Unknown — add it to sharpen</td></tr>
-              <tr><td>Typical replacement cost</td><td id="hc-cost" class="mono">$1,750 to $3,100</td></tr>
-            </tbody>
-          </table>
-
-          <!-- Covered vs Uncovered CTA switches automatically -->
-          <div id="hc-covered-cta">
-            <button type="button" class="btn btn-primary btn-block" onclick="quoteFromHomeCheck()">Get free quotes for this home</button>
-          </div>
-          <div id="hc-uncovered-cta" hidden class="card-soft" style="margin-bottom:14px;">
-            <strong style="display:block; margin-bottom:4px;">We don't have a plumber in <span id="hc-uncov-zip">99501</span> yet.</strong>
-            <p class="subtle" style="margin:0;">We won't promise quotes we can't deliver. Email yourself this report below and we'll let you know when a vetted installer covers your ZIP.</p>
-          </div>
-
-          <!-- Email-Only Capture Ladder (strictly never triggers calls/texts) -->
-          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-            <strong style="font-size:0.9rem;">Not ready for calls? Get this by email</strong>
-            <form onsubmit="submitHomeCheckEmail(event)" class="inline-email">
-              <input id="hc-email" class="input" type="email" required placeholder="you@example.com" aria-label="Email address for free Home Check report" />
-              <button type="submit" class="btn btn-dark btn-sm">Email my report</button>
-            </form>
-            <button type="button" class="btn btn-outline btn-block btn-sm" onclick="openReminderModal()">Remind me when it turns 10</button>
-            <div id="hc-email-msg" hidden style="margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--safe-soft); color:var(--safe); font-size:0.84rem; font-weight:700;"></div>
-            <p class="subtle" style="margin:8px 0 0;">
-              <strong>Email only:</strong> An email signup never triggers a call or text. Estimate from area data, not an inspection of your unit.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 5: VISUAL QUOTE CHECKER (Best of Claude!)                   -->
-    <!-- =================================================================== -->
-    <section id="quote-check" class="band band-white">
-      <div class="wrap grid-2 grid-2-top">
-        <div>
-          <span class="eyebrow">Check a quote</span>
-          <h2>Already got a quote? See if it's fair.</h2>
-          <p class="muted" style="margin-bottom:18px;">
-            Type the price a plumber gave you. See right away how it compares to normal installs—plus the honest reasons a quote can cost more.
-          </p>
-
-          <div class="field-row">
-            <div>
-              <label for="qc-amount" class="field-label">Your quote, in dollars</label>
-              <input id="qc-amount" class="input mono" type="number" min="200" max="12000" step="50" value="2850" oninput="updateQuoteCheck()" />
-            </div>
-            <div>
-              <label for="qc-type" class="field-label">What was quoted</label>
-              <select id="qc-type" class="select" onchange="updateQuoteCheck()">
-                <option value="tank">Standard tank</option>
-                <option value="tankless">Gas tankless</option>
-                <option value="heatpump">Heat pump (hybrid)</option>
-              </select>
-            </div>
-          </div>
-          <p class="subtle" style="margin-top:10px;">
-            <span class="badge">Estimate</span> Typical US installed ranges (unit + labor). Exact local quotes depend on permits and setup.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3 id="qc-verdict" style="font-size:1.35rem; margin-bottom:4px;">Above the typical range</h3>
-          <p id="qc-range-text" class="muted" style="font-size:0.92rem; margin-bottom:6px;">
-            Most tank installs fall between $1,400 and $2,600.
-          </p>
-
-          <div class="qbar-wrap">
-            <div id="qc-pin-label" class="qbar-pin-label mono" style="left:47.5%;">Yours: $2,850</div>
-            <div class="qbar-track">
-              <div id="qc-normal-band" class="qbar-normal" style="left:23%; width:20%;"></div>
-              <div id="qc-pin" class="qbar-pin" style="left:47.5%;"></div>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-top:6px;" class="subtle mono">
-              <span>$0</span><span>$6,000</span>
-            </div>
-          </div>
-
-          <table class="kv-table" style="margin-top:10px;">
-            <tbody>
-              <tr><td>Local permit &amp; inspection fees</td><td>Common</td></tr>
-              <tr><td>Updating old pipes, gas lines, or vents to code</td><td>Common</td></tr>
-              <tr><td>Tight closet, attic, or moving the heater</td><td>Sometimes</td></tr>
-              <tr><td>Longer warranty or bigger tank size</td><td>Your choice</td></tr>
-            </tbody>
-          </table>
-
-          <button type="button" class="btn btn-primary btn-block" onclick="startSituation('Want a free second quote', false)">
-            Get a free second quote →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 6: EMERGENCY 3-STEP CALLOUT CARD (Warm Peach from Claude!)  -->
-    <!-- =================================================================== -->
-    <section id="emergency" class="band band-gray">
-      <div class="wrap">
-        <div class="em-callout">
+        <!-- 1-CLICK HOT WATER SAFETY (Zero science homework!) -->
+        <div class="safety-strip">
           <div>
-            <h2>Leaking right now? Do these 3 things first.</h2>
-            <ol class="em-num-list">
-              <li><span class="em-num">1</span><span>Shut the cold-water valve on the pipe right above the heater.</span></li>
-              <li><span class="em-num">2</span><span>Gas: turn the control dial to OFF. Electric: flip its breaker switch off.</span></li>
-              <li><span class="em-num">3</span><span>Stay out of any standing water near outlets or power cords.</span></li>
-            </ol>
-            <p class="subtle" style="margin:0;">Safety steps reviewed by a licensed plumber on the live site.</p>
+            <h3 style="font-size:1.25rem; margin-bottom:6px;">Bonus: safer hot water in 1 click</h3>
+            <p id="safe-copy" class="muted" style="font-size:0.95rem; margin:0;">
+              A plain tank set to <button type="button" class="fact-tap" onclick="openSource('burn')">120°F</button> protects skin from quick burns, but sits right on the edge where <button type="button" class="fact-tap" onclick="openSource('germs')">tank germs grow (77–113°F)</button>.
+            </p>
           </div>
-          <div>
-            <div id="em-phone-block">
-              <span class="badge">Local emergency line</span>
-              <div id="em-phone-display" class="phone-big mono">(512) 555-0194</div>
-              <p class="muted" style="font-size:0.9rem; margin-bottom:14px;">
-                Connects directly to an open licensed plumber in your ZIP.
-              </p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="seg-toggle" role="group" aria-label="Compare plain tank vs safe mixer valve">
+              <button id="seg-plain" type="button" class="seg-btn active" onclick="setSafeView(false)">Plain tank (120°F)</button>
+              <button id="seg-mixer" type="button" class="seg-btn seg-btn-safe" onclick="setSafeView(true)">+ Safe mixer valve</button>
             </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="startSituation('Emergency leak / no hot water', true)">
-              Have a plumber call me now
+            <button type="button" class="btn btn-safe btn-sm btn-block" onclick="startUpgradeFlow('New tank + safe mixer valve')">
+              Ask a local pro about a safe upgrade →
             </button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: ZERO-PRESSURE CALL RELIEF + 1-LINE QUOTE CHECK            -->
+    <!-- =================================================================== -->
+    <section id="call-or-check" class="band band-white">
+      <div class="wrap grid-2 grid-2-eq">
+
+        <!-- LEFT: Make calling feel like instant relief -->
+        <div class="card-peach" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div id="bottom-live-row" class="live-pill" style="margin-bottom:8px;">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="bottom-live-text">Open right now in 78704 · Hill Country Plumbing</span>
+            </div>
+            <h2>Want a real price in 2 minutes?</h2>
+            <p class="muted" style="font-size:0.96rem; margin:0;">
+              No call center. No 10-company spam. Just one local licensed plumber who can tell you what a swap actually costs in your home.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a id="bottom-call-btn" href="tel:+15125550194" class="btn btn-primary btn-block" onclick="openCallModal(event)">
+              Call (512) 555-0194 for a free estimate
+            </a>
+            <button type="button" class="btn btn-outline btn-block" onclick="startCallbackFlow()">
+              Or have them call me in ~11 minutes →
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Ultra-simple 1-line Quote Checker -->
+        <div id="quote-check" class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <h2>Already got a quote?</h2>
+            <p class="muted" style="font-size:0.94rem; margin-bottom:14px;">
+              Type the price a plumber gave you to see right away if it’s fair — no email needed.
+            </p>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <input id="qc-amount" class="input mono" type="number" min="200" max="10000" step="50" value="2850" aria-label="Plumber quote amount in dollars" oninput="updateQuoteCheck()" style="font-weight:800;" />
+            </div>
+
+            <div class="qbar-wrap">
+              <div id="qc-pin-label" class="qbar-pin-label mono" style="left:47.5%;">Yours: $2,850</div>
+              <div class="qbar-track">
+                <div id="qc-normal-band" class="qbar-normal" style="left:23.3%; width:20%;"></div>
+                <div id="qc-pin" class="qbar-pin" style="left:47.5%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:6px;" class="subtle mono">
+                <span>$0</span><span>Normal: $1,400 – $2,600</span><span>$6,000</span>
+              </div>
+            </div>
+            <p id="qc-verdict" style="margin:10px 0 0; font-size:0.95rem; font-weight:800; color:var(--ember);">
+              That’s above the normal range — worth getting a free second quote.
+            </p>
+          </div>
+
+          <button type="button" class="btn btn-dark btn-block" onclick="startUpgradeFlow('Want a free second quote')">
+            Get a free second quote →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <!-- HONEST MINIMAL FOOTER + DISCREET DEMO TESTER -->
+  <!-- MINIMAL HONEST FOOTER -->
   <footer class="site-footer">
     <div class="wrap">
-      <p style="color:var(--ink); font-weight:600; margin-bottom:6px;">
+      <p style="color:var(--ink); font-weight:700; margin-bottom:6px;">
         Plain &amp; honest: heate.rs connects homeowners with independent licensed plumbers. We do not install water heaters ourselves.
       </p>
-      <p style="margin-bottom:14px;">
-        Note: The federal 25C tax credit ended for units installed after Dec 31, 2025 (<button type="button" class="fact-tap" onclick="openSource('irs')">IRS</button>) — ask your installer about state and utility rebates instead. New federal efficiency standards start <button type="button" class="fact-tap" onclick="openSource('rules2029')">May 6, 2029</button>, giving homeowners more choice now.
+      <p style="margin-bottom:10px;">
+        Federal 25C tax credit ended after Dec 31, 2025 (<button type="button" class="fact-tap" onclick="openSource('irs')">IRS</button>) — ask about state and local utility rebates. New federal efficiency rules start <button type="button" class="fact-tap" onclick="openSource('rules2029')">May 6, 2029</button>, giving you more choices today.
       </p>
 
-      <strong style="color:var(--ink);">Official sources for every fact on this page:</strong>
-      <ul class="source-cols">
-        <li><a href="https://www.brotherhoodmutual.com/resources/safety-library/risk-management-articles/buildings-and-property/building-maintenance/maintain-water-heater-to-prevent-problems/" target="_blank" rel="noopener noreferrer">Average failure age, leak rate &amp; damage cost (Brotherhood Mutual / IBHS)</a></li>
-        <li><a href="https://www.energy.gov/energysaver/articles/water-heating" target="_blank" rel="noopener noreferrer">Share of home energy use (DOE Energy Saver)</a></li>
-        <li><a href="https://www.energystar.gov/products/energy_star_home_upgrade/super_efficient_water_heater" target="_blank" rel="noopener noreferrer">Heat pump water heater energy use (ENERGY STAR)</a></li>
-        <li><a href="https://www.energystar.gov/products/whole_home_tankless_gas_water_heaters/benefits-savings" target="_blank" rel="noopener noreferrer">Gas tankless life expectancy (ENERGY STAR)</a></li>
-        <li><a href="https://www.ferguson.com/content/ideas-and-learning-center/trade-talk/boosting-water-heater-lifespan/" target="_blank" rel="noopener noreferrer">Hard water &amp; tank lifespan (Ferguson)</a></li>
-        <li><a href="https://www.govinfo.gov/content/pkg/FR-2024-05-06/pdf/2024-09209.pdf" target="_blank" rel="noopener noreferrer">2029 federal efficiency standards (Federal Register)</a></li>
-        <li><a href="https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-act-obbb" target="_blank" rel="noopener noreferrer">Federal 25C credit expiration (IRS)</a></li>
-        <li><a href="https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html" target="_blank" rel="noopener noreferrer">Legionella growth temperature range (CDC)</a></li>
-        <li><a href="https://www.dhs.wisconsin.gov/publications/p03812.pdf" target="_blank" rel="noopener noreferrer">Growth up to 122°F &amp; sediment shelter (Wisconsin DHS)</a></li>
-        <li><a href="https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html" target="_blank" rel="noopener noreferrer">140°F storage &amp; mixing valve guidance (CDC)</a></li>
-        <li><a href="https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf" target="_blank" rel="noopener noreferrer">Tap water burn times by temperature (CPSC)</a></li>
-      </ul>
+      <div class="source-inline">
+        <strong>Sources:</strong>
+        <a href="https://www.brotherhoodmutual.com/resources/safety-library/risk-management-articles/buildings-and-property/building-maintenance/maintain-water-heater-to-prevent-problems/" target="_blank" rel="noopener noreferrer">IBHS / Brotherhood Mutual</a>
+        <a href="https://www.ferguson.com/content/ideas-and-learning-center/trade-talk/boosting-water-heater-lifespan/" target="_blank" rel="noopener noreferrer">Ferguson</a>
+        <a href="https://www.energy.gov/energysaver/articles/water-heating" target="_blank" rel="noopener noreferrer">DOE</a>
+        <a href="https://www.energystar.gov/products/energy_star_home_upgrade/super_efficient_water_heater" target="_blank" rel="noopener noreferrer">ENERGY STAR</a>
+        <a href="https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html" target="_blank" rel="noopener noreferrer">CDC</a>
+        <a href="https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf" target="_blank" rel="noopener noreferrer">CPSC</a>
+        <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-06/pdf/2024-09209.pdf" target="_blank" rel="noopener noreferrer">Federal Register</a>
+      </div>
 
       <details>
-        <summary class="link-btn" style="font-size:0.82rem; color:var(--muted);">Demo tester (try Emergency mode, Uncovered ZIP, or Dark theme)</summary>
+        <summary class="link-btn subtle">Demo tester (try Emergency mode, Uncovered ZIP, or Dark theme)</summary>
         <div class="demo-bar">
           <button type="button" class="btn btn-outline btn-sm" onclick="setDemoMode('normal','78704')">Normal · Austin (78704)</button>
           <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--hot); color:var(--hot);" onclick="setDemoMode('emergency','78704')">Emergency mode</button>
@@ -476,13 +235,13 @@
     </div>
   </footer>
 
-  <!-- MOBILE STICKY BOTTOM BAR (Hides automatically while typing in a form!) -->
+  <!-- MOBILE STICKY BOTTOM BAR -->
   <div id="mob-bar" class="mob-bar">
-    <a id="mob-call" href="tel:+15125550194" class="btn btn-outline" style="flex:1;" onclick="openCallModal(event)">Call now</a>
-    <button type="button" class="btn btn-primary" style="flex:1;" onclick="focusFunnel()">Get free quotes</button>
+    <a id="mob-call" href="tel:+15125550194" class="btn btn-outline" style="flex:1;" onclick="openCallModal(event)">Call local pro</a>
+    <button type="button" class="btn btn-primary" style="flex:1;" onclick="focusFunnel()">See my price</button>
   </div>
 
-  <!-- SOURCE / INFO MODAL -->
+  <!-- SOURCE / CALL MODAL -->
   <div id="modal" hidden class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="m-title" onclick="if(event.target===this)this.hidden=true">
     <div class="modal-box">
       <div class="modal-head">
