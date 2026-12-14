@@ -33,9 +33,9 @@ input,select,button{font:inherit;color:inherit}
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
 .mark{font:800 22px/1 var(--display);text-decoration:none;letter-spacing:-.02em}.mark b{color:var(--ember)}
-.nav{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:500}.nav a{text-decoration:none;padding:8px 0}.nav a:hover{color:var(--ember)}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500}.nav a{text-decoration:none;padding:8px 0}.nav a:hover{color:var(--ember)}
 .top-ctas{display:flex;align-items:center;gap:10px}.top-ctas .btn{white-space:nowrap}
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft);flex:none}
 @media (max-width:860px){.nav{display:none}.top-ctas{margin-left:auto}}
@@ -43,69 +43,66 @@ input,select,button{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a class="mark" href="#top">heate<b>.</b>rs</a>
-<nav class="nav" aria-label="Sections"><a href="#safety">Safety</a><a href="#reasons">Why replace</a><a href="#check">Home Check</a><a href="#quote-check">Check a quote</a><a href="#emergency">Emergency</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#check">Home Check</a><a href="#safety">Safety</a><a href="#quote-check">Quote Check</a></nav>
 <div class="top-ctas">
-<a class="btn" id="topCallBtn" href="#emergency" style="min-height:42px;padding:0 14px;font-size:14px"><span class="dot-live" aria-hidden="true"></span>(555) 010-0142</a>
-<a class="btn ember" href="#quotes" style="min-height:42px;padding:0 16px;font-size:14px">See local price</a>
+<a class="btn" id="topCallBtn" href="#emergency" style="min-height:40px;padding:0 14px;font-size:14px"><span class="dot-live" aria-hidden="true"></span>(555) 010-0142</a>
+<a class="btn ember" href="#quotes" style="min-height:40px;padding:0 16px;font-size:14px">See local price</a>
 </div>
 </div></header>
 
 <style>
-.hero h1{font-size:clamp(34px,5.6vw,56px);font-weight:800}
-.hero .split{align-items:center}.hero form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.hero form .field{flex:1 1 160px}
-.quick-acts{display:flex;gap:10px;flex-wrap:wrap}
-.quick-acts .btn{min-height:44px;font-size:14px;padding:0 14px}
-.quick-acts .btn.urg{border-color:var(--ember);background:var(--ember-soft);color:var(--ember)}
-.trust{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--steel)}
-.trust li{display:flex;gap:8px;align-items:center}.trust b{color:var(--ok)}
-.stage{position:relative;height:440px;border-radius:12px;background:var(--ground);overflow:hidden}
+.hero{padding:34px 0 42px}
+@media (max-width:820px){.hero{padding:26px 0 34px}}
+.hero h1{font-size:clamp(34px,4.4vw,52px);font-weight:800;line-height:1.06}
+.hero .split{align-items:center;gap:36px}
+.hero form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.hero form .field{flex:1 1 170px}
+.hero-trust{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--steel)}
+.hero-trust b{color:var(--ok)}
+.hero-urgent{font-size:14px;color:var(--steel);padding-top:12px;border-top:1px solid var(--line)}
+.hero-urgent button,.hero-urgent a{font:inherit;font-weight:600;color:var(--ember);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hero-urgent a{color:var(--ink);white-space:nowrap}
+.stage{position:relative;height:350px;border-radius:12px;background:var(--ground);overflow:hidden}
+@media (max-width:820px){.stage{height:300px}}
 .stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}.stage canvas{cursor:grab;touch-action:pan-y}
-.yr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.yr b{font:800 30px/1 var(--display)}
-.presets{display:flex;gap:8px;flex-wrap:wrap}
-.presets .btn{flex:1 1 90px;min-height:38px;padding:0 10px;font-size:13px;border-color:var(--line)}
-.presets .btn[aria-pressed="true"]{border-color:var(--ink)}
-.sl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;font-weight:600}
-input[type=range]{width:100%;accent-color:var(--ember);height:32px}
-.issues{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.issues button{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--steel);cursor:pointer}
-.issues button:hover{border-color:var(--ember)}
-.issues button.on{background:var(--ember-soft);border-color:var(--ember);color:var(--ink);font-weight:600}
+.cut-pill{position:absolute;top:12px;right:12px;z-index:4;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(16,22,28,.08)}
+.cut-pill:hover{border-color:var(--ink)}
+.yr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.yr b{font:800 26px/1 var(--display)}
+.sl-clean{display:flex;flex-direction:column;gap:4px}
+input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
+.age-ticks{display:flex;justify-content:space-between;gap:6px}
+.age-ticks button{font:500 12px/1 var(--mono);color:var(--steel);background:none;border:0;padding:4px 2px;cursor:pointer}
+.age-ticks button:hover,.age-ticks button[aria-pressed="true"]{color:var(--ember);font-weight:700}
 </style>
 <main id="top">
 <section class="band hero"><div class="wrap split">
 <div class="stack" style="gap:18px">
-<h1>Don't wait for a $4,000 puddle.</h1>
-<p style="font-size:18px;max-width:34em">Most water heaters quit around year 11 — and 7 in 10 end with water on the floor. Enter your ZIP to see your risk and local price in 10 seconds.</p>
+<h1>How much life does your water heater have left?</h1>
+<p style="font-size:18px;max-width:34em;color:var(--steel)">Most tanks quit around year 11 — and 7 in 10 end with water on the floor. Enter your ZIP to check yours in 10 seconds.</p>
 <form id="heroForm" novalidate>
 <div class="field"><label for="heroZip">Your ZIP code</label><input id="heroZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"></div>
-<button class="btn ember" type="submit">See my local price</button>
+<button class="btn ember" type="submit">Check my home</button>
 </form>
-<div class="quick-acts">
-<button class="btn urg" type="button" id="heroUrgentBtn">Leaking or no hot water right now →</button>
-<a class="btn" id="heroCallBtn" href="#emergency"><span class="dot-live" aria-hidden="true"></span>Call a local pro now</a>
+<p class="hero-trust"><b>✓</b><span>1 vetted local plumber — never spammed · Free estimate</span></p>
+<p class="hero-urgent">Leaking right now? <button type="button" id="heroUrgentBtn">Get urgent help →</button><span id="heroCallWrap"> · or call <a href="#emergency">(555) 010-0142</a></span></p>
 </div>
-<ul class="trust">
-<li><b>✓</b><span>1 vetted local plumber — never shared with 10 companies</span></li>
-<li><b>✓</b><span>Free price estimate — zero pressure to buy</span></li>
-<li><b>✓</b><span>Talk straight to a real local pro, not a call center</span></li>
-</ul>
-<p class="small muted"><span class="tag">Sample</span> ZIP is prefilled for this demo. Type your own, or any ZIP starting with <b>5</b> to see our honest no-installer path.</p>
-</div>
-<div class="card stack" style="gap:14px">
+<div class="card stack" style="gap:10px;padding:18px">
 <div class="stage" id="stage">
+<button type="button" class="cut-pill" id="cutToggleBtn" aria-pressed="true">Show outside</button>
 <svg id="poster" viewBox="0 0 300 400" role="img" aria-label="Cutaway drawing of a gas water heater"><rect x="95" y="60" width="110" height="270" rx="14" fill="none" stroke="currentColor" stroke-width="3"/><rect x="106" y="74" width="88" height="244" rx="8" fill="var(--cold-soft)"/><rect id="svgSed" x="106" y="288" width="88" height="30" fill="var(--ember)" opacity=".8"/><rect x="146" y="60" width="8" height="258" fill="var(--steel)"/><rect id="svgAnode" x="170" y="74" width="3" height="150" fill="var(--ink)"/><rect x="120" y="30" width="8" height="34" fill="var(--cold)"/><rect x="172" y="30" width="8" height="34" fill="var(--ember)"/><rect x="80" y="332" width="140" height="8" rx="3" fill="var(--steel)"/></svg>
 <canvas id="gl" hidden tabindex="0" aria-label="3D water heater. Drag or use the arrow keys to spin it."></canvas>
 </div>
-<div class="yr"><b id="yrNum">Year 11</b><span id="yrText" class="muted">Gritty buildup covers the bottom. The rust-blocker rod is almost gone.</span></div>
-<div class="presets" id="agePresets" role="group" aria-label="Quick tank age presets">
-<button class="btn" type="button" data-preset-age="0" aria-pressed="false">Brand new</button>
-<button class="btn" type="button" data-preset-age="11" aria-pressed="true">Year 11</button>
-<button class="btn" type="button" data-preset-age="14" aria-pressed="false">About to leak</button>
+<div class="yr"><b id="yrNum">Year 11</b><span class="small muted">Drag to spin · typical wear</span></div>
+<p id="yrText" class="small muted" style="min-height:20px">Gritty buildup covers the bottom. The rust-blocker rod is nearly gone.</p>
+<div class="sl-clean">
+<input id="age" type="range" min="0" max="15" value="11" aria-label="Age the water heater in years">
+<div class="age-ticks" id="ageTicks" role="group" aria-label="Jump to tank age">
+<button type="button" data-tick-age="0" aria-pressed="false">Brand new</button>
+<button type="button" data-tick-age="7" aria-pressed="false">Year 7</button>
+<button type="button" data-tick-age="11" aria-pressed="true">Year 11</button>
+<button type="button" data-tick-age="15" aria-pressed="false">Year 15 (Leak)</button>
 </div>
-<div class="sl"><label for="age">Age the tank</label><input id="age" type="range" min="0" max="15" value="11"></div>
-<div class="sl"><label for="cut">Cut it open</label><input id="cut" type="range" min="0" max="100" value="70"></div>
-<div class="issues" id="issues" aria-label="Problems that appear with age"></div>
-<p class="small muted">Drag the heater to spin it, or tap any milestone above. Illustration of typical aging; actual wear varies.</p>
+</div>
 </div>
 </div></section>
 
@@ -594,10 +591,8 @@ function yearText(a){
 function setAge(a){
   $('yrNum').textContent=a===0?'Brand new':'Year '+a;$('yrText').textContent=yearText(a);
   $('age').value=a;$('age').setAttribute('aria-valuetext','Year '+a+': '+yearText(a));
-  var pBtns=document.querySelectorAll('#agePresets [data-preset-age]');
-  for(var p=0;p<pBtns.length;p++){pBtns[p].setAttribute('aria-pressed',+pBtns[p].getAttribute('data-preset-age')===a?'true':'false');}
-  var html='';for(var i=0;i<ISSUES.length;i++){html+='<button type="button" data-issue-yr="'+ISSUES[i][0]+'"'+(a>=ISSUES[i][0]?' class="on"':'')+'>Year '+ISSUES[i][0]+': '+ISSUES[i][1]+'</button>';}
-  $('issues').innerHTML=html;
+  var ticks=document.querySelectorAll('#ageTicks [data-tick-age]');
+  for(var p=0;p<ticks.length;p++){ticks[p].setAttribute('aria-pressed',+ticks[p].getAttribute('data-tick-age')===a?'true':'false');}
   var h=4+a*2.6;$('svgSed').setAttribute('height',h);$('svgSed').setAttribute('y',318-h);$('svgAnode').setAttribute('width',Math.max(0.6,3-a*0.18));
   if(viewer)viewer.age(a);
   curAge=a;updateGrowth();
@@ -646,7 +641,7 @@ function check(){
   var ageLine=known?'About '+est+' years, from you':homeAge<12?'Likely original, about '+homeAge+' years':'Unknown. Add it to sharpen this';
   $('resFacts').innerHTML='<li><span>Homes around you</span><span>Built around '+ar.median+'</span></li><li><span>Water</span><span>'+ar.hard+'</span></li><li><span>Heater age</span><span>'+ageLine+'</span></li><li><span>Typical cost to replace</span><span>$900 to $2,500</span></li>';
   $('resCovered').hidden=!ar.covered;$('resNoCov').hidden=ar.covered;$('resUrgent').hidden=!leak;
-  ['topCallBtn','heroCallBtn','mobCallBtn','emPhoneWrap'].forEach(function(id){var el=$(id);if(el)el.hidden=!ar.covered;});
+  ['topCallBtn','heroCallWrap','mobCallBtn','emPhoneWrap'].forEach(function(id){var el=$(id);if(el)el.hidden=!ar.covered;});
   $('reportBtn').textContent=ar.covered?'Email my report':'Notify me';
   $('conCovered').hidden=!ar.covered;$('conNoCov').hidden=ar.covered;$('conArea').textContent='Licensed installer serving ZIP '+state.zip;
 }
@@ -715,11 +710,11 @@ function submitContact(){
 }
 
 /* ---------- wiring ---------- */
+var isCutOpen=true;
 viewer=initViewer();
 $('age').addEventListener('input',function(){if(viewer)viewer.stopAuto();setAge(+this.value);});
-$('agePresets').addEventListener('click',function(e){var b=e.target.closest('[data-preset-age]');if(!b)return;if(viewer)viewer.stopAuto();setAge(+b.getAttribute('data-preset-age'));});
-$('issues').addEventListener('click',function(e){var b=e.target.closest('[data-issue-yr]');if(!b)return;if(viewer)viewer.stopAuto();setAge(+b.getAttribute('data-issue-yr'));});
-$('cut').addEventListener('input',function(){if(viewer){viewer.stopAuto();viewer.cut(this.value/100);}});
+$('ageTicks').addEventListener('click',function(e){var b=e.target.closest('[data-tick-age]');if(!b)return;if(viewer)viewer.stopAuto();setAge(+b.getAttribute('data-tick-age'));});
+$('cutToggleBtn').addEventListener('click',function(){isCutOpen=!isCutOpen;this.setAttribute('aria-pressed',isCutOpen?'true':'false');this.textContent=isCutOpen?'Show outside':'Look inside';if(viewer){viewer.stopAuto();viewer.cut(isCutOpen?0.72:0);}});
 $('temp').addEventListener('input',setTemp);
 $('valveBtn').addEventListener('click',function(){valve=!valve;if(valve&&+$('temp').value<140){$('temp').value='140';}this.setAttribute('aria-pressed',valve?'true':'false');this.textContent=valve?'Remove the mixing valve':'Add a safe mixing valve';setTemp();});
 $('safetyQuoteBtn').addEventListener('click',function(){hist=[];cur='what';ans={what:'Safe hot water upgrade (new unit + mixing valve)'};show('owner');location.hash='quotes';});
@@ -746,7 +741,7 @@ $('backBtn').addEventListener('click',function(){if(hist.length){show(hist.pop()
 $('contactForm').addEventListener('submit',function(e){e.preventDefault();submitContact();});
 $('restartBtn').addEventListener('click',function(){ans={};hist=[];show('what',false);});
 $('urgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
-setAge(+$('age').value);if(viewer){viewer.cut($('cut').value/100);}setTemp();check();quote();show('what',false);
+setAge(+$('age').value);if(viewer){viewer.cut(0.72);}setTemp();check();quote();show('what',false);
 })();
 </script>
 </body>
