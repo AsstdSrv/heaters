@@ -4,9 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>heate.rs — Check Your Water Heater &amp; See Your Local Price</title>
+<!--seo:start-->
+<meta name="description" content="Check how much life your water heater has left. Enter a ZIP for a free Home Check, see what age does to a tank in 3D, and get a local replacement price.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://asstdsrv.github.io/heaters/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="heate.rs">
+<meta property="og:title" content="heate.rs: check your water heater and see your local price">
+<meta property="og:description" content="Check how much life your water heater has left. Enter a ZIP for a free Home Check, see what age does to a tank in 3D, and get a local replacement price.">
+<meta property="og:url" content="https://asstdsrv.github.io/heaters/">
+<meta property="og:image" content="https://asstdsrv.github.io/heaters/articles/img/new-vs-year-14.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="760">
+<meta property="og:image:alt" content="A new water heater next to the same model after fourteen years">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "heate.rs", "url": "https://asstdsrv.github.io/heaters/"}, {"@context": "https://schema.org", "@type": "Organization", "name": "heate.rs", "url": "https://asstdsrv.github.io/heaters/"}]</script>
+<!--seo:end-->
 <meta name="claude:search" content="Interactive prototype of heate.rs, a site that helps homeowners decide when to replace a water heater. Spin and age a 3D water heater, drag a thermostat to see scald and bacteria ranges, run a sample Home Check by ZIP code, check a quote, and step through a quote request form. Clean industrial look in steel white with ember orange and cold blue. A clickable website mockup with sample data.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="articles/article.css">
 <style>
 :root{--ground:#F3F5F7;--surface:#FFFFFF;--ink:#10161C;--steel:#55626E;--line:#D3DAE0;--ember:#C13D0A;--on-ember:#FFFFFF;--ember-soft:#FCE9DF;--cold:#1B58B8;--cold-soft:#E4EDFB;--ok:#17663A;--ok-soft:#E3F4EA;--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace} /* layout: full-width bands on a 1120px measure; two-column splits that stack under 820px; colour only ever means temperature or risk */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0C1116;--surface:#141B22;--ink:#EDF1F4;--steel:#9BA8B3;--line:#27323C;--ember:#FF7B3F;--on-ember:#10161C;--ember-soft:#3A2015;--cold:#78AEFF;--cold-soft:#15263F;--ok:#6FD39A;--ok-soft:#12301F;color-scheme:dark}}
@@ -44,7 +59,7 @@ input,select,button{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a class="mark" href="#top">heate<b>.</b>rs</a>
-<nav class="nav" aria-label="Sections"><a href="#check">Home Check</a><a href="#safety">Safety</a><a href="#quote-check">Quote Check</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#check">Home Check</a><a href="#safety">Safety</a><a href="#quote-check">Quote Check</a><a href="articles/index.html">Guides</a></nav>
 <div class="top-ctas">
 <a class="btn" id="topCallBtn" href="#emergency" style="min-height:40px;padding:0 14px;font-size:14px"><span class="dot-live" aria-hidden="true"></span>(555) 010-0142</a>
 <a class="btn ember" href="#quotes" style="min-height:40px;padding:0 16px;font-size:14px">See local price</a>
@@ -75,7 +90,6 @@ input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
 .age-ticks button{font:500 12px/1 var(--mono);color:var(--steel);background:none;border:0;padding:4px 2px;cursor:pointer}
 .age-ticks button:hover,.age-ticks button[aria-pressed="true"]{color:var(--ember);font-weight:700}
 </style>
-<div id="reader" hidden><div class="wrap" style="padding-top:20px"><a class="btn" href="#reasons" style="min-height:40px">Back to the reasons</a></div><div id="readerBody"></div></div>
 <main id="top">
 <section class="band hero"><div class="wrap split">
 <div class="stack" style="gap:18px">
@@ -149,16 +163,16 @@ input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
 <section class="band" id="reasons"><div class="wrap">
 <h2 style="max-width:20em">3 big reasons not to wait for a flood</h2>
 <ol class="reasons" id="reasonsList">
-<li class="card"><span class="n">01</span><h3>The odds turn after year 10</h3><p class="small muted">One insurer study put the average failure age at 10.7 years. About 75% had failed by 12.</p><a class="more" href="#read-odds">Read the full guide</a></li>
-<li class="card"><span class="n">02</span><h3>When a tank fails, it floods</h3><p class="small muted">Nearly 70% of failures in that study were a leak or a burst. Damage runs $4,000 or more.</p><a class="more" href="#read-floods">Read the full guide</a></li>
-<li class="card"><span class="n">03</span><h3>Your schedule, not an emergency</h3><p class="small muted">A planned swap means comparing quotes. An emergency means whatever is on the truck.</p><a class="more" href="#read-timing">Read the full guide</a></li>
-<li class="card extra"><span class="n">04</span><h3>Repairs don't save a dying tank</h3><p class="small muted">A new valve or element does nothing for a tank that is corroding from the inside.</p><a class="more" href="#read-repair">Read the full guide</a></li>
-<li class="card extra"><span class="n">05</span><h3>It's your second-biggest energy cost</h3><p class="small muted">Water heating is about 18% of the energy a home uses.</p><a class="more" href="#read-energy">Read the full guide</a></li>
-<li class="card extra"><span class="n">06</span><h3>New heaters are far better</h3><p class="small muted">A certified heat pump unit runs on about a quarter of the energy. Gas tankless lasts around 20 years.</p><a class="more" href="#read-upgrade">Read the full guide</a></li>
-<li class="card extra"><span class="n">07</span><h3>Hot water that keeps up</h3><p class="small muted">The heater that came with the house was sized for whoever lived there before.</p><a class="more" href="#read-sizing">Read the full guide</a></li>
-<li class="card extra"><span class="n">08</span><h3>A safety reset</h3><p class="small muted">Stuck relief valves, drifting thermostats and corroded venting are all replaced in one visit.</p><a class="more" href="#read-safety">Read the full guide</a></li>
-<li class="card extra"><span class="n">09</span><h3>Hard water ages it faster</h3><p class="small muted">In hard-water areas an unserviced tank can be finished in as little as 6 years.</p><a class="more" href="#read-hardwater">Read the full guide</a></li>
-<li class="card extra"><span class="n">10</span><h3>More choice before 2029</h3><p class="small muted">New federal efficiency standards for water heaters apply from May 6, 2029.</p><a class="more" href="#read-rules">Read the full guide</a></li>
+<li class="card"><span class="n">01</span><h3>The odds turn after year 10</h3><p class="small muted">One insurer study put the average failure age at 10.7 years. About 75% had failed by 12.</p><a class="more" href="articles/how-long-do-water-heaters-last.html">Read the full guide</a></li>
+<li class="card"><span class="n">02</span><h3>When a tank fails, it floods</h3><p class="small muted">Nearly 70% of failures in that study were a leak or a burst. Damage runs $4,000 or more.</p><a class="more" href="articles/water-heater-failure-flood-cost.html">Read the full guide</a></li>
+<li class="card"><span class="n">03</span><h3>Your schedule, not an emergency</h3><p class="small muted">A planned swap means comparing quotes. An emergency means whatever is on the truck.</p><a class="more" href="articles/planned-vs-emergency-water-heater-replacement.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">04</span><h3>Repairs don't save a dying tank</h3><p class="small muted">A new valve or element does nothing for a tank that is corroding from the inside.</p><a class="more" href="articles/repair-or-replace-water-heater.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">05</span><h3>It's your second-biggest energy cost</h3><p class="small muted">Water heating is about 18% of the energy a home uses.</p><a class="more" href="articles/old-water-heater-energy-cost.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">06</span><h3>New heaters are far better</h3><p class="small muted">A certified heat pump unit runs on about a quarter of the energy. Gas tankless lasts around 20 years.</p><a class="more" href="articles/tank-vs-tankless-vs-heat-pump-water-heater.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">07</span><h3>Hot water that keeps up</h3><p class="small muted">The heater that came with the house was sized for whoever lived there before.</p><a class="more" href="articles/what-size-water-heater-do-i-need.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">08</span><h3>A safety reset</h3><p class="small muted">Stuck relief valves, drifting thermostats and corroded venting are all replaced in one visit.</p><a class="more" href="articles/old-water-heater-safety.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">09</span><h3>Hard water ages it faster</h3><p class="small muted">In hard-water areas an unserviced tank can be finished in as little as 6 years.</p><a class="more" href="articles/hard-water-water-heater-lifespan.html">Read the full guide</a></li>
+<li class="card extra"><span class="n">10</span><h3>More choice before 2029</h3><p class="small muted">New federal efficiency standards for water heaters apply from May 6, 2029.</p><a class="more" href="articles/2029-water-heater-standards.html">Read the full guide</a></li>
 </ol>
 <div style="margin-top:16px"><button class="btn" id="moreReasonsBtn" type="button" style="min-height:42px;font-size:14px">Show all 10 reasons</button></div>
 </div></section>
@@ -327,6 +341,10 @@ input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
 
 <footer class="band foot" style="padding-top:0"><div class="wrap">
 <p><b>heate.rs prototype.</b> We connect homeowners with independent licensed installers and do not install anything ourselves. Every figure marked Sample is invented for this demo. Note: the federal 25C tax credit ended for units installed after Dec 31, 2025 (<a href="https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-act-obbb">IRS</a>) — ask about state and local utility rebates instead.</p>
+<!--guides:start-->
+<p style="margin-top:12px"><b>Water heater guides</b> · <a href="articles/index.html">See all ten</a></p>
+<ul><li><a href="articles/how-long-do-water-heaters-last.html">How Long Do Water Heaters Last? The Odds After Year 10</a></li><li><a href="articles/water-heater-failure-flood-cost.html">What Happens When a Water Heater Fails, and What the Flood Costs</a></li><li><a href="articles/planned-vs-emergency-water-heater-replacement.html">Planned vs. Emergency Water Heater Replacement: Why Timing Is Everything</a></li><li><a href="articles/repair-or-replace-water-heater.html">Repair or Replace a Water Heater? When a Repair Stops Making Sense</a></li><li><a href="articles/old-water-heater-energy-cost.html">How Much Does an Old Water Heater Cost to Run?</a></li><li><a href="articles/tank-vs-tankless-vs-heat-pump-water-heater.html">Tank vs. Tankless vs. Heat Pump: How Much Better New Water Heaters Really Are</a></li><li><a href="articles/what-size-water-heater-do-i-need.html">Running Out of Hot Water? How to Size a Water Heater That Keeps Up</a></li><li><a href="articles/old-water-heater-safety.html">Is Your Old Water Heater Safe? Scalds, Bacteria, Gas and the Relief Valve</a></li><li><a href="articles/hard-water-water-heater-lifespan.html">Hard Water and Your Water Heater: Why Some Tanks Die Young</a></li><li><a href="articles/2029-water-heater-standards.html">The 2029 Water Heater Rules: What Changes, and Should You Replace First?</a></li></ul>
+<!--guides:end-->
 <p style="margin-top:12px">Sources for the facts on this page:</p>
 <ul>
 <li><a href="https://www.brotherhoodmutual.com/resources/safety-library/risk-management-articles/buildings-and-property/building-maintenance/maintain-water-heater-to-prevent-problems/">Failure age and causes, citing IBHS</a></li>
@@ -744,32 +762,11 @@ $('backBtn').addEventListener('click',function(){if(hist.length){show(hist.pop()
 $('contactForm').addEventListener('submit',function(e){e.preventDefault();submitContact();});
 $('restartBtn').addEventListener('click',function(){ans={};hist=[];show('what',false);});
 $('urgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
-/* ---------- article reader ---------- */
+/* old #read-<key> links now go to the real guide pages */
 var ART={odds:'how-long-do-water-heaters-last',floods:'water-heater-failure-flood-cost',timing:'planned-vs-emergency-water-heater-replacement',repair:'repair-or-replace-water-heater',energy:'old-water-heater-energy-cost',upgrade:'tank-vs-tankless-vs-heat-pump-water-heater',sizing:'what-size-water-heater-do-i-need',safety:'old-water-heater-safety',hardwater:'hard-water-water-heater-lifespan',rules:'2029-water-heater-standards'};
-function openArticle(k){
-  var body=$('readerBody');
-  $('top').hidden=true;$('reader').hidden=false;window.scrollTo(0,0);
-  body.innerHTML='<p class="wrap muted" style="padding:40px 20px">Loading the guide.</p>';
-  fetch('articles/'+ART[k]+'.html').then(function(r){if(!r.ok){throw new Error(r.status);}return r.text();}).then(function(t){
-    var art=new DOMParser().parseFromString(t,'text/html').querySelector('article');
-    art.querySelectorAll('img').forEach(function(i){i.setAttribute('src','articles/'+i.getAttribute('src'));});
-    art.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');
-      if(h==='../index.html'){a.setAttribute('href','#top');}
-      else if(h.indexOf('../index.html#')===0){a.setAttribute('href','#'+h.split('#')[1]);}
-      else if(/^[a-z0-9-]+\.html$/.test(h)){for(var key in ART){if(ART[key]+'.html'===h){a.setAttribute('href','#read-'+key);}}}});
-    body.innerHTML='';body.appendChild(document.importNode(art,true));
-  }).catch(function(){location.href='articles/'+ART[k]+'.html';});
-}
-function route(){
-  var h=location.hash.replace('#',''),k=h.indexOf('read-')===0?h.slice(5):'';
-  if(k&&ART[k]){openArticle(k);return;}
-  if(!$('reader').hidden){$('reader').hidden=true;$('top').hidden=false;var el=h&&document.getElementById(h);if(el){el.scrollIntoView();}else{window.scrollTo(0,0);}}
-}
-window.addEventListener('hashchange',route);
-$('reader').addEventListener('submit',function(e){var f=e.target.closest('.cta-form');if(!f)return;e.preventDefault();var inp=f.querySelector('input'),z=(inp.value||'').replace(/\D/g,''),er=f.querySelector('.err');if(z&&z.length!==5){er.hidden=false;inp.focus();return;}er.hidden=true;if(z){setZip(z,null);}location.hash=f.getAttribute('data-go')||'quotes';});
+if(location.hash.indexOf('#read-')===0&&ART[location.hash.slice(6)]){location.replace('articles/'+ART[location.hash.slice(6)]+'.html');}
 setAge(+$('age').value);if(viewer){viewer.cut(0.72);}setTemp();check();quote();show('what',false);
 try{var savedZip=localStorage.getItem('heaters.zip');if(savedZip){setZip(savedZip,null);}}catch(x){}
-route();
 })();
 </script>
 </body>

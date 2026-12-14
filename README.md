@@ -12,7 +12,11 @@ Interactive consumer water heater site built directly on the Claude 3D cutaway p
 - **6-Step Quote Wizard (`#quotes`) & Emergency Shutoff (`#emergency`)**: Handles urgent leaks (skips straight to Contact), renters (helpful landlord guidance), and mobile sticky `Call pro` + `See local price` bar.
 
 ## Ten long-form guides: `articles/`
-One 2,000+ word guide per reason, each with sourced charts, images rendered from the site's 3D heater, an FAQ with search markup, and three quote CTAs. Every reason card on the home page links to its guide (`#read-<key>` opens it inside the home page; `articles/<slug>.html` is the standalone page). Author and reviewer names are placeholders until real people are assigned.
+One 2,000+ word guide per reason, plus a hub page at `articles/index.html`. Each guide has a quick answer at the top, sourced charts, images rendered from the site's 3D heater, an FAQ, three quote CTAs, and links to every other guide. Every page carries a canonical address, social-share tags and structured data (Article, BreadcrumbList, FAQPage).
+
+The guide pages are generated. Do not edit `articles/*.html` by hand: edit the text in `src/`, then run `python3 build.py` (needs Pillow). The script also writes `sitemap.xml` and `robots.txt`, and refreshes the two marked blocks in the home page (`<!--seo:start-->` and `<!--guides:start-->`).
+
+**When the site moves to its own domain:** change `BASE` at the top of `build.py` to the new address and run it once. Every canonical tag, share tag, the sitemap and robots.txt update together. Note that `robots.txt` is only read from the root of a domain, so it has no effect while the site lives under `/heaters/`.
 
 ## Run locally
 Open `index.html` directly in any modern browser, or run:
