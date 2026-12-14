@@ -459,40 +459,42 @@ function initViewer(){
       F[i]=n+0.3*streak+bias(u,v);D[i]=fbm(u*60+80,v*30+80);}}
     var ct=new T.CanvasTexture(c),rt=new T.CanvasTexture(r);ct.encoding=T.sRGBEncoding;ct.wrapS=rt.wrapS=T.RepeatWrapping;
     function update(t){
-      var thr=1.7-1.08*t,dc=ci.data,dr=ri.data,k=0,b0=base[0]+(old[0]-base[0])*t*0.6,b1=base[1]+(old[1]-base[1])*t*0.6,b2=base[2]+(old[2]-base[2])*t*0.6;
+      var thr=1.68-1.22*t,dc=ci.data,dr=ri.data,k=0,b0=base[0]+(old[0]-base[0])*t*0.75,b1=base[1]+(old[1]-base[1])*t*0.75,b2=base[2]+(old[2]-base[2])*t*0.75;
       for(var j=0;j<w*h;j++,k+=4){
-        var f=F[j],d=D[j],a=t>0?ss(thr,thr+0.14,f):0,st=t>0?ss(thr-0.18,thr,f)*0.55*(1-a):0;
-        var br=b0+(196-b0)*st,bg=b1+(138-b1)*st,bb=b2+(84-b2)*st,dirt=1-0.05*d*t;if(trim){var px=j%w,py=(j/w)|0;if(py<6||py>h-7){dirt*=0.8;}else if(px>170&&px<173){dirt*=0.78;}}
-        dc[k]=(br+(92+110*d-br)*a)*dirt;dc[k+1]=(bg+(40+62*d-bg)*a)*dirt;dc[k+2]=(bb+(16+26*d-bb)*a)*dirt;dc[k+3]=255;
-        var g=255*clamp(baseRough+(0.97-baseRough)*a+(d-0.5)*0.05,0,1);dr[k]=dr[k+1]=dr[k+2]=g;dr[k+3]=255;}
+        var f=F[j],d=D[j],a=t>0?ss(thr,thr+0.14,f):0,st=t>0?ss(thr-0.22,thr,f)*0.68*(1-a):0;
+        var br=b0+(190-b0)*st,bg=b1+(122-b1)*st,bb=b2+(66-b2)*st,dirt=1-0.14*d*t;if(trim){var px=j%w,py=(j/w)|0;if(py<7||py>h-9){dirt*=0.72;}else if(px>170&&px<174){dirt*=0.74;}}
+        dc[k]=(br+(78+108*d-br)*a)*dirt;dc[k+1]=(bg+(30+52*d-bg)*a)*dirt;dc[k+2]=(bb+(10+20*d-bb)*a)*dirt;dc[k+3]=255;
+        var g=255*clamp(baseRough+(0.98-baseRough)*a+(d-0.5)*0.06,0,1);dr[k]=dr[k+1]=dr[k+2]=g;dr[k+3]=255;}
       cx.putImageData(ci,0,0);rx.putImageData(ri,0,0);ct.needsUpdate=rt.needsUpdate=true;
     }
     return {map:ct,rough:rt,update:update};
   }
-  var jk=aged(768,384,[226,230,233],[210,204,186],0.32,function(u,v){return 0.5*ss(0.8,1,v)+0.28*ss(0.1,0,v);},true);
-  var ln=aged(384,192,[30,52,86],[40,52,66],0.2,function(u,v){return 0.55*ss(0.5,1,v);});
+  var jk=aged(768,384,[226,230,233],[202,192,170],0.32,function(u,v){return 0.64*ss(0.72,1,v)+0.34*ss(0.14,0,v);},true);
+  var ln=aged(384,192,[30,52,86],[36,42,50],0.2,function(u,v){return 0.68*ss(0.42,1,v);});
 
   /* materials */
   function M(c,r,m,o){var p={color:c,roughness:r,metalness:m};if(o){for(var k in o){p[k]=o[k];}}return new T.MeshStandardMaterial(p);}
-  var mPaint=new T.MeshStandardMaterial({map:jk.map,roughnessMap:jk.rough,bumpMap:jk.rough,bumpScale:0.012,roughness:1,metalness:0});
-  var mLining=new T.MeshStandardMaterial({map:ln.map,roughnessMap:ln.rough,bumpMap:ln.rough,bumpScale:0.01,roughness:1,metalness:0.1,side:T.DoubleSide});
+  var mPaint=new T.MeshStandardMaterial({map:jk.map,roughnessMap:jk.rough,bumpMap:jk.rough,bumpScale:0.018,roughness:1,metalness:0});
+  var mLining=new T.MeshStandardMaterial({map:ln.map,roughnessMap:ln.rough,bumpMap:ln.rough,bumpScale:0.016,roughness:1,metalness:0.1,side:T.DoubleSide});
   var mSteel=M(0x9AA3AB,0.42,1,{side:T.DoubleSide}),mGalv=M(0xC9CFD4,0.5,1,{side:T.DoubleSide}),mFoam=M(0xE3CF86,1,0,{side:T.DoubleSide}),mDark=M(0x3A4047,0.6,0.3,{side:T.DoubleSide});
   var mCopper=M(0xC6733C,0.3,1),mBrass=M(0xC8A44D,0.36,1),mIron=M(0x2B2E31,0.62,0.6),mCast=M(0x80878E,0.6,0.5),mWhite=M(0xF2F3F2,0.6,0),mRed=M(0xB3261E,0.5,0),mBlue=M(0x1F5FBF,0.5,0),mYellow=M(0xE6B422,0.5,0),mFlue=M(0x6E7780,0.5,1);
-  var mAnode=M(0xB4B9BD,0.55,0.8,{side:T.DoubleSide}),mCrust=M(0xB9D3C4,1,0),mCrack=M(0x3A1E10,1,0);
-  var mWater=new T.MeshPhysicalMaterial({color:0x7FB6E8,transparent:true,opacity:0.2,roughness:0.03,metalness:0,side:T.DoubleSide,depthWrite:false});
-  var mPuddle=new T.MeshPhysicalMaterial({color:0x5C7F99,transparent:true,opacity:0,roughness:0.02,metalness:0,depthWrite:false});
+  var mAnode=M(0xB4B9BD,0.55,0.8,{side:T.DoubleSide}),mCrust=M(0xB9D3C4,1,0),mCrack=M(0x261006,1,0);
+  var mWater=new T.MeshPhysicalMaterial({color:0x7FB6E8,transparent:true,opacity:0.22,roughness:0.04,metalness:0,side:T.DoubleSide,depthWrite:false});
+  var mPuddle=new T.MeshPhysicalMaterial({color:0x4285B5,transparent:true,opacity:0,roughness:0.05,metalness:0.08,depthWrite:false});
+  var mLeakWater=new T.MeshPhysicalMaterial({color:0x3C82B5,transparent:true,opacity:0.78,roughness:0.04,metalness:0.06,side:T.DoubleSide,depthWrite:false});
+  var mRipple=new T.MeshBasicMaterial({color:0xD8EEFF,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false});
   var mFlame=new T.MeshBasicMaterial({color:0x2F7DFF,transparent:true,opacity:0.85,toneMapped:false});
   /* speckled scale for the sediment */
   var sc=document.createElement('canvas');sc.width=sc.height=256;var sx=sc.getContext('2d'),si=sx.createImageData(256,256),q=0;
-  for(var yy=0;yy<256;yy++){for(var xx=0;xx<256;xx++,q+=4){var a1=fbm(xx*0.05,yy*0.05),a2=vn(xx*0.9,yy*0.9),rs=ss(0.72,0.9,a2);
-    si.data[q]=(196+44*a1)*(1-rs)+150*rs;si.data[q+1]=(178+44*a1)*(1-rs)+78*rs;si.data[q+2]=(142+50*a1)*(1-rs)+40*rs;si.data[q+3]=255;}}
+  for(var yy=0;yy<256;yy++){for(var xx=0;xx<256;xx++,q+=4){var a1=fbm(xx*0.05,yy*0.05),a2=vn(xx*0.9,yy*0.9),rs=ss(0.68,0.88,a2);
+    si.data[q]=(194+44*a1)*(1-rs)+142*rs;si.data[q+1]=(172+44*a1)*(1-rs)+66*rs;si.data[q+2]=(132+50*a1)*(1-rs)+30*rs;si.data[q+3]=255;}}
   sx.putImageData(si,0,0);var sTex=new T.CanvasTexture(sc);sTex.encoding=T.sRGBEncoding;sTex.wrapS=sTex.wrapT=T.RepeatWrapping;sTex.repeat.set(3,1);
-  var mSed=new T.MeshStandardMaterial({map:sTex,bumpMap:sTex,bumpScale:0.02,roughness:0.95,metalness:0,side:T.DoubleSide});
+  var mSed=new T.MeshStandardMaterial({map:sTex,bumpMap:sTex,bumpScale:0.028,roughness:0.95,metalness:0,side:T.DoubleSide});
   /* blotchy slime film for the lower tank wall */
   var fc=document.createElement('canvas');fc.width=256;fc.height=64;var fx=fc.getContext('2d'),fi=fx.createImageData(256,64);q=0;
-  for(yy=0;yy<64;yy++){for(xx=0;xx<256;xx++,q+=4){var fa=255*ss(0.35,0.7,fbm(xx*0.06,yy*0.09))*ss(0,0.5,yy/64);fi.data[q]=fi.data[q+1]=fi.data[q+2]=fa;fi.data[q+3]=255;}}
+  for(yy=0;yy<64;yy++){for(xx=0;xx<256;xx++,q+=4){var fa=255*ss(0.32,0.68,fbm(xx*0.06,yy*0.09))*ss(0,0.5,yy/64);fi.data[q]=fi.data[q+1]=fi.data[q+2]=fa;fi.data[q+3]=255;}}
   fx.putImageData(fi,0,0);var fTex=new T.CanvasTexture(fc);fTex.wrapS=T.RepeatWrapping;
-  var mFilm=new T.MeshStandardMaterial({color:0x7A7B3C,alphaMap:fTex,transparent:true,opacity:0,roughness:0.22,metalness:0,side:T.DoubleSide,depthWrite:false});
+  var mFilm=new T.MeshStandardMaterial({color:0x7A6830,alphaMap:fTex,transparent:true,opacity:0,roughness:0.25,metalness:0,side:T.DoubleSide,depthWrite:false});
 
   var unit=new T.Group();unit.rotation.y=-0.5;scene.add(unit);
   function C(r,h,m,x,y,z,seg,parent){var me=new T.Mesh(new T.CylinderGeometry(r,r,h,seg||28),m);me.position.set(x,y,z);(parent||unit).add(me);return me;}
@@ -518,7 +520,7 @@ function initViewer(){
     shell(0.89,0.985,-1.16,1.5,mFoam,mFoam,mFoam);shell(0,0.89,1.34,1.5,mFoam,null,mFoam);
     shell(0.855,0.89,-1.12,1.3,mSteel,mLining,mSteel);
     shell(0,0.89,1.3,1.34,mSteel,null,mSteel);shell(0,0.89,-1.16,-1.12,mSteel,null,mSteel);
-    add(new T.CylinderGeometry(0.851,0.851,0.8,72,1,true,ps,pl),mFilm,0,-0.72,0,4);
+    add(new T.CylinderGeometry(0.851,0.851,0.95,72,1,true,ps,pl),mFilm,0,-0.64,0,4);
     shell(0,0.846,-1.114,1.22,mWater,null,mWater,5);
   }
 
@@ -532,20 +534,23 @@ function initViewer(){
   var sediment=new T.Mesh(sedG,mSed);sediment.position.y=-1.12;unit.add(sediment);
   var flakes=[],fseed=5;function fr(){fseed=(fseed*16807)%2147483647;return fseed/2147483647;}
   var flakeG=new T.IcosahedronGeometry(1,0);
-  for(var fl=0;fl<34;fl++){var ang=fr()*TAU,rad=0.16+fr()*0.62,fm=new T.Mesh(flakeG,mSed);fm.userData={x:Math.sin(ang)*rad,z:Math.cos(ang)*rad,s:0.02+fr()*0.035};fm.rotation.set(fr()*3,fr()*3,fr()*3);unit.add(fm);flakes.push(fm);}
+  for(var fl=0;fl<48;fl++){var ang=fr()*TAU,rad=0.15+fr()*0.64,fm=new T.Mesh(flakeG,mSed);fm.userData={x:Math.sin(ang)*rad,z:Math.cos(ang)*rad,s:0.024+fr()*0.045};fm.rotation.set(fr()*3,fr()*3,fr()*3);unit.add(fm);flakes.push(fm);}
   var anodeG=new T.Group();anodeG.position.set(0.37,0,-0.33);unit.add(anodeG);
   function buildAnode(a){
     while(anodeG.children.length){var c0=anodeG.children[0];anodeG.remove(c0);c0.geometry.dispose();}
-    var t=clamp(a/13,0,1),pts=[V(0.001,1.3)],n=30;
-    for(var k=0;k<=n;k++){var v=k/n,r=0.05*(1-0.8*t)*(1-0.6*t*vn(v*14+3,5.5))*(1-0.3*t*v);pts.push(V(Math.max(0.011,r),1.3-1.85*v));}
+    var t=clamp(a/12,0,1),pts=[V(0.001,1.3)],n=30;
+    for(var k=0;k<=n;k++){var v=k/n,r=0.052*(1-0.84*t)*(1-0.65*t*vn(v*14+3,5.5))*(1-0.3*t*v);pts.push(V(Math.max(0.011,r),1.3-1.85*v));}
     pts.push(V(0.001,-0.55));
     anodeG.add(new T.Mesh(new T.LatheGeometry(pts,14),mAnode));
     anodeG.add(new T.Mesh(new T.CylinderGeometry(0.011,0.011,1.85,8),mIron));anodeG.children[1].position.y=0.375;
-    mAnode.color.setHex(0xB4B9BD).lerp(new T.Color(0xD8D5CB),t);mAnode.roughness=0.55+0.4*t;mAnode.metalness=0.8-0.7*t;
+    mAnode.color.setHex(0xB4B9BD).lerp(new T.Color(0xA67B5B),t);mAnode.roughness=0.55+0.43*t;mAnode.metalness=0.8-0.75*t;
   }
   C(0.06,0.05,mSteel,0.37,1.555,-0.33,6);
-  var crack=B(0.014,0.55,0.014,mCrack,Math.sin(PI+0.5)*0.852,-0.7,Math.cos(PI+0.5)*0.852);crack.rotation.z=0.14;
-  var crack2=B(0.012,0.3,0.012,mCrack,Math.sin(PI+0.44)*0.852,-0.86,Math.cos(PI+0.44)*0.852);crack2.rotation.z=-0.5;
+  /* visible jagged rust fracture on the exposed inner back wall + base breach */
+  var crackG=new T.Group();unit.add(crackG);
+  var cr1=B(0.032,0.72,0.025,mCrack,0.22,-0.54,-0.81,crackG);cr1.rotation.z=0.18;
+  var cr2=B(0.024,0.44,0.025,mCrack,0.34,-0.74,-0.77,crackG);cr2.rotation.z=-0.52;
+  var cr3=B(0.022,0.36,0.025,mCrack,0.12,-0.88,-0.83,crackG);cr3.rotation.z=-0.34;
   /* burner under the tank */
   C(0.34,0.05,mIron,0,-1.4,0,32);C(0.1,0.12,mIron,0,-1.46,0);
   var man=C(0.025,0.66,mIron,Math.sin(1.35)*0.66,-1.43,Math.cos(1.35)*0.66,10);man.rotation.z=PI/2;man.rotation.y=1.35-PI/2;
@@ -566,7 +571,7 @@ function initViewer(){
   /* relief valve and its discharge pipe */
   C(0.055,0.18,mBrass,-1.07,1.0,0).rotation.z=PI/2;C(0.04,0.1,mBrass,-1.12,1.08,0);B(0.03,0.02,0.2,mSteel,-1.12,1.15,0.06);
   C(0.035,2.2,mCopper,-1.14,-0.2,0,14);
-  var drip=S(0.045,mWater,-1.14,-1.36,0),crusts=[S(0.07,mCrust,-1.08,0.94,0.05),S(0.05,mCrust,-0.45,1.55,0.07),S(0.05,mCrust,0.45,1.55,-0.06),S(0.05,mCrust,-1.14,-1.26,0.03),S(0.045,mCrust,0.42,1.68,0.05)];
+  var drip=S(0.05,mLeakWater,-1.14,-1.36,0),crusts=[S(0.085,mCrust,-1.08,0.94,0.05),S(0.065,mCrust,-0.45,1.55,0.07),S(0.065,mCrust,0.45,1.55,-0.06),S(0.065,mCrust,-1.14,-1.26,0.03),S(0.055,mCrust,0.42,1.68,0.05)];
   /* gas control, burner door and labels, on the side that is never cut away */
   var gG=new T.Group();gG.rotation.y=1.35;unit.add(gG);
   B(0.3,0.26,0.17,mCast,0,-0.78,1.085,gG);C(0.075,0.04,mIron,0.06,-0.8,1.185,24,gG).rotation.x=PI/2;B(0.05,0.05,0.04,mRed,-0.08,-0.72,1.18,gG);
@@ -581,16 +586,94 @@ function initViewer(){
   patch(label(360,170,function(x){x.fillStyle='#FFFFFF';x.fillRect(0,0,360,170);x.fillStyle='#B3261E';x.fillRect(0,0,360,58);x.fillStyle='#FFFFFF';x.font='bold 38px Arial';x.fillText('CAUTION',22,44);x.fillStyle='#10161C';x.font='21px Arial';x.fillText('Hot water can scald.',22,98);x.fillText('See thermostat setting.',22,134);}),-0.36,0.19,0.2);
   var dG=new T.Group();dG.rotation.y=2.3;unit.add(dG);
   C(0.045,0.2,mBrass,0,-1.0,1.08,12,dG).rotation.x=PI/2;C(0.065,0.03,mWhite,0,-1.0,1.2,16,dG).rotation.x=PI/2;
-  /* feet, pan, puddle, contact shadow */
+
+  /* feet, pan, rising pan water, active leak stream, and overflowing floor flood */
   [0,1,2].forEach(function(k){var a=k*TAU/3;C(0.06,0.1,mDark,Math.sin(a)*0.8,-1.58,Math.cos(a)*0.8,12);});
   unit.add(new T.Mesh(new T.LatheGeometry([V(0.001,-1.63),V(1.32,-1.63),V(1.36,-1.5),V(1.4,-1.5)],64),mGalv));
-  var puddle=new T.Mesh(new T.CircleGeometry(1.31,48),mPuddle);puddle.rotation.x=-PI/2;puddle.position.y=-1.585;puddle.renderOrder=2;unit.add(puddle);
-  var shc=document.createElement('canvas');shc.width=shc.height=256;var shx=shc.getContext('2d'),shg=shx.createRadialGradient(128,128,30,128,128,126);shg.addColorStop(0,'rgba(0,0,0,0.42)');shg.addColorStop(0.55,'rgba(0,0,0,0.16)');shg.addColorStop(1,'rgba(0,0,0,0)');shx.fillStyle=shg;shx.fillRect(0,0,256,256);
-  var shadow=new T.Mesh(new T.PlaneGeometry(5.4,5.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));shadow.rotation.x=-PI/2;shadow.position.y=-1.645;scene.add(shadow);
+  var puddle=new T.Mesh(new T.CircleGeometry(1.34,48),mPuddle);puddle.rotation.x=-PI/2;puddle.position.y=-1.56;puddle.renderOrder=3;unit.add(puddle);
 
-  var cCopperNew=new T.Color(0xC6733C),cCopperOld=new T.Color(0x7B5234),cWaterCold=new T.Color(0x7FB6E8),cWaterHot=new T.Color(0xE8A98A),cSedClean=new T.Color(0xffffff),cSedSlime=new T.Color(0x8E9156);
-  var raf=0,auto=!reduced,drag=false,lastX=0,lastY=0,visible=true;
-  function frame(){raf=0;if(auto&&!drag){unit.rotation.y+=0.004;}renderer.render(scene,cam);if((auto||drag)&&visible){raf=requestAnimationFrame(frame);}}
+  /* realistic gravity-curved water arcs seeping from rusted tank base into full pan + spilling over pan rim */
+  var leakG=new T.Group();unit.add(leakG);
+  function arcMesh(pts,r){
+    var curve=new T.CatmullRomCurve3(pts.map(function(p){return new T.Vector3(p[0],p[1],p[2]);}));
+    var me=new T.Mesh(new T.TubeGeometry(curve,20,r,10,false),mLeakWater);
+    me.renderOrder=4;return me;
+  }
+  leakG.add(arcMesh([[0.82,-1.18,0.56],[0.96,-1.26,0.68],[1.06,-1.40,0.78],[1.10,-1.54,0.82]],0.024));
+  leakG.add(arcMesh([[-0.76,-1.20,0.62],[-0.90,-1.28,0.74],[-0.99,-1.42,0.83],[-1.03,-1.54,0.86]],0.020));
+  var leakDrops=[];
+  var dropPaths=[
+    [[0.82,-1.18,0.56],[1.10,-1.54,0.82]],
+    [[-0.76,-1.20,0.62],[-1.03,-1.54,0.86]],
+    [[0.36,-1.50,1.34],[0.52,-1.64,1.62]],
+    [[-0.58,-1.50,1.22],[-0.76,-1.64,1.48]]
+  ];
+  for(var ld=0;ld<8;ld++){
+    var dm=S(0.022+0.008*(ld%2),mLeakWater,0,-1.5,0,leakG);
+    dm.userData={p:dropPaths[ld%dropPaths.length],ph:(ld/8),rim:(ld>=4)};
+    dm.renderOrder=5;leakDrops.push(dm);
+  }
+  /* smooth water streams cascading flush over the drain pan lip onto the floor at yr 14-15 */
+  var rimSpill=arcMesh([[0.42,-1.52,1.24],[0.48,-1.495,1.34],[0.54,-1.55,1.42],[0.60,-1.635,1.50]],0.042);
+  unit.add(rimSpill);
+  var rimSpill2=arcMesh([[-0.62,-1.52,1.14],[-0.70,-1.495,1.22],[-0.78,-1.55,1.30],[-0.86,-1.635,1.38]],0.036);
+  unit.add(rimSpill2);
+
+  /* organic spreading floor puddle outside the drain pan (Years 14-15) */
+  var flc=document.createElement('canvas');flc.width=flc.height=512;var flx=flc.getContext('2d'),fli=flx.createImageData(512,512),fq=0;
+  for(var fy=0;fy<512;fy++){for(var fx2=0;fx2<512;fx2++,fq+=4){
+    var dx=(fx2-256)/256,dy=(fy-240)/256,rad=Math.sqrt(dx*dx+dy*dy),ang2=Math.atan2(dy,dx);
+    var lobe=0.66+0.16*Math.sin(ang2*3+0.8)+0.11*Math.cos(ang2*5-0.4)+0.12*fbm(dx*3.2+5,dy*3.2+5);
+    var edge=1-ss(lobe-0.06,lobe+0.02,rad);
+    var sheen=ss(0.45,0.75,fbm(dx*5+2,dy*5+9))*0.25;
+    var rimHighlight=ss(lobe-0.09,lobe-0.03,rad)*edge*0.35;
+    fli.data[fq]=clamp(66+68*sheen+110*rimHighlight,0,255);
+    fli.data[fq+1]=clamp(138+65*sheen+95*rimHighlight,0,255);
+    fli.data[fq+2]=clamp(192+50*sheen+60*rimHighlight,0,255);
+    fli.data[fq+3]=Math.round(edge*215);
+  }}
+  flx.putImageData(fli,0,0);
+  var floorTex=new T.CanvasTexture(flc);floorTex.encoding=T.sRGBEncoding;
+  var mFloorSpill=new T.MeshPhysicalMaterial({map:floorTex,transparent:true,opacity:0,roughness:0.06,metalness:0.12,depthWrite:false});
+  var floorSpill=new T.Mesh(new T.PlaneGeometry(5.6,5.6),mFloorSpill);
+  floorSpill.rotation.x=-PI/2;floorSpill.position.set(0.18,-1.638,0.32);floorSpill.renderOrder=2;unit.add(floorSpill);
+
+  var rippleRing=new T.Mesh(new T.RingGeometry(0.14,0.19,40),mRipple);
+  rippleRing.rotation.x=-PI/2;rippleRing.position.set(1.06,-1.512,0.80);rippleRing.renderOrder=6;unit.add(rippleRing);
+
+  var shc=document.createElement('canvas');shc.width=shc.height=256;var shx=shc.getContext('2d'),shg=shx.createRadialGradient(128,128,30,128,128,126);shg.addColorStop(0,'rgba(0,0,0,0.42)');shg.addColorStop(0.55,'rgba(0,0,0,0.16)');shg.addColorStop(1,'rgba(0,0,0,0)');shx.fillStyle=shg;shx.fillRect(0,0,256,256);
+  var shadow=new T.Mesh(new T.PlaneGeometry(5.4,5.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));shadow.rotation.x=-PI/2;shadow.position.y=-1.648;scene.add(shadow);
+
+  var cCopperNew=new T.Color(0xC6733C),cCopperOld=new T.Color(0x5E3820),cFlueNew=new T.Color(0x6E7780),cFlueOld=new T.Color(0x463B34);
+  var cWaterCold=new T.Color(0x7FB6E8),cWaterHot=new T.Color(0xE8A98A),cWaterRust=new T.Color(0xA8764C);
+  var cSedClean=new T.Color(0xffffff),cSedSlime=new T.Color(0x7F733E),cPudBlue=new T.Color(0x4D97CC),cPudRust=new T.Color(0x5E8594);
+  var raf=0,auto=!reduced,drag=false,lastX=0,lastY=0,visible=true,vAge=11,vTemp=120,animT=0;
+  function applyWaterColor(){
+    var k=clamp((vTemp-100)/50,0,1),ageMurk=clamp((vAge-7)/8,0,1)*0.55;
+    mWater.color.copy(cWaterCold).lerp(cWaterHot,k).lerp(cWaterRust,ageMurk);
+    mWater.opacity=0.20+0.06*k+0.12*ageMurk;
+  }
+  function frame(){
+    raf=0;
+    if(auto&&!drag){unit.rotation.y+=0.004;}
+    if(!reduced&&visible&&(vAge>=9)){
+      animT+=0.032;
+      if(drip.visible){drip.position.y=-1.34-((animT*0.45)%1)*0.22;}
+      if(vAge>=13){
+        for(var d=0;d<leakDrops.length;d++){
+          var du=leakDrops[d].userData;
+          leakDrops[d].visible=!du.rim||vAge>=14;
+          var ph=(animT*0.7+du.ph)%1,p0=du.p[0],p1=du.p[1];
+          leakDrops[d].position.set(p0[0]+(p1[0]-p0[0])*ph,p0[1]+(p1[1]-p0[1])*ph*ph,p0[2]+(p1[2]-p0[2])*ph);
+        }
+        var rp=(animT*0.55)%1;
+        rippleRing.scale.setScalar(0.5+rp*2.2);
+        mRipple.opacity=(1-rp)*0.52;
+      }
+    }
+    renderer.render(scene,cam);
+    if((auto||drag||(!reduced&&vAge>=9))&&visible){raf=requestAnimationFrame(frame);}
+  }
   function kick(){if(!raf){raf=requestAnimationFrame(frame);}}
   function size(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick();}
   canvas.addEventListener('pointerdown',function(e){drag=true;auto=false;lastX=e.clientX;lastY=e.clientY;canvas.style.cursor='grabbing';try{canvas.setPointerCapture(e.pointerId);}catch(x){}kick();});
@@ -603,15 +686,34 @@ function initViewer(){
   canvas.hidden=false;$('poster').setAttribute('hidden','');size();
   return {
     age:function(a){
-      jk.update(clamp((a-2)/13,0,1));ln.update(clamp((a-5)/10,0,1));
-      var H=0.02+0.3*Math.pow(a/15,1.3);sediment.scale.y=H;
-      for(var i=0;i<flakes.length;i++){var u=flakes[i].userData,on=a>=3&&i<(a-2)*3;flakes[i].visible=on;flakes[i].scale.setScalar(u.s);flakes[i].position.set(u.x,-1.12+H*sedY(u.x,u.z)+u.s*0.4,u.z);}
-      buildAnode(a);var t=a/15;mCopper.color.copy(cCopperNew).lerp(cCopperOld,t);mCopper.roughness=0.3+0.3*t;
-      for(var c=0;c<crusts.length;c++){crusts[c].visible=a>=8;crusts[c].scale.setScalar(0.5+0.9*clamp((a-8)/7,0,1));}
-      drip.visible=a>=9;crack.visible=crack2.visible=a>=13;mPuddle.opacity=a>=13?0.45+(a-13)*0.15:0;puddle.visible=a>=13;kick();},
+      vAge=a;
+      jk.update(clamp((a-1.5)/12.5,0,1));ln.update(clamp((a-4)/10,0,1));
+      var H=0.02+0.56*Math.pow(a/15,1.22);sediment.scale.y=H;
+      for(var i=0;i<flakes.length;i++){var u=flakes[i].userData,on=a>=3&&i<(a-2)*4;flakes[i].visible=on;flakes[i].scale.setScalar(u.s);flakes[i].position.set(u.x,-1.12+H*sedY(u.x,u.z)+u.s*0.4,u.z);}
+      buildAnode(a);var t=a/15;
+      mCopper.color.copy(cCopperNew).lerp(cCopperOld,t);mCopper.roughness=0.3+0.42*t;
+      mFlue.color.copy(cFlueNew).lerp(cFlueOld,clamp((a-5)/10,0,1));
+      applyWaterColor();
+      for(var c=0;c<crusts.length;c++){crusts[c].visible=a>=7;crusts[c].scale.setScalar(0.55+1.1*clamp((a-7)/8,0,1));}
+      drip.visible=a>=9;
+      crackG.visible=a>=12;
+      var leaking=a>=13,overflow=a>=14;
+      leakG.visible=leaking;
+      puddle.visible=leaking;
+      puddle.position.y=overflow?-1.518:-1.565;
+      mPuddle.color.copy(cPudBlue).lerp(cPudRust,clamp((a-13)/2,0,0.45));
+      mPuddle.opacity=leaking?(overflow?0.86:0.62):0;
+      rimSpill.visible=rimSpill2.visible=overflow;
+      floorSpill.visible=overflow;
+      var spillScale=a>=15?1.08:0.78;
+      floorSpill.scale.set(spillScale,spillScale,1);
+      mFloorSpill.opacity=overflow?(a>=15?0.92:0.68):0;
+      rippleRing.visible=leaking;
+      if(!leaking)mRipple.opacity=0;
+      kick();},
     cut:function(c){buildCut(c*2.27);kick();},
-    temp:function(f){var k=clamp((f-100)/50,0,1);mWater.color.copy(cWaterCold).lerp(cWaterHot,k);mWater.opacity=0.2+0.06*k;kick();},
-    growth:function(g){mFilm.opacity=g*0.6;mSed.color.copy(cSedClean).lerp(cSedSlime,g*0.75);mSed.roughness=0.95-0.5*g;kick();},
+    temp:function(f){vTemp=f;applyWaterColor();kick();},
+    growth:function(g){mFilm.opacity=g*0.72;mSed.color.copy(cSedClean).lerp(cSedSlime,g*0.8);mSed.roughness=0.95-0.5*g;kick();},
     stopAuto:function(){auto=false;}
   };
 }
@@ -660,7 +762,8 @@ function yearText(a){
   if(a<9)return 'The rust-blocker rod is about half gone. Rust starts where it can no longer protect.';
   if(a<11)return 'The side safety valve shows mineral crust and an occasional drip.';
   if(a<13)return 'Gritty buildup covers the bottom. The rust-blocker rod is nearly gone.';
-  return 'The lining has cracked. Water is pooling in the drain pan.';
+  if(a<14)return 'The lining has cracked. Rusty water is leaking into the drain pan.';
+  return 'The rusted tank has split — water is overflowing the pan onto the floor.';
 }
 function setAge(a){
   $('yrNum').textContent=a===0?'Brand new':'Year '+a;$('yrText').textContent=yearText(a);
