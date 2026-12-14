@@ -1,259 +1,753 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>heate.rs — Check Your Water Heater &amp; See Your Free Local Price</title>
-  <meta name="description" content="Find out if your water heater is about to leak in 20 seconds, see your local installed price range, and talk to one vetted local plumber with zero spam." />
-  <link rel="preload" as="image" href="./stills/gas-tank-50-y10-cut.webp" />
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heate.rs — Check Your Water Heater &amp; See Your Local Price</title>
+<meta name="claude:search" content="Interactive prototype of heate.rs, a site that helps homeowners decide when to replace a water heater. Spin and age a 3D water heater, drag a thermostat to see scald and bacteria ranges, run a sample Home Check by ZIP code, check a quote, and step through a quote request form. Clean industrial look in steel white with ember orange and cold blue. A clickable website mockup with sample data.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#F3F5F7;--surface:#FFFFFF;--ink:#10161C;--steel:#55626E;--line:#D3DAE0;--ember:#C13D0A;--on-ember:#FFFFFF;--ember-soft:#FCE9DF;--cold:#1B58B8;--cold-soft:#E4EDFB;--ok:#17663A;--ok-soft:#E3F4EA;--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace} /* layout: full-width bands on a 1120px measure; two-column splits that stack under 820px; colour only ever means temperature or risk */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0C1116;--surface:#141B22;--ink:#EDF1F4;--steel:#9BA8B3;--line:#27323C;--ember:#FF7B3F;--on-ember:#10161C;--ember-soft:#3A2015;--cold:#78AEFF;--cold-soft:#15263F;--ok:#6FD39A;--ok-soft:#12301F;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#0C1116;--surface:#141B22;--ink:#EDF1F4;--steel:#9BA8B3;--line:#27323C;--ember:#FF7B3F;--on-ember:#10161C;--ember-soft:#3A2015;--cold:#78AEFF;--cold-soft:#15263F;--ok:#6FD39A;--ok-soft:#12301F;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800}h3{font-size:19px;font-weight:700}p{margin:0}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}.band{padding:56px 0}.stack{display:flex;flex-direction:column;gap:16px}.stack>.tag{align-self:flex-start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr);gap:28px}.band{padding:40px 0}}
+input,select,button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ember{background:var(--ember);border-color:var(--ember);color:var(--on-ember)}.btn.ink,.btn[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}.muted{color:var(--steel)}.small{font-size:13px}
+.tag{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 7px;border:1px solid var(--line);border-radius:5px;color:var(--steel)}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-weight:600;font-size:14px}
+.field input,.field select{height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--surface);width:100%;min-width:0}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}.err{color:var(--ember);font-size:13px;font-weight:600}[hidden]{display:none!important}
+</style>
 </head>
 <body>
-<div id="app" class="h-app" data-theme="light">
 
-  <!-- MINIMAL STICKY HEADER -->
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="#top" class="wordmark">heate<span>.</span>rs</a>
-      <div class="header-cta">
-        <a id="hdr-call" href="tel:+15125550194" class="btn btn-outline btn-sm" onclick="openCallModal(event)">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="hdr-call-text">Call (512) 555-0194</span>
-        </a>
-        <button type="button" class="btn btn-primary btn-sm" onclick="focusFunnel()">See my local price</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-
-    <!-- =================================================================== -->
-    <!-- SCREEN 1: HERO — 1-TAP PRICE REVEAL + 3-BUTTON 3D CUTAWAY TANK      -->
-    <!-- =================================================================== -->
-    <section class="band band-white" style="border-top:0; padding-top:30px;">
-      <div class="wrap">
-
-        <!-- EMERGENCY SHUTOFF BANNER (Shows automatically if leaking or Emergency mode) -->
-        <div id="em-banner" hidden class="em-banner" role="region" aria-label="Emergency shutoff steps">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <strong style="color:var(--hot); font-size:1.02rem;">Leaking right now? Do these 3 things first:</strong>
-            <a id="em-call-btn" href="tel:+15125550194" class="btn btn-primary btn-sm" style="background:var(--hot);" onclick="openCallModal(event)">Call a plumber now</a>
-          </div>
-          <ol class="em-steps">
-            <li><strong>1. Shut off cold water:</strong> close the valve on the pipe above the tank.</li>
-            <li><strong>2. Cut gas or power:</strong> turn gas dial OFF, or flip the breaker off.</li>
-            <li><strong>3. Stay dry:</strong> keep out of water near wall outlets or cords.</li>
-          </ol>
-        </div>
-
-        <div class="grid-2">
-          <!-- LEFT: Plain Headline + 1-Tap Instant Price & Quote Card -->
-          <div>
-            <h1>Don’t wait for a $4,000 puddle.</h1>
-            <p class="lead">
-              Most water heaters quit around <button type="button" class="fact-tap" onclick="openSource('age')">10 years</button>, and <button type="button" class="fact-tap" onclick="openSource('leak')">7 in 10</button> end with water on the floor.
-            </p>
-
-            <div id="funnel-box" class="card card-strong" style="margin-top:18px;">
-              <div id="funnel-content"></div>
-            </div>
-          </div>
-
-          <!-- RIGHT: Real Rotatable 3D Cutaway Tank — JUST 3 SIMPLE BUTTONS -->
-          <div class="viewer-card" id="heater-3d" data-model-base="./models" data-unit="gas-tank-50" data-age="10" data-cut="82">
-            <div class="stage-wrap" data-stage>
-              <img id="stage-still" data-still-img src="./stills/gas-tank-50-y10-cut.webp" alt="3D cutaway of a water heater showing rust and mud buildup inside" class="stage-still" width="640" height="552" />
-            </div>
-
-            <!-- 3 giant buttons instead of 12 confusing sliders -->
-            <div class="stage-3btns" role="group" aria-label="See how a water heater wears out">
-              <button type="button" class="stage-btn" data-stage-yr="0" onclick="pickStage(0)">Brand new</button>
-              <button type="button" class="stage-btn active" data-stage-yr="10" onclick="pickStage(10)">10 years old</button>
-              <button type="button" class="stage-btn stage-btn-warn" data-stage-yr="15" onclick="pickStage(15)">About to leak</button>
-            </div>
-
-            <p id="stage-caption" style="margin:12px 0 4px; font-size:0.93rem; font-weight:650; color:var(--ink);">
-              10 years old: rust &amp; mud pile up on the bottom and start eating the tank.
-            </p>
-            <p class="subtle" style="margin:0;">
-              Drag the tank to spin it · Example of normal wear (every home is different).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SCREEN 2: 3 PLAIN REASONS + 1-CLICK HOT WATER SAFETY                -->
-    <!-- =================================================================== -->
-    <section class="band band-gray">
-      <div class="wrap">
-        <h2 style="margin-bottom:20px;">Why people swap an old tank before it pops</h2>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="stat-num mono" style="color:var(--hot);">7 in 10</div>
-            <h3>Quit by leaking</h3>
-            <p class="muted" style="font-size:0.93rem; margin:0;">
-              Almost <button type="button" class="fact-tap" onclick="openSource('leak')">70% fail with a leak or burst</button>, averaging <button type="button" class="fact-tap" onclick="openSource('leak')">$4,000 or more</button> in soaked-floor cleanup.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="stat-num mono" style="color:var(--ember);">10 years</div>
-            <h3>When most give out</h3>
-            <p class="muted" style="font-size:0.93rem; margin:0;">
-              About <button type="button" class="fact-tap" onclick="openSource('age')">3 in 4 quit by age 12</button> — and in hard-water towns, tanks can quit in <button type="button" class="fact-tap" onclick="openSource('hard')">6 years</button>.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="stat-num mono" style="color:var(--safe);">1/4 power</div>
-            <h3>Much lower bills</h3>
-            <p class="muted" style="font-size:0.93rem; margin:0;">
-              Hot water is <button type="button" class="fact-tap" onclick="openSource('energy')">18% of your energy bill</button>. New heat-pump tanks use about <button type="button" class="fact-tap" onclick="openSource('hpwh')">one quarter</button> the power.
-            </p>
-          </div>
-        </div>
-
-        <!-- 1-CLICK HOT WATER SAFETY (Zero science homework!) -->
-        <div class="safety-strip">
-          <div>
-            <h3 style="font-size:1.25rem; margin-bottom:6px;">Bonus: safer hot water in 1 click</h3>
-            <p id="safe-copy" class="muted" style="font-size:0.95rem; margin:0;">
-              A plain tank set to <button type="button" class="fact-tap" onclick="openSource('burn')">120°F</button> protects skin from quick burns, but sits right on the edge where <button type="button" class="fact-tap" onclick="openSource('germs')">tank germs grow (77–113°F)</button>.
-            </p>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="seg-toggle" role="group" aria-label="Compare plain tank vs safe mixer valve">
-              <button id="seg-plain" type="button" class="seg-btn active" onclick="setSafeView(false)">Plain tank (120°F)</button>
-              <button id="seg-mixer" type="button" class="seg-btn seg-btn-safe" onclick="setSafeView(true)">+ Safe mixer valve</button>
-            </div>
-            <button type="button" class="btn btn-safe btn-sm btn-block" onclick="startUpgradeFlow('New tank + safe mixer valve')">
-              Ask a local pro about a safe upgrade →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SCREEN 3: ZERO-PRESSURE CALL RELIEF + 1-LINE QUOTE CHECK            -->
-    <!-- =================================================================== -->
-    <section id="call-or-check" class="band band-white">
-      <div class="wrap grid-2 grid-2-eq">
-
-        <!-- LEFT: Make calling feel like instant relief -->
-        <div class="card-peach" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-          <div>
-            <div id="bottom-live-row" class="live-pill" style="margin-bottom:8px;">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span id="bottom-live-text">Open right now in 78704 · Hill Country Plumbing</span>
-            </div>
-            <h2>Want a real price in 2 minutes?</h2>
-            <p class="muted" style="font-size:0.96rem; margin:0;">
-              No call center. No 10-company spam. Just one local licensed plumber who can tell you what a swap actually costs in your home.
-            </p>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <a id="bottom-call-btn" href="tel:+15125550194" class="btn btn-primary btn-block" onclick="openCallModal(event)">
-              Call (512) 555-0194 for a free estimate
-            </a>
-            <button type="button" class="btn btn-outline btn-block" onclick="startCallbackFlow()">
-              Or have them call me in ~11 minutes →
-            </button>
-          </div>
-        </div>
-
-        <!-- RIGHT: Ultra-simple 1-line Quote Checker -->
-        <div id="quote-check" class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-          <div>
-            <h2>Already got a quote?</h2>
-            <p class="muted" style="font-size:0.94rem; margin-bottom:14px;">
-              Type the price a plumber gave you to see right away if it’s fair — no email needed.
-            </p>
-            <div style="display:flex; gap:10px; align-items:center;">
-              <input id="qc-amount" class="input mono" type="number" min="200" max="10000" step="50" value="2850" aria-label="Plumber quote amount in dollars" oninput="updateQuoteCheck()" style="font-weight:800;" />
-            </div>
-
-            <div class="qbar-wrap">
-              <div id="qc-pin-label" class="qbar-pin-label mono" style="left:47.5%;">Yours: $2,850</div>
-              <div class="qbar-track">
-                <div id="qc-normal-band" class="qbar-normal" style="left:23.3%; width:20%;"></div>
-                <div id="qc-pin" class="qbar-pin" style="left:47.5%;"></div>
-              </div>
-              <div style="display:flex; justify-content:space-between; margin-top:6px;" class="subtle mono">
-                <span>$0</span><span>Normal: $1,400 – $2,600</span><span>$6,000</span>
-              </div>
-            </div>
-            <p id="qc-verdict" style="margin:10px 0 0; font-size:0.95rem; font-weight:800; color:var(--ember);">
-              That’s above the normal range — worth getting a free second quote.
-            </p>
-          </div>
-
-          <button type="button" class="btn btn-dark btn-block" onclick="startUpgradeFlow('Want a free second quote')">
-            Get a free second quote →
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MINIMAL HONEST FOOTER -->
-  <footer class="site-footer">
-    <div class="wrap">
-      <p style="color:var(--ink); font-weight:700; margin-bottom:6px;">
-        Plain &amp; honest: heate.rs connects homeowners with independent licensed plumbers. We do not install water heaters ourselves.
-      </p>
-      <p style="margin-bottom:10px;">
-        Federal 25C tax credit ended after Dec 31, 2025 (<button type="button" class="fact-tap" onclick="openSource('irs')">IRS</button>) — ask about state and local utility rebates. New federal efficiency rules start <button type="button" class="fact-tap" onclick="openSource('rules2029')">May 6, 2029</button>, giving you more choices today.
-      </p>
-
-      <div class="source-inline">
-        <strong>Sources:</strong>
-        <a href="https://www.brotherhoodmutual.com/resources/safety-library/risk-management-articles/buildings-and-property/building-maintenance/maintain-water-heater-to-prevent-problems/" target="_blank" rel="noopener noreferrer">IBHS / Brotherhood Mutual</a>
-        <a href="https://www.ferguson.com/content/ideas-and-learning-center/trade-talk/boosting-water-heater-lifespan/" target="_blank" rel="noopener noreferrer">Ferguson</a>
-        <a href="https://www.energy.gov/energysaver/articles/water-heating" target="_blank" rel="noopener noreferrer">DOE</a>
-        <a href="https://www.energystar.gov/products/energy_star_home_upgrade/super_efficient_water_heater" target="_blank" rel="noopener noreferrer">ENERGY STAR</a>
-        <a href="https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html" target="_blank" rel="noopener noreferrer">CDC</a>
-        <a href="https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf" target="_blank" rel="noopener noreferrer">CPSC</a>
-        <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-06/pdf/2024-09209.pdf" target="_blank" rel="noopener noreferrer">Federal Register</a>
-      </div>
-
-      <details>
-        <summary class="link-btn subtle">Demo tester (try Emergency mode, Uncovered ZIP, or Dark theme)</summary>
-        <div class="demo-bar">
-          <button type="button" class="btn btn-outline btn-sm" onclick="setDemoMode('normal','78704')">Normal · Austin (78704)</button>
-          <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--hot); color:var(--hot);" onclick="setDemoMode('emergency','78704')">Emergency mode</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="setDemoMode('normal','99501')">Uncovered ZIP (99501)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleTheme()">Toggle Light / Dark</button>
-        </div>
-      </details>
-    </div>
-  </footer>
-
-  <!-- MOBILE STICKY BOTTOM BAR -->
-  <div id="mob-bar" class="mob-bar">
-    <a id="mob-call" href="tel:+15125550194" class="btn btn-outline" style="flex:1;" onclick="openCallModal(event)">Call local pro</a>
-    <button type="button" class="btn btn-primary" style="flex:1;" onclick="focusFunnel()">See my price</button>
-  </div>
-
-  <!-- SOURCE / CALL MODAL -->
-  <div id="modal" hidden class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="m-title" onclick="if(event.target===this)this.hidden=true">
-    <div class="modal-box">
-      <div class="modal-head">
-        <strong id="m-title" style="font-size:1.05rem;">Source</strong>
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modal').hidden=true">Close</button>
-      </div>
-      <div id="m-body" style="font-size:0.93rem; color:var(--muted); line-height:1.55;"></div>
-    </div>
-  </div>
-
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
+.mark{font:800 22px/1 var(--display);text-decoration:none;letter-spacing:-.02em}.mark b{color:var(--ember)}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:500}.nav a{text-decoration:none;padding:8px 0}.nav a:hover{color:var(--ember)}
+.top-ctas{display:flex;align-items:center;gap:10px}.top-ctas .btn{white-space:nowrap}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft);flex:none}
+@media (max-width:860px){.nav{display:none}.top-ctas{margin-left:auto}}
+@media (max-width:540px){#topCallBtn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<a class="mark" href="#top">heate<b>.</b>rs</a>
+<nav class="nav" aria-label="Sections"><a href="#safety">Safety</a><a href="#reasons">Why replace</a><a href="#check">Home Check</a><a href="#quote-check">Check a quote</a><a href="#emergency">Emergency</a></nav>
+<div class="top-ctas">
+<a class="btn" id="topCallBtn" href="#emergency" style="min-height:42px;padding:0 14px;font-size:14px"><span class="dot-live" aria-hidden="true"></span>(555) 010-0142</a>
+<a class="btn ember" href="#quotes" style="min-height:42px;padding:0 16px;font-size:14px">See local price</a>
 </div>
+</div></header>
 
-<script src="./app.js" defer></script>
+<style>
+.hero h1{font-size:clamp(34px,5.6vw,56px);font-weight:800}
+.hero .split{align-items:center}.hero form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.hero form .field{flex:1 1 160px}
+.quick-acts{display:flex;gap:10px;flex-wrap:wrap}
+.quick-acts .btn{min-height:44px;font-size:14px;padding:0 14px}
+.quick-acts .btn.urg{border-color:var(--ember);background:var(--ember-soft);color:var(--ember)}
+.trust{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--steel)}
+.trust li{display:flex;gap:8px;align-items:center}.trust b{color:var(--ok)}
+.stage{position:relative;height:440px;border-radius:12px;background:var(--ground);overflow:hidden}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}.stage canvas{cursor:grab;touch-action:pan-y}
+.yr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.yr b{font:800 30px/1 var(--display)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets .btn{flex:1 1 90px;min-height:38px;padding:0 10px;font-size:13px;border-color:var(--line)}
+.presets .btn[aria-pressed="true"]{border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ember);height:32px}
+.issues{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.issues button{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--steel);cursor:pointer}
+.issues button:hover{border-color:var(--ember)}
+.issues button.on{background:var(--ember-soft);border-color:var(--ember);color:var(--ink);font-weight:600}
+</style>
+<main id="top">
+<section class="band hero"><div class="wrap split">
+<div class="stack" style="gap:18px">
+<h1>Don't wait for a $4,000 puddle.</h1>
+<p style="font-size:18px;max-width:34em">Most water heaters quit around year 11 — and 7 in 10 end with water on the floor. Enter your ZIP to see your risk and local price in 10 seconds.</p>
+<form id="heroForm" novalidate>
+<div class="field"><label for="heroZip">Your ZIP code</label><input id="heroZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"></div>
+<button class="btn ember" type="submit">See my local price</button>
+</form>
+<div class="quick-acts">
+<button class="btn urg" type="button" id="heroUrgentBtn">Leaking or no hot water right now →</button>
+<a class="btn" id="heroCallBtn" href="#emergency"><span class="dot-live" aria-hidden="true"></span>Call a local pro now</a>
+</div>
+<ul class="trust">
+<li><b>✓</b><span>1 vetted local plumber — never shared with 10 companies</span></li>
+<li><b>✓</b><span>Free price estimate — zero pressure to buy</span></li>
+<li><b>✓</b><span>Talk straight to a real local pro, not a call center</span></li>
+</ul>
+<p class="small muted"><span class="tag">Sample</span> ZIP is prefilled for this demo. Type your own, or any ZIP starting with <b>5</b> to see our honest no-installer path.</p>
+</div>
+<div class="card stack" style="gap:14px">
+<div class="stage" id="stage">
+<svg id="poster" viewBox="0 0 300 400" role="img" aria-label="Cutaway drawing of a gas water heater"><rect x="95" y="60" width="110" height="270" rx="14" fill="none" stroke="currentColor" stroke-width="3"/><rect x="106" y="74" width="88" height="244" rx="8" fill="var(--cold-soft)"/><rect id="svgSed" x="106" y="288" width="88" height="30" fill="var(--ember)" opacity=".8"/><rect x="146" y="60" width="8" height="258" fill="var(--steel)"/><rect id="svgAnode" x="170" y="74" width="3" height="150" fill="var(--ink)"/><rect x="120" y="30" width="8" height="34" fill="var(--cold)"/><rect x="172" y="30" width="8" height="34" fill="var(--ember)"/><rect x="80" y="332" width="140" height="8" rx="3" fill="var(--steel)"/></svg>
+<canvas id="gl" hidden tabindex="0" aria-label="3D water heater. Drag or use the arrow keys to spin it."></canvas>
+</div>
+<div class="yr"><b id="yrNum">Year 11</b><span id="yrText" class="muted">Gritty buildup covers the bottom. The rust-blocker rod is almost gone.</span></div>
+<div class="presets" id="agePresets" role="group" aria-label="Quick tank age presets">
+<button class="btn" type="button" data-preset-age="0" aria-pressed="false">Brand new</button>
+<button class="btn" type="button" data-preset-age="11" aria-pressed="true">Year 11</button>
+<button class="btn" type="button" data-preset-age="14" aria-pressed="false">About to leak</button>
+</div>
+<div class="sl"><label for="age">Age the tank</label><input id="age" type="range" min="0" max="15" value="11"></div>
+<div class="sl"><label for="cut">Cut it open</label><input id="cut" type="range" min="0" max="100" value="70"></div>
+<div class="issues" id="issues" aria-label="Problems that appear with age"></div>
+<p class="small muted">Drag the heater to spin it, or tap any milestone above. Illustration of typical aging; actual wear varies.</p>
+</div>
+</div></section>
+
+<style>
+.thermo{position:relative;height:56px;margin-top:6px}
+.thermo .trk{position:absolute;left:0;right:0;top:22px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--cold) 0%,var(--cold) 26%,var(--steel) 26%,var(--steel) 44%,var(--line) 44%,var(--line) 80%,var(--ember) 80%)}
+.thermo span{position:absolute;top:40px;font:500 11px/1 var(--mono);color:var(--steel);transform:translateX(-50%)}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:520px){.readout{grid-template-columns:minmax(0,1fr)}}
+.readout .card b{display:block;font:800 24px/1.1 var(--display);margin:6px 0}
+#tempNum{font:800 54px/1 var(--display);font-variant-numeric:tabular-nums}
+.lensrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}#lens{width:180px;height:180px;border-radius:50%;flex:none}
+</style>
+<section class="band" id="safety" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap split">
+<div class="stack">
+<h2>Too cool grows germs. Too hot burns skin.</h2>
+<p style="max-width:34em">Most heaters sit at 120°F so nobody gets burned. That's also close to the range where tank germs grow, and gritty buildup in an old tank gives them a place to hide. Slide the temperature to see both risks move.</p>
+<p class="small muted">Growth range and storage guidance: <a href="https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html">CDC</a>. Burn times: <a href="https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf">CPSC</a>. The water in the 3D tank above changes colour with this setting.</p>
+<div class="lensrow"><canvas id="lens" width="360" height="360" role="img" aria-label="Illustration of rod-shaped bacteria seen through a microscope"></canvas><div class="stack" style="gap:6px;flex:1 1 180px"><span class="tag">Illustration</span><b id="lensHead">Growth conditions: possible</b><span class="small muted" id="lensText">Warm water plus an aged tank.</span><span class="small muted">Shows conditions an old tank can create — not a test of your water.</span></div></div>
+</div>
+<div class="stack">
+<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span id="tempNum">120°F</span><span class="muted" id="tempWhere">in the tank and at the tap</span></div>
+<div class="field"><label for="temp">Thermostat setting</label><input id="temp" type="range" min="100" max="150" value="120"></div>
+<div class="thermo" aria-hidden="true"><div class="trk"></div><span style="left:0%;transform:none">100</span><span style="left:26%">113</span><span style="left:44%">122</span><span style="left:80%">140</span><span style="left:100%;transform:translateX(-100%)">150</span></div>
+<div class="readout">
+<div class="card"><span class="tag">Germs</span><b id="bacHead">Edge of the growth range</b><span class="small muted" id="bacText"></span></div>
+<div class="card"><span class="tag">Skin burns</span><b id="burnHead">About 5 minutes</b><span class="small muted" id="burnText"></span></div>
+</div>
+<button class="btn" id="valveBtn" type="button" aria-pressed="false">Add a safe mixing valve</button>
+<p class="small muted" id="valveText">A mixing valve blends in cold water after the tank, so you can store hot (140°F) and pour safe (120°F).</p>
+<button class="btn ember" id="safetyQuoteBtn" type="button">Ask a local pro about a safe upgrade →</button>
+</div>
+</div></section>
+
+<style>
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:28px 0 0;padding:0}
+@media (max-width:760px){.reasons{grid-template-columns:minmax(0,1fr)}}
+.reasons.all{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.reasons li{display:flex;flex-direction:column;gap:8px}.reasons .n{font:500 13px/1 var(--mono);color:var(--ember)}
+.reasons:not(.all) li.extra{display:none}
+</style>
+<section class="band" id="reasons"><div class="wrap">
+<h2 style="max-width:20em">3 big reasons not to wait for a flood</h2>
+<ol class="reasons" id="reasonsList">
+<li class="card"><span class="n">01</span><h3>The odds turn after year 10</h3><p class="small muted">One insurer study put the average failure age at 10.7 years. About 75% had failed by 12.</p></li>
+<li class="card"><span class="n">02</span><h3>When a tank fails, it floods</h3><p class="small muted">Nearly 70% of failures in that study were a leak or a burst. Damage runs $4,000 or more.</p></li>
+<li class="card"><span class="n">03</span><h3>Your schedule, not an emergency</h3><p class="small muted">A planned swap means comparing quotes. An emergency means whatever is on the truck.</p></li>
+<li class="card extra"><span class="n">04</span><h3>Repairs don't save a dying tank</h3><p class="small muted">A new valve or element does nothing for a tank that is corroding from the inside.</p></li>
+<li class="card extra"><span class="n">05</span><h3>It's your second-biggest energy cost</h3><p class="small muted">Water heating is about 18% of the energy a home uses.</p></li>
+<li class="card extra"><span class="n">06</span><h3>New heaters are far better</h3><p class="small muted">A certified heat pump unit runs on about a quarter of the energy. Gas tankless lasts around 20 years.</p></li>
+<li class="card extra"><span class="n">07</span><h3>Hot water that keeps up</h3><p class="small muted">The heater that came with the house was sized for whoever lived there before.</p></li>
+<li class="card extra"><span class="n">08</span><h3>A safety reset</h3><p class="small muted">Stuck relief valves, drifting thermostats and corroded venting are all replaced in one visit.</p></li>
+<li class="card extra"><span class="n">09</span><h3>Hard water ages it faster</h3><p class="small muted">In hard-water areas an unserviced tank can be finished in as little as 6 years.</p></li>
+<li class="card extra"><span class="n">10</span><h3>More choice before 2029</h3><p class="small muted">New federal efficiency standards for water heaters apply from May 6, 2029.</p></li>
+</ol>
+<div style="margin-top:16px"><button class="btn" id="moreReasonsBtn" type="button" style="min-height:42px;font-size:14px">Show all 10 reasons</button></div>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.checks{display:flex;flex-direction:column;gap:4px;border:0;margin:0;padding:0}.checks legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px}.checks input{width:20px;height:20px;accent-color:var(--ember)}
+.score{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.score b{font:800 40px/1 var(--display);color:var(--ember)}
+.score span{font:500 15px/1 var(--mono)}.score.low b{color:var(--ok)}.bar.low i.on{background:var(--ok)}
+.bar{display:flex;gap:6px}.bar i{flex:1;height:12px;border-radius:6px;background:var(--line)}.bar i.on{background:var(--ember)}
+.facts{list-style:none;margin:0;padding:0}.facts li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.facts li span:last-child{font-weight:600;text-align:right}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row .field{flex:1 1 180px}
+.ok{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600;font-size:14px}
+</style>
+<section class="band" id="check" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+<div class="stack" style="max-width:40em;margin-bottom:28px"><h2>Home Check</h2><p>Start with a ZIP. Every answer you add sharpens the estimate, and the result is never hidden behind a form.</p></div>
+<div class="split">
+<form class="stack" id="checkForm" novalidate>
+<div class="grid2">
+<div class="field"><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"><span class="err" id="zipErr" hidden>Enter a 5-digit ZIP code.</span></div>
+<div class="field"><label for="built">Year your home was built</label><input id="built" inputmode="numeric" maxlength="4"></div>
+<div class="field"><label for="htype">Heater type</label><select id="htype"><option value="tank">Tank</option><option value="tankless">Tankless</option></select></div>
+<div class="field"><label for="hage">Heater age</label><select id="hage"><option value="">Not sure</option><option value="1">0 to 2 years</option><option value="4">3 to 5 years</option><option value="7">6 to 8 years</option><option value="10">9 to 11 years</option><option value="13">12 to 14 years</option><option value="16">15 years or more</option></select></div>
+</div>
+<fieldset class="checks"><legend>Noticed any of these?</legend>
+<label><input type="checkbox" id="symRumble"> Rumbling or popping sounds</label>
+<label><input type="checkbox" id="symRust"> Rusty or cloudy hot water</label>
+<label><input type="checkbox" id="symLeak"> Water around the base</label>
+</fieldset>
+<p class="small muted"><span class="tag">Sample</span> Neighborhood figures here are generated from the ZIP for the demo. The live site reads them from census and water-quality tables.</p>
+</form>
+<div class="card stack" aria-live="polite">
+<div><p class="small muted" id="resWhere">Homes near ZIP 60614</p><h3 id="resHead" style="font-size:24px;margin-top:4px">Worth keeping an eye on.</h3></div>
+<div class="score" id="resScore"><b id="resBand">Moderate</b><span id="resPct">7 to 43%</span></div>
+<div class="bar" id="resBar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="small">Chance it needs replacing in the next 24 months. <span class="tag" id="resConf">Neighborhood estimate</span></p>
+<ul class="facts" id="resFacts"></ul>
+<div id="resCovered" class="stack" style="gap:10px">
+<a class="btn ember" href="#quotes" id="resQuotes">See my exact local quote</a>
+<a class="btn" href="#emergency" id="resCallBtn"><span class="dot-live" aria-hidden="true"></span>Call (555) 010-0142 for a 2-min estimate</a>
+<a class="btn" href="#emergency" id="resUrgent" hidden>It's leaking: what to do right now</a>
+<p class="small muted">1 vetted local plumber — never shared with 10 companies. Zero obligation.</p>
+</div>
+<div id="resNoCov" class="stack" hidden style="background:var(--cold-soft);border-radius:10px;padding:16px">
+<h3>We don't have an installer in this ZIP yet.</h3><p class="small">We'd rather tell you now than take your number and leave you waiting. Leave an email and we'll send one message when we do.</p>
+</div>
+<form class="row" id="reportForm" novalidate>
+<div class="field"><label for="reportEmail">Not ready? Get this by email</label><input id="reportEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<button class="btn ink" type="submit" id="reportBtn">Email my report</button>
+</form>
+<button class="btn" type="button" id="remindBtn">Remind me when it turns 10</button>
+<p class="err" id="reportErr" hidden>Enter an email address like name@example.com.</p>
+<p class="ok" id="reportOk" hidden></p>
+<p class="small muted">Email only. An email signup never triggers a call. An estimate from area data, not an inspection of your unit.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.qbar{position:relative;height:50px}.qbar .trk{position:absolute;left:0;right:0;top:26px;height:12px;border-radius:6px;background:var(--line)}
+.qbar .typ{position:absolute;top:26px;height:12px;border-radius:6px;background:var(--ink)}
+.qbar .me{position:absolute;top:16px;width:4px;height:32px;border-radius:2px;background:var(--ember);transform:translateX(-2px)}
+.qbar .lab{position:absolute;top:0;font:500 11px/1 var(--mono);color:var(--ember);transform:translateX(-50%);white-space:nowrap}
+</style>
+<section class="band" id="quote-check"><div class="wrap split">
+<div class="stack">
+<h2>Already have a quote? See if it's fair.</h2>
+<p style="max-width:34em">Enter what you were quoted. You'll see where it sits against a typical range, and the honest reasons a quote can run higher.</p>
+<form class="grid2" id="quoteForm" novalidate>
+<div class="field"><label for="qAmt">Your quote, in dollars</label><input id="qAmt" inputmode="numeric" value="2850"></div>
+<div class="field"><label for="qType">What was quoted</label><select id="qType"><option value="tank">Tank</option><option value="tankless">Tankless</option><option value="heatpump">Heat pump</option></select></div>
+</form>
+<p class="small muted"><span class="tag">Sample</span> Ranges are illustrative national figures, not local prices.</p>
+</div>
+<div class="card stack">
+<h3 id="qHead" style="font-size:24px">Above the typical range</h3>
+<p id="qText">Most tank installs fall between $900 and $2,500.</p>
+<div class="qbar" aria-hidden="true"><div class="trk"></div><div class="typ" id="qTyp"></div><div class="me" id="qMe"></div><div class="lab" id="qLab">Yours</div></div>
+<div style="display:flex;justify-content:space-between" class="small muted"><span>$0</span><span>$6,000</span></div>
+<ul class="facts"><li><span>Permit and inspection fees</span><span>Common</span></li><li><span>Bringing venting or valves up to code</span><span>Common</span></li><li><span>Moving the heater, or tight access</span><span>Sometimes</span></li><li><span>Longer warranty or a bigger tank</span><span>Your choice</span></li></ul>
+<a class="btn ember" href="#quotes">Get a second quote</a>
+</div>
+</div></section>
+
+<style>
+.steps{display:flex;gap:6px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--ember)}
+.opts{display:grid;gap:10px}.opts .btn{justify-content:space-between;min-height:58px;font-size:17px;text-align:left}
+.opts .btn small{font:500 12px/1 var(--mono);color:var(--ember)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--ground);border:1px solid var(--line)}
+.next{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:n}.next li{display:flex;gap:12px;counter-increment:n}.next li::before{content:counter(n);font:800 16px/1.5 var(--display);color:var(--ember)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg .btn{flex:1 1 90px}
+</style>
+<section class="band" id="quotes" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap split">
+<div class="stack">
+<h2>Get quotes</h2>
+<p style="max-width:32em">A few taps, no typing until the end. You see who will contact you and what happens next before anyone asks for your number.</p>
+<p class="small muted">heate.rs connects you with installers. We don't install.</p>
+</div>
+<div class="card stack" id="flow" aria-live="polite">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><button class="btn" type="button" id="backBtn" style="min-height:40px;padding:0 14px" hidden>Back</button><span class="small muted" id="stepLabel" style="margin-left:auto">Step 1 of 6</span></div>
+<div class="steps" id="stepBar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="stack" data-step="what"><h3 style="font-size:24px">What's going on with your water heater?</h3><div class="opts">
+<button class="btn" type="button" data-k="what" data-v="Leaking"><span>It's leaking</span><small>URGENT</small></button>
+<button class="btn" type="button" data-k="what" data-v="No hot water"><span>No hot water</span><small>URGENT</small></button>
+<button class="btn" type="button" data-k="what" data-v="Old unit">It's old and I want to plan ahead</button>
+<button class="btn" type="button" data-k="what" data-v="Upgrade">I want to upgrade</button>
+<button class="btn" type="button" data-k="what" data-v="Looking">Just looking for now</button></div></div>
+
+<div class="stack" data-step="type" hidden><h3 style="font-size:24px">What kind is it?</h3><div class="opts">
+<button class="btn" type="button" data-k="type" data-v="Gas tank">Gas tank</button><button class="btn" type="button" data-k="type" data-v="Electric tank">Electric tank</button>
+<button class="btn" type="button" data-k="type" data-v="Tankless">Tankless</button><button class="btn" type="button" data-k="type" data-v="Type unknown">Not sure</button></div></div>
+
+<div class="stack" data-step="age" hidden><h3 style="font-size:24px">Roughly how old is it?</h3><div class="opts">
+<button class="btn" type="button" data-k="age" data-v="0 to 5 years">0 to 5 years</button><button class="btn" type="button" data-k="age" data-v="6 to 10 years">6 to 10 years</button>
+<button class="btn" type="button" data-k="age" data-v="11 to 15 years">11 to 15 years</button><button class="btn" type="button" data-k="age" data-v="Over 15 years">Over 15 years</button>
+<button class="btn" type="button" data-k="age" data-v="Age unknown">Not sure</button></div></div>
+
+<div class="stack" data-step="owner" hidden><h3 style="font-size:24px">Do you own the home?</h3><div class="opts">
+<button class="btn" type="button" data-k="owner" data-v="Owner">Yes, I own it</button><button class="btn" type="button" data-k="owner" data-v="Renter">No, I rent</button></div></div>
+
+<div class="stack" data-step="when" hidden><h3 style="font-size:24px">When do you want this done?</h3><div class="opts">
+<button class="btn" type="button" data-k="when" data-v="Today">Today</button><button class="btn" type="button" data-k="when" data-v="This week">This week</button>
+<button class="btn" type="button" data-k="when" data-v="This month">This month</button><button class="btn" type="button" data-k="when" data-v="Researching">Just researching</button></div></div>
+
+<form class="stack" data-step="contact" id="contactForm" novalidate hidden>
+<h3 style="font-size:24px">Here's who will help, and what happens next.</h3>
+<div class="chips" id="sumChips"></div>
+<div class="stack" id="conCovered">
+<div style="background:var(--ground);border-radius:10px;padding:16px" class="stack"><div><b>Sample Plumbing Co.</b> <span class="tag">Placeholder</span><br><span class="small muted" id="conArea">Licensed installer serving ZIP 60614</span></div>
+<ol class="next"><li>They get your request the moment you send it.</li><li>They contact you within 15 minutes, the way you choose below.</li><li>You get a written quote. No obligation.</li></ol></div>
+<div class="stack" style="gap:8px"><span style="font-weight:600;font-size:14px">How should they reach you?</span><div class="seg" id="segMethod"><button class="btn" type="button" aria-pressed="true" data-v="Call">Call</button><button class="btn" type="button" aria-pressed="false" data-v="Text">Text</button><button class="btn" type="button" aria-pressed="false" data-v="Email">Email</button></div></div>
+<div class="grid2"><div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name"></div><div class="field"><label for="cPhone">Mobile number</label><input id="cPhone" type="tel" autocomplete="tel" inputmode="tel"></div></div>
+<div class="field"><label for="cEmail">Email, for your quote and report</label><input id="cEmail" type="email" autocomplete="email"></div>
+<p class="err" id="conErr" hidden></p>
+<p class="small muted"><span class="tag">Draft wording</span> By tapping Get my quotes, you agree that Sample Plumbing Co. may call or text you at this number about this request, including with automated technology. Consent is not a condition of any purchase.</p>
+<button class="btn ember" type="submit">Get my quotes</button>
+</div>
+<div class="stack" id="conNoCov" hidden><p>We don't have an installer for this ZIP yet, so we won't take your number. Use the Home Check above to get your report by email and a note when one is available.</p><a class="btn" href="#check">Back to my Home Check</a></div>
+</form>
+
+<div class="stack" data-step="renter" hidden><h3 style="font-size:24px">Your landlord handles this one.</h3><p>Water heater repair and replacement are normally the owner's job. Send them your Home Check result so they have the facts, and keep the emergency steps handy.</p><div class="seg"><a class="btn" href="#check">Open my Home Check</a><a class="btn" href="#emergency">Emergency steps</a></div></div>
+
+<div class="stack" data-step="looking" hidden><h3 style="font-size:24px">No pressure.</h3><p>Run the Home Check to see where your heater stands, or set a reminder for when it reaches 10 years.</p><div class="seg"><a class="btn ink" href="#check">Run the Home Check</a></div></div>
+
+<div class="stack" data-step="done" hidden><p class="ok">Request ready. In this prototype nothing was sent.</p><h3 style="font-size:24px" id="doneHead">Sample Plumbing Co. will call you within 15 minutes.</h3><div class="chips" id="doneChips"></div>
+<div style="background:var(--ground);border-radius:10px;padding:16px" class="stack"><span class="small muted">You'd get this from us 48 hours later</span><b>Did an installer reach you?</b><div class="seg"><button class="btn" type="button" data-reach="yes">Yes</button><button class="btn" type="button" data-reach="no">No, not yet</button></div><p class="small" id="reachText" hidden></p></div>
+<button class="btn" type="button" id="restartBtn">Start over</button></div>
+</div>
+</div></section>
+
+<style>
+.emg{background:var(--ember-soft);border:1px solid var(--ember);border-radius:14px;padding:24px}
+.phone{font:800 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.foot{font-size:13px;color:var(--steel)}.foot ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:32px}@media (max-width:620px){.foot ul{columns:1}}
+.bottom{display:none}@media (max-width:820px){.bottom{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:var(--surface);border-top:1px solid var(--line)}.bottom .btn{flex:1}body{padding-bottom:72px}}
+</style>
+<section class="band" id="emergency"><div class="wrap"><div class="emg split">
+<div class="stack"><h2>Leaking right now? Do these three things first.</h2>
+<ol class="next" style="font-size:17px"><li>Shut the cold water valve on the pipe above the heater.</li><li>Gas: turn the dial to off. Electric: switch off its breaker.</li><li>Stay out of water that is near outlets or cords.</li></ol>
+<p class="small muted">Reviewed by a licensed plumber on the live site. <span class="tag">Placeholder</span></p></div>
+<div class="stack"><div id="emPhoneWrap" class="stack" style="gap:8px"><span class="tag">Open local line · Sample</span><div class="phone">(555) 010-0142</div><p>Talk straight to a licensed local installer while one is open in your ZIP — no call center.</p></div><button class="btn ember" type="button" id="urgentBtn">Have an installer call me now</button></div>
+</div></div></section>
+</main>
+
+<footer class="band foot" style="padding-top:0"><div class="wrap">
+<p><b>heate.rs prototype.</b> We connect homeowners with independent licensed installers and do not install anything ourselves. Every figure marked Sample is invented for this demo. Note: the federal 25C tax credit ended for units installed after Dec 31, 2025 (<a href="https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-act-obbb">IRS</a>) — ask about state and local utility rebates instead.</p>
+<p style="margin-top:12px">Sources for the facts on this page:</p>
+<ul>
+<li><a href="https://www.brotherhoodmutual.com/resources/safety-library/risk-management-articles/buildings-and-property/building-maintenance/maintain-water-heater-to-prevent-problems/">Failure age and causes, citing IBHS</a></li>
+<li><a href="https://www.energy.gov/energysaver/articles/water-heating">Share of home energy use, DOE</a></li>
+<li><a href="https://www.energystar.gov/products/energy_star_home_upgrade/super_efficient_water_heater">Heat pump energy use, ENERGY STAR</a></li>
+<li><a href="https://www.energystar.gov/products/whole_home_tankless_gas_water_heaters/benefits-savings">Tankless life expectancy, ENERGY STAR</a></li>
+<li><a href="https://www.ferguson.com/content/ideas-and-learning-center/trade-talk/boosting-water-heater-lifespan/">Hard water and tank life, Ferguson</a></li>
+<li><a href="https://www.govinfo.gov/content/pkg/FR-2024-05-06/pdf/2024-09209.pdf">2029 efficiency standards, Federal Register</a></li>
+<li><a href="https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html">Legionella growth range, CDC</a></li>
+<li><a href="https://www.dhs.wisconsin.gov/publications/p03812.pdf">Growth up to 122°F, Wisconsin DHS</a></li>
+<li><a href="https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf">Tap water burn times, CPSC</a></li>
+<li><a href="https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-act-obbb">Federal 25C credit expiration, IRS</a></li>
+</ul>
+</div></footer>
+<div class="bottom"><a class="btn" id="mobCallBtn" href="#emergency">Call pro</a><a class="btn ember" href="#quotes">See local price</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 3D viewer ---------- */
+var viewer=null;
+function initViewer(){
+  var T=window.THREE,stage=$('stage'),canvas=$('gl');
+  if(!T)return null;
+  var renderer;
+  try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(e){return null;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=0.74;
+  var scene=new T.Scene(),PI=Math.PI,TAU=PI*2;
+  var cam=new T.PerspectiveCamera(30,1,0.1,80);cam.position.set(0,1.7,9.0);cam.lookAt(0,0.45,0);
+  function V(x,y){return new T.Vector2(x,y);}
+
+  /* studio environment: soft boxes that the metal and water reflect */
+  var env=new T.Scene();
+  env.add(new T.Mesh(new T.SphereGeometry(40,16,12),new T.MeshBasicMaterial({color:0x30363d,side:T.BackSide})));
+  function panel(w,h,x,y,z,c,k){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);}
+  panel(16,10,0,14,5,0xffffff,2.2);panel(9,12,-13,4,7,0xfff0dc,2.6);panel(9,12,13,3,3,0xdbe7ff,0.8);panel(12,5,0,2,-14,0xffffff,0.6);panel(40,40,0,-8,0,0x8a8f96,0.3);
+  var pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,0.03).texture;pm.dispose();
+  var key=new T.DirectionalLight(0xfff4e6,0.9);key.position.set(-4,6,5);scene.add(key);
+  scene.add(new T.HemisphereLight(0xffffff,0x6b7480,0.12));
+
+  /* noise */
+  function hsh(x,y){var h=(Math.imul(x,374761393)+Math.imul(y,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296;}
+  function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hsh(xi,yi),b=hsh(xi+1,yi),c=hsh(xi,yi+1),d=hsh(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+  function fbm(x,y){var s=0,a=0.5;for(var o=0;o<4;o++){s+=a*vn(x,y);x=x*2.03+17;y=y*2.03+9;a*=0.5;}return s/0.9375;}
+  function ss(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
+
+  /* a painted surface that rusts in patches and streaks as t goes 0..1 */
+  function aged(w,h,base,old,baseRough,bias,trim){
+    var c=document.createElement('canvas'),r=document.createElement('canvas');c.width=r.width=w;c.height=r.height=h;
+    var cx=c.getContext('2d'),rx=r.getContext('2d'),ci=cx.createImageData(w,h),ri=rx.createImageData(w,h),F=new Float32Array(w*h),D=new Float32Array(w*h),i=0;
+    for(var y=0;y<h;y++){for(var x=0;x<w;x++,i++){var u=x/w,v=y/h;
+      var n=0.62*fbm(u*9,v*4.5)+0.38*fbm(u*34+40,v*17+40),streak=ss(0.6,0.78,fbm(u*90+7,v*1.6))*(1-v*0.6);
+      F[i]=n+0.3*streak+bias(u,v);D[i]=fbm(u*60+80,v*30+80);}}
+    var ct=new T.CanvasTexture(c),rt=new T.CanvasTexture(r);ct.encoding=T.sRGBEncoding;ct.wrapS=rt.wrapS=T.RepeatWrapping;
+    function update(t){
+      var thr=1.7-1.08*t,dc=ci.data,dr=ri.data,k=0,b0=base[0]+(old[0]-base[0])*t*0.6,b1=base[1]+(old[1]-base[1])*t*0.6,b2=base[2]+(old[2]-base[2])*t*0.6;
+      for(var j=0;j<w*h;j++,k+=4){
+        var f=F[j],d=D[j],a=t>0?ss(thr,thr+0.14,f):0,st=t>0?ss(thr-0.18,thr,f)*0.55*(1-a):0;
+        var br=b0+(196-b0)*st,bg=b1+(138-b1)*st,bb=b2+(84-b2)*st,dirt=1-0.05*d*t;if(trim){var px=j%w,py=(j/w)|0;if(py<6||py>h-7){dirt*=0.8;}else if(px>170&&px<173){dirt*=0.78;}}
+        dc[k]=(br+(92+110*d-br)*a)*dirt;dc[k+1]=(bg+(40+62*d-bg)*a)*dirt;dc[k+2]=(bb+(16+26*d-bb)*a)*dirt;dc[k+3]=255;
+        var g=255*clamp(baseRough+(0.97-baseRough)*a+(d-0.5)*0.05,0,1);dr[k]=dr[k+1]=dr[k+2]=g;dr[k+3]=255;}
+      cx.putImageData(ci,0,0);rx.putImageData(ri,0,0);ct.needsUpdate=rt.needsUpdate=true;
+    }
+    return {map:ct,rough:rt,update:update};
+  }
+  var jk=aged(768,384,[226,230,233],[210,204,186],0.32,function(u,v){return 0.5*ss(0.8,1,v)+0.28*ss(0.1,0,v);},true);
+  var ln=aged(384,192,[30,52,86],[40,52,66],0.2,function(u,v){return 0.55*ss(0.5,1,v);});
+
+  /* materials */
+  function M(c,r,m,o){var p={color:c,roughness:r,metalness:m};if(o){for(var k in o){p[k]=o[k];}}return new T.MeshStandardMaterial(p);}
+  var mPaint=new T.MeshStandardMaterial({map:jk.map,roughnessMap:jk.rough,bumpMap:jk.rough,bumpScale:0.012,roughness:1,metalness:0});
+  var mLining=new T.MeshStandardMaterial({map:ln.map,roughnessMap:ln.rough,bumpMap:ln.rough,bumpScale:0.01,roughness:1,metalness:0.1,side:T.DoubleSide});
+  var mSteel=M(0x9AA3AB,0.42,1,{side:T.DoubleSide}),mGalv=M(0xC9CFD4,0.5,1,{side:T.DoubleSide}),mFoam=M(0xE3CF86,1,0,{side:T.DoubleSide}),mDark=M(0x3A4047,0.6,0.3,{side:T.DoubleSide});
+  var mCopper=M(0xC6733C,0.3,1),mBrass=M(0xC8A44D,0.36,1),mIron=M(0x2B2E31,0.62,0.6),mCast=M(0x80878E,0.6,0.5),mWhite=M(0xF2F3F2,0.6,0),mRed=M(0xB3261E,0.5,0),mBlue=M(0x1F5FBF,0.5,0),mYellow=M(0xE6B422,0.5,0),mFlue=M(0x6E7780,0.5,1);
+  var mAnode=M(0xB4B9BD,0.55,0.8,{side:T.DoubleSide}),mCrust=M(0xB9D3C4,1,0),mCrack=M(0x3A1E10,1,0);
+  var mWater=new T.MeshPhysicalMaterial({color:0x7FB6E8,transparent:true,opacity:0.2,roughness:0.03,metalness:0,side:T.DoubleSide,depthWrite:false});
+  var mPuddle=new T.MeshPhysicalMaterial({color:0x5C7F99,transparent:true,opacity:0,roughness:0.02,metalness:0,depthWrite:false});
+  var mFlame=new T.MeshBasicMaterial({color:0x2F7DFF,transparent:true,opacity:0.85,toneMapped:false});
+  /* speckled scale for the sediment */
+  var sc=document.createElement('canvas');sc.width=sc.height=256;var sx=sc.getContext('2d'),si=sx.createImageData(256,256),q=0;
+  for(var yy=0;yy<256;yy++){for(var xx=0;xx<256;xx++,q+=4){var a1=fbm(xx*0.05,yy*0.05),a2=vn(xx*0.9,yy*0.9),rs=ss(0.72,0.9,a2);
+    si.data[q]=(196+44*a1)*(1-rs)+150*rs;si.data[q+1]=(178+44*a1)*(1-rs)+78*rs;si.data[q+2]=(142+50*a1)*(1-rs)+40*rs;si.data[q+3]=255;}}
+  sx.putImageData(si,0,0);var sTex=new T.CanvasTexture(sc);sTex.encoding=T.sRGBEncoding;sTex.wrapS=sTex.wrapT=T.RepeatWrapping;sTex.repeat.set(3,1);
+  var mSed=new T.MeshStandardMaterial({map:sTex,bumpMap:sTex,bumpScale:0.02,roughness:0.95,metalness:0,side:T.DoubleSide});
+  /* blotchy slime film for the lower tank wall */
+  var fc=document.createElement('canvas');fc.width=256;fc.height=64;var fx=fc.getContext('2d'),fi=fx.createImageData(256,64);q=0;
+  for(yy=0;yy<64;yy++){for(xx=0;xx<256;xx++,q+=4){var fa=255*ss(0.35,0.7,fbm(xx*0.06,yy*0.09))*ss(0,0.5,yy/64);fi.data[q]=fi.data[q+1]=fi.data[q+2]=fa;fi.data[q+3]=255;}}
+  fx.putImageData(fi,0,0);var fTex=new T.CanvasTexture(fc);fTex.wrapS=T.RepeatWrapping;
+  var mFilm=new T.MeshStandardMaterial({color:0x7A7B3C,alphaMap:fTex,transparent:true,opacity:0,roughness:0.22,metalness:0,side:T.DoubleSide,depthWrite:false});
+
+  var unit=new T.Group();unit.rotation.y=-0.5;scene.add(unit);
+  function C(r,h,m,x,y,z,seg,parent){var me=new T.Mesh(new T.CylinderGeometry(r,r,h,seg||28),m);me.position.set(x,y,z);(parent||unit).add(me);return me;}
+  function B(w,h,d,m,x,y,z,parent){var me=new T.Mesh(new T.BoxGeometry(w,h,d),m);me.position.set(x,y,z);(parent||unit).add(me);return me;}
+  function S(r,m,x,y,z,parent){var me=new T.Mesh(new T.SphereGeometry(r,14,10),m);me.position.set(x,y,z);(parent||unit).add(me);return me;}
+
+  /* shells with real wall thickness; rebuilt when the cut changes */
+  var cutG=new T.Group();unit.add(cutG);
+  function buildCut(w){
+    while(cutG.children.length){var ch=cutG.children[0];cutG.remove(ch);ch.geometry.dispose();}
+    var full=w<0.02,ps=full?0:w/2,pl=full?TAU:TAU-w;
+    [jk.map,jk.rough,ln.map,ln.rough].forEach(function(t){t.repeat.x=pl/TAU;t.offset.x=ps/TAU+0.5;});
+    function add(g,m,x,y,z,ord){var me=new T.Mesh(g,m);me.position.set(x||0,y||0,z||0);if(ord){me.renderOrder=ord;}cutG.add(me);return me;}
+    function shell(ri,ro,y0,y1,mo,mi,mc,ord){
+      var h=y1-y0,ym=(y0+y1)/2;
+      add(new T.CylinderGeometry(ro,ro,h,72,1,true,ps,pl),mo,0,ym,0,ord);
+      if(ri>0){add(new T.CylinderGeometry(ri,ri,h,72,1,true,ps,pl),mi,0,ym,0,ord);}
+      [y0,y1].forEach(function(yv){var g=ri>0?new T.RingGeometry(ri,ro,72,1,ps-PI/2,pl):new T.CircleGeometry(ro,72,ps-PI/2,pl);add(g,mc,0,yv,0,ord).rotation.x=-PI/2;});
+      if(!full){[ps,ps+pl].forEach(function(p){add(new T.PlaneGeometry(ro-ri,h),mc,Math.sin(p)*(ri+ro)/2,ym,Math.cos(p)*(ri+ro)/2,ord).rotation.y=p-PI/2;});}
+    }
+    shell(0.985,1,-1.5,1.5,mPaint,mGalv,mSteel);
+    shell(0,1,1.5,1.53,mDark,null,mDark);shell(0,1,-1.53,-1.5,mDark,null,mDark);
+    shell(0.89,0.985,-1.16,1.5,mFoam,mFoam,mFoam);shell(0,0.89,1.34,1.5,mFoam,null,mFoam);
+    shell(0.855,0.89,-1.12,1.3,mSteel,mLining,mSteel);
+    shell(0,0.89,1.3,1.34,mSteel,null,mSteel);shell(0,0.89,-1.16,-1.12,mSteel,null,mSteel);
+    add(new T.CylinderGeometry(0.851,0.851,0.8,72,1,true,ps,pl),mFilm,0,-0.72,0,4);
+    shell(0,0.846,-1.114,1.22,mWater,null,mWater,5);
+  }
+
+  /* inside the tank */
+  C(0.11,2.66,mFlue,0,0.17,0);
+  C(0.035,2.05,mWhite,-0.45,0.275,0,16);C(0.04,0.2,mGalv,0.45,1.22,0,16);
+  var sedG=new T.LatheGeometry([V(0.846,0),V(0.846,1),V(0.846,1),V(0.7,1),V(0.55,1),V(0.4,1),V(0.26,1),V(0.115,1),V(0.115,0)],64),sp=sedG.attributes.position;
+  function sedY(x,z){return 0.5+0.75*fbm(x*2.6+4,z*2.6+4)+0.2*(x*x+z*z)/0.72;}
+  for(var vi=0;vi<sp.count;vi++){if(sp.getY(vi)>0.99){sp.setY(vi,sedY(sp.getX(vi),sp.getZ(vi)));}}
+  sedG.computeVertexNormals();
+  var sediment=new T.Mesh(sedG,mSed);sediment.position.y=-1.12;unit.add(sediment);
+  var flakes=[],fseed=5;function fr(){fseed=(fseed*16807)%2147483647;return fseed/2147483647;}
+  var flakeG=new T.IcosahedronGeometry(1,0);
+  for(var fl=0;fl<34;fl++){var ang=fr()*TAU,rad=0.16+fr()*0.62,fm=new T.Mesh(flakeG,mSed);fm.userData={x:Math.sin(ang)*rad,z:Math.cos(ang)*rad,s:0.02+fr()*0.035};fm.rotation.set(fr()*3,fr()*3,fr()*3);unit.add(fm);flakes.push(fm);}
+  var anodeG=new T.Group();anodeG.position.set(0.37,0,-0.33);unit.add(anodeG);
+  function buildAnode(a){
+    while(anodeG.children.length){var c0=anodeG.children[0];anodeG.remove(c0);c0.geometry.dispose();}
+    var t=clamp(a/13,0,1),pts=[V(0.001,1.3)],n=30;
+    for(var k=0;k<=n;k++){var v=k/n,r=0.05*(1-0.8*t)*(1-0.6*t*vn(v*14+3,5.5))*(1-0.3*t*v);pts.push(V(Math.max(0.011,r),1.3-1.85*v));}
+    pts.push(V(0.001,-0.55));
+    anodeG.add(new T.Mesh(new T.LatheGeometry(pts,14),mAnode));
+    anodeG.add(new T.Mesh(new T.CylinderGeometry(0.011,0.011,1.85,8),mIron));anodeG.children[1].position.y=0.375;
+    mAnode.color.setHex(0xB4B9BD).lerp(new T.Color(0xD8D5CB),t);mAnode.roughness=0.55+0.4*t;mAnode.metalness=0.8-0.7*t;
+  }
+  C(0.06,0.05,mSteel,0.37,1.555,-0.33,6);
+  var crack=B(0.014,0.55,0.014,mCrack,Math.sin(PI+0.5)*0.852,-0.7,Math.cos(PI+0.5)*0.852);crack.rotation.z=0.14;
+  var crack2=B(0.012,0.3,0.012,mCrack,Math.sin(PI+0.44)*0.852,-0.86,Math.cos(PI+0.44)*0.852);crack2.rotation.z=-0.5;
+  /* burner under the tank */
+  C(0.34,0.05,mIron,0,-1.4,0,32);C(0.1,0.12,mIron,0,-1.46,0);
+  var man=C(0.025,0.66,mIron,Math.sin(1.35)*0.66,-1.43,Math.cos(1.35)*0.66,10);man.rotation.z=PI/2;man.rotation.y=1.35-PI/2;
+  var coneG=new T.ConeGeometry(0.035,0.15,8);
+  for(var fk=0;fk<22;fk++){var fa2=fk<14?fk/14*TAU:(fk-14)/8*TAU,frad=fk<14?0.27:0.14,cone=new T.Mesh(coneG,mFlame);cone.position.set(Math.sin(fa2)*frad,-1.3,Math.cos(fa2)*frad);cone.renderOrder=3;unit.add(cone);}
+
+  /* water lines on top */
+  [-0.45,0.45].forEach(function(x,i){
+    C(0.06,0.14,mGalv,x,1.6,0);C(0.078,0.05,i?mRed:mBlue,x,1.555,0);C(0.068,0.07,mBrass,x,1.7,0,6);C(0.045,0.5,mCopper,x,1.98,0);
+    var el=new T.Mesh(new T.TorusGeometry(0.12,0.045,12,20,PI/2),mCopper);el.rotation.y=-PI/2;el.position.set(x,2.23,-0.12);unit.add(el);
+    C(0.045,0.9,mCopper,x,2.35,-0.57).rotation.x=PI/2;
+  });
+  C(0.07,0.13,mBrass,-0.45,2.0,0);B(0.26,0.03,0.05,mBlue,-0.34,2.09,0);
+  /* draft hood and vent */
+  var hood=new T.Mesh(new T.CylinderGeometry(0.15,0.31,0.2,32,1,true),mGalv);hood.position.set(0,1.78,0);unit.add(hood);
+  [0,1,2].forEach(function(k){var a=k*TAU/3+0.5;C(0.012,0.16,mGalv,Math.sin(a)*0.24,1.61,Math.cos(a)*0.24,6);});
+  C(0.15,0.8,mGalv,0,2.28,0,32);
+  /* relief valve and its discharge pipe */
+  C(0.055,0.18,mBrass,-1.07,1.0,0).rotation.z=PI/2;C(0.04,0.1,mBrass,-1.12,1.08,0);B(0.03,0.02,0.2,mSteel,-1.12,1.15,0.06);
+  C(0.035,2.2,mCopper,-1.14,-0.2,0,14);
+  var drip=S(0.045,mWater,-1.14,-1.36,0),crusts=[S(0.07,mCrust,-1.08,0.94,0.05),S(0.05,mCrust,-0.45,1.55,0.07),S(0.05,mCrust,0.45,1.55,-0.06),S(0.05,mCrust,-1.14,-1.26,0.03),S(0.045,mCrust,0.42,1.68,0.05)];
+  /* gas control, burner door and labels, on the side that is never cut away */
+  var gG=new T.Group();gG.rotation.y=1.35;unit.add(gG);
+  B(0.3,0.26,0.17,mCast,0,-0.78,1.085,gG);C(0.075,0.04,mIron,0.06,-0.8,1.185,24,gG).rotation.x=PI/2;B(0.05,0.05,0.04,mRed,-0.08,-0.72,1.18,gG);
+  C(0.012,0.36,mCopper,0.05,-1.08,1.03,8,gG);C(0.008,0.36,mSteel,0.09,-1.08,1.03,8,gG);
+  var door=new T.Mesh(new T.CylinderGeometry(1.005,1.005,0.2,16,1,true,-0.24,0.48),mDark);door.position.y=-1.33;gG.add(door);
+  C(0.04,0.3,mIron,-0.3,-0.78,1.085,12,gG).rotation.z=PI/2;S(0.052,mIron,-0.45,-0.78,1.085,gG);C(0.04,2.4,mIron,-0.45,0.42,1.085,12,gG);C(0.04,0.3,mIron,-0.45,-0.95,1.085,12,gG);
+  C(0.055,0.1,mBrass,-0.45,0.2,1.085,12,gG);B(0.18,0.03,0.05,mYellow,-0.45,0.26,1.14,gG);
+  function label(w,h,draw){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;}
+  function patch(tex,y,h,half){var me=new T.Mesh(new T.CylinderGeometry(1.004,1.004,h,12,1,true,-half,half*2),new T.MeshStandardMaterial({map:tex,roughness:0.55,metalness:0}));me.position.y=y;gG.add(me);}
+  patch(label(440,360,function(x){x.fillStyle='#D8DCDF';x.fillRect(0,0,440,360);x.strokeStyle='#10161C';x.lineWidth=5;x.strokeRect(8,8,424,344);x.fillStyle='#10161C';x.font='bold 40px Arial';x.fillText('MODEL HX-50G',26,70);x.font='27px monospace';x.fillText('SERIAL 1511A04782',26,124);x.fillText('50 GAL  40,000 BTU/H',26,170);x.fillText('NATURAL GAS',26,216);x.fillText('MFG 03/2015',26,262);x.font='20px Arial';x.fillText('Sample rating plate',26,322);}),0.12,0.36,0.22);
+  patch(label(400,480,function(x){x.fillStyle='#F2C230';x.fillRect(0,0,400,480);x.fillStyle='#10161C';x.fillRect(0,0,400,84);x.fillStyle='#F2C230';x.font='bold 44px Arial';x.fillText('ENERGY USE',34,60);x.fillStyle='#10161C';x.font='24px Arial';x.fillText('Estimated yearly cost',34,140);x.font='bold 96px Arial';x.fillText('$---',34,260);x.fillRect(34,300,332,10);x.font='22px Arial';x.fillText('Sample label',34,360);}),0.74,0.46,0.19);
+  patch(label(360,170,function(x){x.fillStyle='#FFFFFF';x.fillRect(0,0,360,170);x.fillStyle='#B3261E';x.fillRect(0,0,360,58);x.fillStyle='#FFFFFF';x.font='bold 38px Arial';x.fillText('CAUTION',22,44);x.fillStyle='#10161C';x.font='21px Arial';x.fillText('Hot water can scald.',22,98);x.fillText('See thermostat setting.',22,134);}),-0.36,0.19,0.2);
+  var dG=new T.Group();dG.rotation.y=2.3;unit.add(dG);
+  C(0.045,0.2,mBrass,0,-1.0,1.08,12,dG).rotation.x=PI/2;C(0.065,0.03,mWhite,0,-1.0,1.2,16,dG).rotation.x=PI/2;
+  /* feet, pan, puddle, contact shadow */
+  [0,1,2].forEach(function(k){var a=k*TAU/3;C(0.06,0.1,mDark,Math.sin(a)*0.8,-1.58,Math.cos(a)*0.8,12);});
+  unit.add(new T.Mesh(new T.LatheGeometry([V(0.001,-1.63),V(1.32,-1.63),V(1.36,-1.5),V(1.4,-1.5)],64),mGalv));
+  var puddle=new T.Mesh(new T.CircleGeometry(1.31,48),mPuddle);puddle.rotation.x=-PI/2;puddle.position.y=-1.585;puddle.renderOrder=2;unit.add(puddle);
+  var shc=document.createElement('canvas');shc.width=shc.height=256;var shx=shc.getContext('2d'),shg=shx.createRadialGradient(128,128,30,128,128,126);shg.addColorStop(0,'rgba(0,0,0,0.42)');shg.addColorStop(0.55,'rgba(0,0,0,0.16)');shg.addColorStop(1,'rgba(0,0,0,0)');shx.fillStyle=shg;shx.fillRect(0,0,256,256);
+  var shadow=new T.Mesh(new T.PlaneGeometry(5.4,5.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));shadow.rotation.x=-PI/2;shadow.position.y=-1.645;scene.add(shadow);
+
+  var cCopperNew=new T.Color(0xC6733C),cCopperOld=new T.Color(0x7B5234),cWaterCold=new T.Color(0x7FB6E8),cWaterHot=new T.Color(0xE8A98A),cSedClean=new T.Color(0xffffff),cSedSlime=new T.Color(0x8E9156);
+  var raf=0,auto=!reduced,drag=false,lastX=0,lastY=0,visible=true;
+  function frame(){raf=0;if(auto&&!drag){unit.rotation.y+=0.004;}renderer.render(scene,cam);if((auto||drag)&&visible){raf=requestAnimationFrame(frame);}}
+  function kick(){if(!raf){raf=requestAnimationFrame(frame);}}
+  function size(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick();}
+  canvas.addEventListener('pointerdown',function(e){drag=true;auto=false;lastX=e.clientX;lastY=e.clientY;canvas.style.cursor='grabbing';try{canvas.setPointerCapture(e.pointerId);}catch(x){}kick();});
+  canvas.addEventListener('pointermove',function(e){if(!drag)return;unit.rotation.y+=(e.clientX-lastX)*0.01;unit.rotation.x=clamp(unit.rotation.x+(e.clientY-lastY)*0.004,-0.25,0.45);lastX=e.clientX;lastY=e.clientY;});
+  function up(){drag=false;canvas.style.cursor='grab';}
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+  canvas.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){auto=false;unit.rotation.y+=(e.key==='ArrowLeft'?-0.15:0.15);kick();e.preventDefault();}});
+  if(window.ResizeObserver){new ResizeObserver(size).observe(stage);}else{window.addEventListener('resize',size);}
+  if(window.IntersectionObserver){new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)kick();}).observe(stage);}
+  canvas.hidden=false;$('poster').setAttribute('hidden','');size();
+  return {
+    age:function(a){
+      jk.update(clamp((a-2)/13,0,1));ln.update(clamp((a-5)/10,0,1));
+      var H=0.02+0.3*Math.pow(a/15,1.3);sediment.scale.y=H;
+      for(var i=0;i<flakes.length;i++){var u=flakes[i].userData,on=a>=3&&i<(a-2)*3;flakes[i].visible=on;flakes[i].scale.setScalar(u.s);flakes[i].position.set(u.x,-1.12+H*sedY(u.x,u.z)+u.s*0.4,u.z);}
+      buildAnode(a);var t=a/15;mCopper.color.copy(cCopperNew).lerp(cCopperOld,t);mCopper.roughness=0.3+0.3*t;
+      for(var c=0;c<crusts.length;c++){crusts[c].visible=a>=8;crusts[c].scale.setScalar(0.5+0.9*clamp((a-8)/7,0,1));}
+      drip.visible=a>=9;crack.visible=crack2.visible=a>=13;mPuddle.opacity=a>=13?0.45+(a-13)*0.15:0;puddle.visible=a>=13;kick();},
+    cut:function(c){buildCut(c*2.27);kick();},
+    temp:function(f){var k=clamp((f-100)/50,0,1);mWater.color.copy(cWaterCold).lerp(cWaterHot,k);mWater.opacity=0.2+0.06*k;kick();},
+    growth:function(g){mFilm.opacity=g*0.6;mSed.color.copy(cSedClean).lerp(cSedSlime,g*0.75);mSed.roughness=0.95-0.5*g;kick();},
+    stopAuto:function(){auto=false;}
+  };
+}
+
+/* ---------- bacteria under the lens ---------- */
+var lensG=0,curAge=11,lensT=0,lensRaf=0,lensSeen=true,RODS=[];
+(function(){var s=11;function r(){s=(s*16807)%2147483647;return s/2147483647;}for(var i=0;i<54;i++){RODS.push({x:r(),y:r(),a:r()*6.283,l:22+r()*20,w:7+r()*3,c:(r()-0.5)*0.9,z:r(),p:r()*6.283});}
+  for(var j=0;j<40;j++){RODS.push({d:1,x:r(),y:r(),s:1+r()*3.5,p:r()});}})();
+function growthAt(f){if(f<=113)return 1;if(f<=122)return 1-0.6*(f-113)/9;if(f<140)return 0.2*(1-(f-122)/18);return 0;}
+function drawLens(){
+  var c=$('lens').getContext('2d'),S=360,n=Math.round(lensG*54),t=lensT;
+  c.clearRect(0,0,S,S);c.save();c.beginPath();c.arc(180,180,176,0,6.283);c.clip();
+  var bg=c.createRadialGradient(165,160,20,180,180,190);bg.addColorStop(0,'#F6F1E7');bg.addColorStop(1,'#DCD4C4');c.fillStyle=bg;c.fillRect(0,0,S,S);
+  for(var i=54;i<RODS.length;i++){var d=RODS[i];c.fillStyle='rgba(150,118,78,'+(0.18+0.3*d.p)+')';c.beginPath();c.arc(20+d.x*320,20+d.y*320,d.s,0,6.283);c.fill();}
+  for(var pass=0;pass<2;pass++){
+    for(var k=0;k<n;k++){var r=RODS[k],far=r.z<0.3;if((pass===0)!==far)continue;
+      var al=far?0.28:0.92,sc=far?1.35:1,x=30+r.x*300+Math.sin(t*0.5+r.p)*5,y=30+r.y*300+Math.cos(t*0.4+r.p*1.7)*5,L=r.l*sc,W=r.w*sc;
+      c.save();c.translate(x,y);c.rotate(r.a+Math.sin(t*0.3+r.p)*0.18);c.lineCap='round';
+      c.beginPath();c.moveTo(L/2,0);for(var q=1;q<=9;q++){c.lineTo(L/2+q*4.5,Math.sin(q*1.25+t*4+r.p)*2.6);}c.strokeStyle='rgba(120,50,80,'+(al*0.38)+')';c.lineWidth=0.9;c.stroke();
+      c.beginPath();c.moveTo(-L/2,0);c.quadraticCurveTo(0,r.c*L*0.35,L/2,0);
+      c.strokeStyle='rgba(140,36,80,'+al+')';c.lineWidth=W;c.stroke();
+      c.strokeStyle='rgba(214,98,142,'+al+')';c.lineWidth=Math.max(1,W-2.6);c.stroke();
+      if(!far){c.strokeStyle='rgba(255,226,236,0.55)';c.lineWidth=1.2;c.beginPath();c.moveTo(-L/2+3,-1.6);c.quadraticCurveTo(0,r.c*L*0.35-1.6,L/2-3,-1.6);c.stroke();}
+      c.restore();}
+  }
+  var vg=c.createRadialGradient(180,180,110,180,180,180);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,14,10,0.42)');c.fillStyle=vg;c.fillRect(0,0,S,S);
+  c.fillStyle='#10161C';c.fillRect(236,292,44,3);c.font='500 15px monospace';c.fillText('2 µm',238,286);
+  c.restore();c.beginPath();c.arc(180,180,175,0,6.283);c.strokeStyle='#10161C';c.lineWidth=7;c.stroke();
+}
+function lensLoop(){lensRaf=0;lensT+=0.016;drawLens();if(!reduced&&lensSeen&&lensG>0){lensRaf=requestAnimationFrame(lensLoop);}}
+function updateGrowth(){
+  var f=+$('temp').value;lensG=growthAt(f)*(0.35+0.65*curAge/15);
+  $('lensHead').textContent=lensG>0.6?'Growth conditions: high':lensG>0.25?'Growth conditions: possible':lensG>0?'Growth conditions: unlikely':'Growth not expected';
+  $('lensText').textContent=lensG>0?'Warm water plus a year-'+curAge+' tank. Older tanks hold more sediment for bacteria to shelter in.':'The tank is at or above the 140°F storage guidance.';
+  if(viewer)viewer.growth(lensG);
+  if(!lensRaf){lensRaf=requestAnimationFrame(lensLoop);}
+}
+if(window.IntersectionObserver){new IntersectionObserver(function(en){lensSeen=en[0].isIntersecting;if(lensSeen&&!lensRaf){lensRaf=requestAnimationFrame(lensLoop);}}).observe($('lens'));}
+
+/* ---------- aging ---------- */
+var ISSUES=[[4,'Gritty buildup on floor'],[7,'Rust-blocker rod half gone'],[9,'Safety valve drip'],[10,'Rust at fittings & seams'],[13,'Cracked lining'],[14,'Water in drain pan']];
+function yearText(a){
+  if(a<1)return 'Brand new. Clean tank, full rust-blocker rod.';
+  if(a<4)return 'The rust-blocker rod is slowly dissolving to protect the steel.';
+  if(a<7)return 'Gritty mineral buildup has started to settle on the tank floor.';
+  if(a<9)return 'The rust-blocker rod is about half gone. Rust starts where it can no longer protect.';
+  if(a<11)return 'The side safety valve shows mineral crust and an occasional drip.';
+  if(a<13)return 'Gritty buildup covers the bottom. The rust-blocker rod is nearly gone.';
+  return 'The lining has cracked. Water is pooling in the drain pan.';
+}
+function setAge(a){
+  $('yrNum').textContent=a===0?'Brand new':'Year '+a;$('yrText').textContent=yearText(a);
+  $('age').value=a;$('age').setAttribute('aria-valuetext','Year '+a+': '+yearText(a));
+  var pBtns=document.querySelectorAll('#agePresets [data-preset-age]');
+  for(var p=0;p<pBtns.length;p++){pBtns[p].setAttribute('aria-pressed',+pBtns[p].getAttribute('data-preset-age')===a?'true':'false');}
+  var html='';for(var i=0;i<ISSUES.length;i++){html+='<button type="button" data-issue-yr="'+ISSUES[i][0]+'"'+(a>=ISSUES[i][0]?' class="on"':'')+'>Year '+ISSUES[i][0]+': '+ISSUES[i][1]+'</button>';}
+  $('issues').innerHTML=html;
+  var h=4+a*2.6;$('svgSed').setAttribute('height',h);$('svgSed').setAttribute('y',318-h);$('svgAnode').setAttribute('width',Math.max(0.6,3-a*0.18));
+  if(viewer)viewer.age(a);
+  curAge=a;updateGrowth();
+}
+
+/* ---------- temperature ---------- */
+var valve=false;
+function setTemp(){
+  var f=+$('temp').value,tap=valve?Math.min(f,120):f;
+  $('tempNum').textContent=f+'°F';
+  $('tempWhere').textContent=valve&&f>120?'in the tank, safe 120°F at the tap':'in the tank and at the tap';
+  var bh,bt;
+  if(f<=113){bh='Inside the growth range';bt='Tank germs (Legionella) grow best between 77 and 113°F.';}
+  else if(f<=122){bh='Edge of the growth range';bt='Above peak growth, but germs can still grow up to about 122°F.';}
+  else if(f<140){bh='Too warm to grow';bt='Still below the 140°F that CDC guidance gives for stored hot water.';}
+  else{bh='Stops germ growth';bt='At or above the 140°F that CDC guidance gives for stored hot water.';}
+  $('bacHead').textContent=bh;$('bacText').textContent=bt;
+  var sh,st;
+  if(tap>=150){sh='About 2 seconds';}else if(tap>=140){sh='About 6 seconds';}else if(tap>=130){sh='About 30 seconds';}else if(tap>=120){sh='About 5 minutes';}else{sh='Over 5 minutes';}
+  st='Time for a serious burn at '+tap+'°F at the tap.';
+  $('burnHead').textContent=sh;$('burnText').textContent=st;
+  $('valveText').textContent=valve?(f>120?'Safe mixing valve on: the tank stores hot at '+f+'°F and pours safe at 120°F.':'Safe mixing valve on. Slide to 140°F to see it kill germs while keeping tap water safe.'):'A mixing valve blends in cold water after the tank, so you can store hot (140°F) and pour safe (120°F).';
+  if(viewer)viewer.temp(f);
+  updateGrowth();
+}
+
+/* ---------- Home Check ---------- */
+var state={zip:'60614',builtEdited:false};
+function area(z){var h=0;for(var i=0;i<z.length;i++){h=(h*31+z.charCodeAt(i))%9973;}return {median:1958+(h%58),hard:['Soft','Moderately hard','Hard','Very hard'][h%4],covered:z.charAt(0)!=='5'};}
+function curve(a){var c=[[4,5],[7,12],[9,25],[11,45],[13,62]];for(var i=0;i<c.length;i++){if(a<=c[i][0])return c[i][1];}return 75;}
+function check(){
+  var ar=area(state.zip);
+  if(!state.builtEdited){$('built').value=ar.median;}
+  var yb=parseInt($('built').value,10);if(!(yb>1800&&yb<=2026)){yb=ar.median;}
+  var homeAge=2026-yb,sel=$('hage').value,known=sel!=='',est=known?+sel:(homeAge<12?homeAge:7);
+  var eff=est+(ar.hard==='Hard'?1:ar.hard==='Very hard'?2:0);if($('htype').value==='tankless'){eff=Math.max(0,eff-8);}
+  var p=curve(eff),leak=$('symLeak').checked;
+  if($('symRumble').checked)p+=10;if($('symRust').checked)p+=20;if(leak)p=95;
+  p=clamp(p,3,96);
+  var spread=leak?3:known?8:(homeAge<12?10:18),lo=Math.max(2,p-spread),hi=Math.min(98,p+spread);
+  var band=p<15?'Low':p<35?'Moderate':p<60?'High':'Very high',n=p<15?1:p<35?2:p<60?3:4;
+  var head=leak?'Water around the base needs attention now.':n===1?'Your water heater probably has years left.':n===2?'Worth keeping an eye on.':n===3?'Probably near the end of its life.':'Likely due for replacement.';
+  $('resWhere').textContent='Homes near ZIP '+state.zip;$('resHead').textContent=head;$('resBand').textContent=band;$('resPct').textContent=lo+' to '+hi+'%';
+  $('resScore').className='score'+(n===1?' low':'');$('resBar').className='bar'+(n===1?' low':'');var bars=$('resBar').children;for(var i=0;i<bars.length;i++){bars[i].className=i<n?'on':'';}
+  $('resConf').textContent=known?'Unit estimate':state.builtEdited?'Home estimate':'Neighborhood estimate';
+  var ageLine=known?'About '+est+' years, from you':homeAge<12?'Likely original, about '+homeAge+' years':'Unknown. Add it to sharpen this';
+  $('resFacts').innerHTML='<li><span>Homes around you</span><span>Built around '+ar.median+'</span></li><li><span>Water</span><span>'+ar.hard+'</span></li><li><span>Heater age</span><span>'+ageLine+'</span></li><li><span>Typical cost to replace</span><span>$900 to $2,500</span></li>';
+  $('resCovered').hidden=!ar.covered;$('resNoCov').hidden=ar.covered;$('resUrgent').hidden=!leak;
+  ['topCallBtn','heroCallBtn','mobCallBtn','emPhoneWrap'].forEach(function(id){var el=$(id);if(el)el.hidden=!ar.covered;});
+  $('reportBtn').textContent=ar.covered?'Email my report':'Notify me';
+  $('conCovered').hidden=!ar.covered;$('conNoCov').hidden=ar.covered;$('conArea').textContent='Licensed installer serving ZIP '+state.zip;
+}
+function setZip(v,errEl){
+  v=(v||'').replace(/\D/g,'');
+  if(v.length!==5){if(errEl){errEl.hidden=false;}return false;}
+  if(errEl){errEl.hidden=true;}
+  state.zip=v;state.builtEdited=false;$('zip').value=v;$('heroZip').value=v;check();return true;
+}
+function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+function capture(kind){
+  var v=$('reportEmail').value.trim();
+  if(!emailOk(v)){$('reportErr').hidden=false;$('reportOk').hidden=true;$('reportEmail').focus();return;}
+  $('reportErr').hidden=true;$('reportOk').hidden=false;
+  $('reportOk').textContent=(kind==='remind'?'Reminder set for year 10.':area(state.zip).covered?'Report on its way.':'We\'ll send one email when an installer is available.')+' Prototype only: nothing was sent, and on the live site this never triggers a call.';
+}
+
+/* ---------- quote check ---------- */
+var RANGES={tank:[900,2500,'tank'],tankless:[1400,4000,'tankless'],heatpump:[2000,4500,'heat pump']};
+function quote(){
+  var r=RANGES[$('qType').value],amt=parseInt(($('qAmt').value||'').replace(/[^\d]/g,''),10);
+  $('qTyp').style.left=(r[0]/60)+'%';$('qTyp').style.width=((r[1]-r[0])/60)+'%';
+  $('qText').textContent='Most '+r[2]+' installs fall between $'+r[0].toLocaleString('en-US')+' and $'+r[1].toLocaleString('en-US')+'.';
+  if(!(amt>0)){$('qHead').textContent='Enter your quote';$('qMe').hidden=true;$('qLab').hidden=true;return;}
+  var pos=clamp(amt/60,1,99);$('qMe').hidden=false;$('qLab').hidden=false;$('qMe').style.left=pos+'%';$('qLab').style.left=clamp(pos,6,94)+'%';
+  $('qLab').textContent='Yours: $'+amt.toLocaleString('en-US');
+  $('qHead').textContent=amt<r[0]?'Below the typical range':amt>r[1]?'Above the typical range':'Inside the typical range';
+}
+
+/* ---------- quote form ---------- */
+var ORDER=['what','type','age','owner','when','contact'],ans={},hist=[],cur='what',method='Call';
+function show(step,push){
+  if(push!==false){hist.push(cur);}
+  cur=step;
+  var nodes=document.querySelectorAll('#flow [data-step]');for(var i=0;i<nodes.length;i++){nodes[i].hidden=nodes[i].getAttribute('data-step')!==step;}
+  var idx=ORDER.indexOf(step),bars=$('stepBar').children;
+  for(var b=0;b<bars.length;b++){bars[b].className=(idx<0||b<=idx)?'on':'';}
+  $('stepLabel').textContent=step==='contact'?'Last step':idx>=0?'Step '+(idx+1)+' of 6':step==='done'?'Done':'';
+  $('backBtn').hidden=hist.length===0||step==='done';
+  if(step==='contact'||step==='done'){
+    var keys=['what','type','age','when'],html='<span>ZIP '+state.zip+'</span>';
+    for(var k=0;k<keys.length;k++){if(ans[keys[k]]){html+='<span>'+ans[keys[k]]+'</span>';}}
+    $('sumChips').innerHTML=html;$('doneChips').innerHTML=html+'<span>By '+method.toLowerCase()+'</span>';
+  }
+}
+function pick(k,v){
+  ans[k]=v;
+  if(k==='what'){
+    if(v==='Leaking'||v==='No hot water'){ans.when='Today';delete ans.type;delete ans.age;show('contact');}
+    else if(v==='Looking'){show('looking');}else{delete ans.when;show('type');}
+  }else if(k==='type'){show('age');}
+  else if(k==='age'){show('owner');}
+  else if(k==='owner'){show(v==='Renter'?'renter':'when');}
+  else if(k==='when'){show('contact');}
+}
+function submitContact(){
+  var name=$('cName').value.trim(),phone=$('cPhone').value.replace(/\D/g,''),email=$('cEmail').value.trim(),err='';
+  if(!name){err='Add your name so the installer knows who to ask for.';}
+  else if(phone.length!==10){err='Enter a 10-digit mobile number.';}
+  else if(email&&!emailOk(email)){err='That email doesn\'t look right. Fix it or leave it blank.';}
+  else if(method==='Email'&&!email){err='Add an email address, or choose call or text.';}
+  $('conErr').hidden=!err;$('conErr').textContent=err;
+  if(err)return;
+  $('doneHead').textContent='Sample Plumbing Co. will '+(method==='Call'?'call':method==='Text'?'text':'email')+' you within 15 minutes.';
+  $('reachText').hidden=true;show('done');
+}
+
+/* ---------- wiring ---------- */
+viewer=initViewer();
+$('age').addEventListener('input',function(){if(viewer)viewer.stopAuto();setAge(+this.value);});
+$('agePresets').addEventListener('click',function(e){var b=e.target.closest('[data-preset-age]');if(!b)return;if(viewer)viewer.stopAuto();setAge(+b.getAttribute('data-preset-age'));});
+$('issues').addEventListener('click',function(e){var b=e.target.closest('[data-issue-yr]');if(!b)return;if(viewer)viewer.stopAuto();setAge(+b.getAttribute('data-issue-yr'));});
+$('cut').addEventListener('input',function(){if(viewer){viewer.stopAuto();viewer.cut(this.value/100);}});
+$('temp').addEventListener('input',setTemp);
+$('valveBtn').addEventListener('click',function(){valve=!valve;if(valve&&+$('temp').value<140){$('temp').value='140';}this.setAttribute('aria-pressed',valve?'true':'false');this.textContent=valve?'Remove the mixing valve':'Add a safe mixing valve';setTemp();});
+$('safetyQuoteBtn').addEventListener('click',function(){hist=[];cur='what';ans={what:'Safe hot water upgrade (new unit + mixing valve)'};show('owner');location.hash='quotes';});
+$('moreReasonsBtn').addEventListener('click',function(){var list=$('reasonsList');var open=list.classList.toggle('all');this.textContent=open?'Show fewer reasons':'Show all 10 reasons';});
+$('heroForm').addEventListener('submit',function(e){e.preventDefault();if(setZip($('heroZip').value,null)){location.hash='check';}else{$('heroZip').focus();}});
+$('heroUrgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
+$('resQuotes').addEventListener('click',function(){hist=[];cur='what';ans={what:$('symLeak').checked?'Leaking':'Old unit',type:$('htype').value==='tankless'?'Tankless':'Tank'};if($('hage').value){ans.age=$('hage').options[$('hage').selectedIndex].text;}show('owner',false);});
+$('checkForm').addEventListener('submit',function(e){e.preventDefault();});
+$('zip').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length===5){setZip(this.value,$('zipErr'));}});
+$('zip').addEventListener('change',function(){setZip(this.value,$('zipErr'));});
+$('built').addEventListener('input',function(){state.builtEdited=true;check();});
+['htype','hage','symRumble','symRust','symLeak'].forEach(function(id){$(id).addEventListener('change',check);});
+$('reportForm').addEventListener('submit',function(e){e.preventDefault();capture('report');});
+$('remindBtn').addEventListener('click',function(){capture('remind');});
+$('quoteForm').addEventListener('submit',function(e){e.preventDefault();});
+$('qAmt').addEventListener('input',quote);$('qType').addEventListener('change',quote);
+$('flow').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-k')){pick(b.getAttribute('data-k'),b.getAttribute('data-v'));}
+  else if(b.hasAttribute('data-reach')){$('reachText').hidden=false;$('reachText').textContent=b.getAttribute('data-reach')==='yes'?'Good. That answer feeds the installer\'s quality score.':'Flagged. On the live site we would chase the installer and offer you another one.';}
+});
+$('segMethod').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;method=b.getAttribute('data-v');var all=this.children;for(var i=0;i<all.length;i++){all[i].setAttribute('aria-pressed',all[i]===b?'true':'false');}});
+$('backBtn').addEventListener('click',function(){if(hist.length){show(hist.pop(),false);}});
+$('contactForm').addEventListener('submit',function(e){e.preventDefault();submitContact();});
+$('restartBtn').addEventListener('click',function(){ans={};hist=[];show('what',false);});
+$('urgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
+setAge(+$('age').value);if(viewer){viewer.cut($('cut').value/100);}setTemp();check();quote();show('what',false);
+})();
+</script>
 </body>
 </html>
