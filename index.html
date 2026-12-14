@@ -179,55 +179,108 @@ input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
 
 <style>
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.checks{display:flex;flex-direction:column;gap:4px;border:0;margin:0;padding:0}.checks legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
-.checks label{display:flex;gap:10px;align-items:center;min-height:44px}.checks input{width:20px;height:20px;accent-color:var(--ember)}
-.score{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.score b{font:800 40px/1 var(--display);color:var(--ember)}
-.score span{font:500 15px/1 var(--mono)}.score.low b{color:var(--ok)}.bar.low i.on{background:var(--ok)}
-.bar{display:flex;gap:6px}.bar i{flex:1;height:12px;border-radius:6px;background:var(--line)}.bar i.on{background:var(--ember)}
-.facts{list-style:none;margin:0;padding:0}.facts li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.facts li span:last-child{font-weight:600;text-align:right}
+.zip-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border-radius:999px;background:var(--ground);border:1px solid var(--line);font-size:14px;align-self:flex-start}
+.zip-pill button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ember);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tap-q{display:flex;flex-direction:column;gap:8px}.tap-q>span{font-size:15px;font-weight:700}
+.pill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pick-btn{min-height:46px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:center;transition:border-color .12s,background .12s}
+.pick-btn:hover{border-color:var(--ink)}
+.pick-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.pick-btn.warn[aria-pressed="true"]{background:var(--ember-soft);border-color:var(--ember);color:var(--ember)}
+.more-opts summary{font-size:13px;font-weight:600;color:var(--steel);cursor:pointer;user-select:none}
+.more-opts summary:hover{color:var(--ink)}
+.verdict{font:800 clamp(26px,3vw,34px)/1.08 var(--display);color:var(--ember);margin:2px 0 0}
+.verdict.low{color:var(--ok)}
+.bar{display:flex;gap:6px}.bar i{flex:1;height:10px;border-radius:5px;background:var(--line)}.bar i.on{background:var(--ember)}.bar.low i.on{background:var(--ok)}
+.price-box{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:10px;background:var(--ground);border:1px solid var(--line)}
+.price-box b{font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
+.sub-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--steel)}
+.sub-acts a,.sub-acts button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sub-acts a:hover,.sub-acts button:hover{color:var(--ember)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row .field{flex:1 1 180px}
 .ok{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600;font-size:14px}
+.facts{list-style:none;margin:0;padding:0}.facts li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.facts li span:last-child{font-weight:600;text-align:right}
 </style>
 <section class="band" id="check" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
-<div class="stack" style="max-width:40em;margin-bottom:28px"><h2>Home Check</h2><p>Start with a ZIP. Every answer you add sharpens the estimate, and the result is never hidden behind a form.</p></div>
-<div class="split">
-<form class="stack" id="checkForm" novalidate>
-<div class="grid2">
-<div class="field"><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"><span class="err" id="zipErr" hidden>Enter a 5-digit ZIP code.</span></div>
-<div class="field"><label for="built">Year your home was built</label><input id="built" inputmode="numeric" maxlength="4"></div>
-<div class="field"><label for="htype">Heater type</label><select id="htype"><option value="tank">Tank</option><option value="tankless">Tankless</option></select></div>
-<div class="field"><label for="hage">Heater age</label><select id="hage"><option value="">Not sure</option><option value="1">0 to 2 years</option><option value="4">3 to 5 years</option><option value="7">6 to 8 years</option><option value="10">9 to 11 years</option><option value="13">12 to 14 years</option><option value="16">15 years or more</option></select></div>
+<div class="stack" style="gap:8px;max-width:40em;margin-bottom:24px"><h2>Home Check</h2><p class="muted">Tap two quick answers to see where your heater stands and what a swap costs near you.</p></div>
+<div class="split" style="align-items:start">
+<form class="stack" id="checkForm" novalidate style="gap:20px">
+<div class="stack" style="gap:10px">
+<div class="zip-pill"><span>Checking ZIP <b id="zipShow">60614</b></span><button type="button" id="zipEditBtn">Change</button></div>
+<div class="field" id="zipBox" hidden style="max-width:220px"><label for="zip">Enter 5-digit ZIP</label><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"><span class="err" id="zipErr" hidden>Enter a 5-digit ZIP code.</span></div>
 </div>
-<fieldset class="checks"><legend>Noticed any of these?</legend>
-<label><input type="checkbox" id="symRumble"> Rumbling or popping sounds</label>
-<label><input type="checkbox" id="symRust"> Rusty or cloudy hot water</label>
-<label><input type="checkbox" id="symLeak"> Water around the base</label>
-</fieldset>
-<p class="small muted"><span class="tag">Sample</span> Neighborhood figures here are generated from the ZIP for the demo. The live site reads them from census and water-quality tables.</p>
+
+<div class="tap-q">
+<span>1. How old is your water heater?</span>
+<div class="pill-grid" id="hcAgePills" role="group" aria-label="Water heater age">
+<button type="button" class="pick-btn" data-age-val="4" aria-pressed="false">Under 6 yrs</button>
+<button type="button" class="pick-btn" data-age-val="8" aria-pressed="false">6 – 9 yrs</button>
+<button type="button" class="pick-btn" data-age-val="12" aria-pressed="false">10+ yrs</button>
+<button type="button" class="pick-btn" data-age-val="" aria-pressed="true">Not sure</button>
+</div>
+</div>
+
+<div class="tap-q">
+<span>2. Notice any warning signs? <span class="muted" style="font-weight:400">(optional)</span></span>
+<div class="pill-row" id="hcSymPills" role="group" aria-label="Warning signs">
+<button type="button" class="pick-btn warn" data-sym="rumble" aria-pressed="false">Popping noise</button>
+<button type="button" class="pick-btn warn" data-sym="rust" aria-pressed="false">Rusty water</button>
+<button type="button" class="pick-btn warn" data-sym="leak" aria-pressed="false">Water on floor</button>
+</div>
+</div>
+
+<details class="more-opts">
+<summary>+ Add home year or tankless unit (optional)</summary>
+<div class="grid2" style="margin-top:12px">
+<div class="field"><label for="built">Year home was built</label><input id="built" inputmode="numeric" maxlength="4"></div>
+<div class="field"><label for="htype">Heater type</label><select id="htype"><option value="tank">Standard tank</option><option value="tankless">Tankless</option></select></div>
+</div>
+</details>
+
+<p class="small muted"><span class="tag">Sample</span> Area info is sample data for this demo. Type any ZIP starting with <b>5</b> to test our no-installer flow.</p>
 </form>
-<div class="card stack" aria-live="polite">
-<div><p class="small muted" id="resWhere">Homes near ZIP 60614</p><h3 id="resHead" style="font-size:24px;margin-top:4px">Worth keeping an eye on.</h3></div>
-<div class="score" id="resScore"><b id="resBand">Moderate</b><span id="resPct">7 to 43%</span></div>
+
+<div class="card stack" aria-live="polite" style="gap:14px">
+<div class="stack" style="gap:6px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+<span class="small muted" id="resWhere">ZIP 60614</span>
+<span class="tag" id="resConf">Area estimate</span>
+</div>
+<div class="verdict" id="resBand">Plan ahead soon</div>
 <div class="bar" id="resBar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<p class="small">Chance it needs replacing in the next 24 months. <span class="tag" id="resConf">Neighborhood estimate</span></p>
-<ul class="facts" id="resFacts"></ul>
+<p id="resWhy" style="font-size:15px;color:var(--steel);margin-top:4px">Hard water in 60614 wears tanks out faster. Most quit around year 10–11.</p>
+</div>
+
+<div class="price-box">
+<div><div class="small muted">Typical swap near you</div><b id="resPrice">$900 – $2,500</b></div>
+<span class="tag" id="resWaterTag">Hard water</span>
+</div>
+
 <div id="resCovered" class="stack" style="gap:10px">
-<a class="btn ember" href="#quotes" id="resQuotes">See my exact local quote</a>
-<a class="btn" href="#emergency" id="resCallBtn"><span class="dot-live" aria-hidden="true"></span>Call (555) 010-0142 for a 2-min estimate</a>
-<a class="btn" href="#emergency" id="resUrgent" hidden>It's leaking: what to do right now</a>
-<p class="small muted">1 vetted local plumber — never shared with 10 companies. Zero obligation.</p>
+<a class="btn ember" href="#quotes" id="resQuotes">See my exact local quote →</a>
+<a class="btn" href="#emergency" id="resUrgent" hidden>Water on the floor: 3 steps to do right now</a>
+<div class="sub-acts">
+<span id="resCallWrap"><span class="dot-live" style="display:inline-block;margin-right:6px" aria-hidden="true"></span><a href="#emergency">Call (555) 010-0142</a></span>
+<button type="button" id="toggleEmailBtn">Not ready? Email me this result</button>
 </div>
-<div id="resNoCov" class="stack" hidden style="background:var(--cold-soft);border-radius:10px;padding:16px">
-<h3>We don't have an installer in this ZIP yet.</h3><p class="small">We'd rather tell you now than take your number and leave you waiting. Leave an email and we'll send one message when we do.</p>
+<p class="small muted">1 vetted local plumber — never spammed. Zero obligation.</p>
 </div>
+
+<div id="resNoCov" class="stack" hidden style="background:var(--cold-soft);border-radius:10px;padding:14px;gap:6px">
+<h3>We don't have a plumber in this ZIP yet.</h3><p class="small">We won't promise quotes we can't deliver. Leave your email below and we'll send one note when one opens near you.</p>
+</div>
+
+<div id="emailPanel" class="stack" hidden style="gap:10px;padding-top:12px;border-top:1px solid var(--line)">
 <form class="row" id="reportForm" novalidate>
-<div class="field"><label for="reportEmail">Not ready? Get this by email</label><input id="reportEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="reportEmail">Email me this result (no calls, ever)</label><input id="reportEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
 <button class="btn ink" type="submit" id="reportBtn">Email my report</button>
 </form>
-<button class="btn" type="button" id="remindBtn">Remind me when it turns 10</button>
+<button class="btn" type="button" id="remindBtn" style="min-height:42px;font-size:14px">Remind me when it turns 10</button>
 <p class="err" id="reportErr" hidden>Enter an email address like name@example.com.</p>
 <p class="ok" id="reportOk" hidden></p>
-<p class="small muted">Email only. An email signup never triggers a call. An estimate from area data, not an inspection of your unit.</p>
+<p class="small muted">Email only — never triggers a call or text. Estimate from area data, not an inspection.</p>
+</div>
 </div>
 </div>
 </div></section>
@@ -641,28 +694,43 @@ function setTemp(){
 }
 
 /* ---------- Home Check ---------- */
-var state={zip:'60614',builtEdited:false};
+var state={zip:'60614',builtEdited:false,ageVal:'',ageText:'',syms:{rumble:false,rust:false,leak:false},emailOpen:false};
 function area(z){var h=0;for(var i=0;i<z.length;i++){h=(h*31+z.charCodeAt(i))%9973;}return {median:1958+(h%58),hard:['Soft','Moderately hard','Hard','Very hard'][h%4],covered:z.charAt(0)!=='5'};}
 function curve(a){var c=[[4,5],[7,12],[9,25],[11,45],[13,62]];for(var i=0;i<c.length;i++){if(a<=c[i][0])return c[i][1];}return 75;}
 function check(){
   var ar=area(state.zip);
   if(!state.builtEdited){$('built').value=ar.median;}
   var yb=parseInt($('built').value,10);if(!(yb>1800&&yb<=2026)){yb=ar.median;}
-  var homeAge=2026-yb,sel=$('hage').value,known=sel!=='',est=known?+sel:(homeAge<12?homeAge:7);
-  var eff=est+(ar.hard==='Hard'?1:ar.hard==='Very hard'?2:0);if($('htype').value==='tankless'){eff=Math.max(0,eff-8);}
-  var p=curve(eff),leak=$('symLeak').checked;
-  if($('symRumble').checked)p+=10;if($('symRust').checked)p+=20;if(leak)p=95;
+  var homeAge=2026-yb,known=state.ageVal!=='',est=known?+state.ageVal:(homeAge<12?homeAge:7);
+  var isTankless=$('htype').value==='tankless';
+  var eff=est+(ar.hard==='Hard'?1:ar.hard==='Very hard'?2:0);if(isTankless){eff=Math.max(0,eff-8);}
+  var p=curve(eff),leak=state.syms.leak;
+  if(state.syms.rumble)p+=12;if(state.syms.rust)p+=22;if(leak)p=95;
   p=clamp(p,3,96);
-  var spread=leak?3:known?8:(homeAge<12?10:18),lo=Math.max(2,p-spread),hi=Math.min(98,p+spread);
-  var band=p<15?'Low':p<35?'Moderate':p<60?'High':'Very high',n=p<15?1:p<35?2:p<60?3:4;
-  var head=leak?'Water around the base needs attention now.':n===1?'Your water heater probably has years left.':n===2?'Worth keeping an eye on.':n===3?'Probably near the end of its life.':'Likely due for replacement.';
-  $('resWhere').textContent='Homes near ZIP '+state.zip;$('resHead').textContent=head;$('resBand').textContent=band;$('resPct').textContent=lo+' to '+hi+'%';
-  $('resScore').className='score'+(n===1?' low':'');$('resBar').className='bar'+(n===1?' low':'');var bars=$('resBar').children;for(var i=0;i<bars.length;i++){bars[i].className=i<n?'on':'';}
-  $('resConf').textContent=known?'Unit estimate':state.builtEdited?'Home estimate':'Neighborhood estimate';
-  var ageLine=known?'About '+est+' years, from you':homeAge<12?'Likely original, about '+homeAge+' years':'Unknown. Add it to sharpen this';
-  $('resFacts').innerHTML='<li><span>Homes around you</span><span>Built around '+ar.median+'</span></li><li><span>Water</span><span>'+ar.hard+'</span></li><li><span>Heater age</span><span>'+ageLine+'</span></li><li><span>Typical cost to replace</span><span>$900 to $2,500</span></li>';
+  var n=p<15?1:p<35?2:p<60?3:4;
+  var verdict=leak?'Replace before it floods':n===1?'Looking good':n===2?'Plan ahead soon':n===3?'Near the end of its life':'Replace before it leaks';
+  var why;
+  if(leak){why='Water on the floor usually means the inner tank rusted through. Shut off the cold valve above the tank first.';}
+  else if(state.syms.rust){why='Rusty hot water is an early warning sign of corrosion inside the tank. Worth getting a free price check now.';}
+  else if(state.syms.rumble){why='Popping noises come from gritty buildup trapping heat on the bottom. Flushing helps young tanks; older tanks are nearing replacement.';}
+  else if(n===1){why='No rush to buy. Your heater likely has years left — set a free email reminder for year 10.';}
+  else if(n>=3){why='Most tanks quit around year 10–11, and '+ar.hard.toLowerCase()+' water in '+state.zip+' wears them down faster. Planning ahead beats an emergency swap.';}
+  else{why=ar.hard+' water in '+state.zip+' wears tanks out faster (homes near you average ~'+ar.median+'). Good time to know your local price.';}
+
+  $('zipShow').textContent=state.zip;
+  $('resWhere').textContent='ZIP '+state.zip;
+  $('resConf').textContent=known?'Unit estimate':state.builtEdited?'Home estimate':'Area estimate';
+  $('resBand').textContent=verdict;
+  $('resBand').className='verdict'+(n===1?' low':'');
+  $('resBar').className='bar'+(n===1?' low':'');
+  var bars=$('resBar').children;for(var i=0;i<bars.length;i++){bars[i].className=i<n?'on':'';}
+  $('resWhy').textContent=why;
+  $('resPrice').textContent=isTankless?'$1,400 – $4,000':'$900 – $2,500';
+  $('resWaterTag').textContent=ar.hard+' water';
+
   $('resCovered').hidden=!ar.covered;$('resNoCov').hidden=ar.covered;$('resUrgent').hidden=!leak;
-  ['topCallBtn','heroCallWrap','mobCallBtn','emPhoneWrap'].forEach(function(id){var el=$(id);if(el)el.hidden=!ar.covered;});
+  $('emailPanel').hidden=ar.covered&&!state.emailOpen;
+  ['topCallBtn','heroCallWrap','mobCallBtn','emPhoneWrap','resCallWrap'].forEach(function(id){var el=$(id);if(el)el.hidden=!ar.covered;});
   $('reportBtn').textContent=ar.covered?'Email my report':'Notify me';
   $('conCovered').hidden=!ar.covered;$('conNoCov').hidden=ar.covered;$('conArea').textContent='Licensed installer serving ZIP '+state.zip;
 }
@@ -742,12 +810,16 @@ $('safetyQuoteBtn').addEventListener('click',function(){hist=[];cur='what';ans={
 $('moreReasonsBtn').addEventListener('click',function(){var list=$('reasonsList');var open=list.classList.toggle('all');this.textContent=open?'Show fewer reasons':'Show all 10 reasons';});
 $('heroForm').addEventListener('submit',function(e){e.preventDefault();if(setZip($('heroZip').value,null)){location.hash='check';}else{$('heroZip').focus();}});
 $('heroUrgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
-$('resQuotes').addEventListener('click',function(){hist=[];cur='what';ans={what:$('symLeak').checked?'Leaking':'Old unit',type:$('htype').value==='tankless'?'Tankless':'Tank'};if($('hage').value){ans.age=$('hage').options[$('hage').selectedIndex].text;}show('owner',false);});
+$('resQuotes').addEventListener('click',function(){hist=[];cur='what';ans={what:state.syms.leak?'Leaking':'Old unit',type:$('htype').value==='tankless'?'Tankless':'Tank'};if(state.ageText){ans.age=state.ageText;}show('owner',false);});
+$('zipEditBtn').addEventListener('click',function(){var b=$('zipBox');b.hidden=!b.hidden;if(!b.hidden){$('zip').focus();$('zip').select();}});
+$('hcAgePills').addEventListener('click',function(e){var b=e.target.closest('[data-age-val]');if(!b)return;state.ageVal=b.getAttribute('data-age-val');state.ageText=state.ageVal?b.textContent:'';var all=this.children;for(var i=0;i<all.length;i++){all[i].setAttribute('aria-pressed',all[i]===b?'true':'false');}check();});
+$('hcSymPills').addEventListener('click',function(e){var b=e.target.closest('[data-sym]');if(!b)return;var k=b.getAttribute('data-sym');state.syms[k]=!state.syms[k];b.setAttribute('aria-pressed',state.syms[k]?'true':'false');check();});
+$('toggleEmailBtn').addEventListener('click',function(){state.emailOpen=!state.emailOpen;$('emailPanel').hidden=!state.emailOpen;if(state.emailOpen){$('reportEmail').focus();}});
 $('checkForm').addEventListener('submit',function(e){e.preventDefault();});
 $('zip').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length===5){setZip(this.value,$('zipErr'));}});
 $('zip').addEventListener('change',function(){setZip(this.value,$('zipErr'));});
 $('built').addEventListener('input',function(){state.builtEdited=true;check();});
-['htype','hage','symRumble','symRust','symLeak'].forEach(function(id){$(id).addEventListener('change',check);});
+$('htype').addEventListener('change',check);
 $('reportForm').addEventListener('submit',function(e){e.preventDefault();capture('report');});
 $('remindBtn').addEventListener('click',function(){capture('remind');});
 $('quoteForm').addEventListener('submit',function(e){e.preventDefault();});
