@@ -26,7 +26,7 @@
 :root{--ground:#F3F5F7;--surface:#FFFFFF;--ink:#10161C;--steel:#55626E;--line:#D3DAE0;--ember:#C13D0A;--on-ember:#FFFFFF;--ember-soft:#FCE9DF;--cold:#1B58B8;--cold-soft:#E4EDFB;--ok:#17663A;--ok-soft:#E3F4EA;--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace} /* layout: full-width bands on a 1120px measure; two-column splits that stack under 820px; colour only ever means temperature or risk */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0C1116;--surface:#141B22;--ink:#EDF1F4;--steel:#9BA8B3;--line:#27323C;--ember:#FF7B3F;--on-ember:#10161C;--ember-soft:#3A2015;--cold:#78AEFF;--cold-soft:#15263F;--ok:#6FD39A;--ok-soft:#12301F;color-scheme:dark}}
 :root[data-theme="dark"]{--ground:#0C1116;--surface:#141B22;--ink:#EDF1F4;--steel:#9BA8B3;--line:#27323C;--ember:#FF7B3F;--on-ember:#10161C;--ember-soft:#3A2015;--cold:#78AEFF;--cold-soft:#15263F;--ok:#6FD39A;--ok-soft:#12301F;color-scheme:dark}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--body)}
@@ -78,6 +78,8 @@ input,select,button{font:inherit;color:inherit}
 .hero-urgent{font-size:14px;color:var(--steel);padding-top:12px;border-top:1px solid var(--line)}
 .hero-urgent button,.hero-urgent a{font:inherit;font-weight:600;color:var(--ember);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .hero-urgent a{color:var(--ink);white-space:nowrap}
+@keyframes flashRing{0%{box-shadow:0 0 0 0 rgba(196,61,16,.38)}70%{box-shadow:0 0 0 8px rgba(196,61,16,0)}100%{box-shadow:none}}
+.flash-focus{animation:flashRing .85s ease-out}
 .stage{position:relative;height:350px;border-radius:12px;background:var(--ground);overflow:hidden}
 @media (max-width:820px){.stage{height:300px}}
 .stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}.stage canvas{cursor:grab;touch-action:pan-y}
@@ -98,6 +100,7 @@ input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
 <form id="heroForm" novalidate>
 <div class="field"><label for="heroZip">Your ZIP code</label><input id="heroZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"></div>
 <button class="btn ember" type="submit">Check my home</button>
+<span class="err" id="heroZipErr" style="flex-basis:100%" hidden>Enter a 5-digit ZIP code.</span>
 </form>
 <p class="hero-trust"><b>✓</b><span>1 vetted local plumber — never spammed · Free estimate</span></p>
 <p class="hero-urgent">Leaking right now? <button type="button" id="heroUrgentBtn">Get urgent help →</button><span id="heroCallWrap"> · or call <a href="#emergency">(555) 010-0142</a></span></p>
@@ -841,7 +844,20 @@ function setZip(v,errEl){
   v=(v||'').replace(/\D/g,'');
   if(v.length!==5){if(errEl){errEl.hidden=false;}return false;}
   if(errEl){errEl.hidden=true;}
-  state.zip=v;state.builtEdited=false;$('zip').value=v;$('heroZip').value=v;check();return true;
+  if($('heroZipErr'))$('heroZipErr').hidden=true;
+  if($('zipErr'))$('zipErr').hidden=true;
+  state.zip=v;state.builtEdited=false;$('zip').value=v;$('heroZip').value=v;
+  try{localStorage.setItem('heaters.zip',v);}catch(x){}
+  check();return true;
+}
+function jumpTo(id,flashSel){
+  var el=$(id);if(!el)return;
+  el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  if(history.replaceState){try{history.replaceState(null,'','#'+id);}catch(x){}}
+  if(flashSel&&!reduced){
+    var f=document.querySelector(flashSel);
+    if(f){f.classList.remove('flash-focus');void f.offsetWidth;f.classList.add('flash-focus');}
+  }
 }
 function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function capture(kind){
@@ -903,16 +919,17 @@ function submitContact(){
 
 /* ---------- wiring ---------- */
 var isCutOpen=true;
-viewer=initViewer();
+try{viewer=initViewer();}catch(e){viewer=null;}
 $('age').addEventListener('input',function(){if(viewer)viewer.stopAuto();setAge(+this.value);});
 $('ageTicks').addEventListener('click',function(e){var b=e.target.closest('[data-tick-age]');if(!b)return;if(viewer)viewer.stopAuto();setAge(+b.getAttribute('data-tick-age'));});
 $('cutToggleBtn').addEventListener('click',function(){isCutOpen=!isCutOpen;this.setAttribute('aria-pressed',isCutOpen?'true':'false');this.textContent=isCutOpen?'Show outside':'Look inside';if(viewer){viewer.stopAuto();viewer.cut(isCutOpen?0.72:0);}});
 $('temp').addEventListener('input',setTemp);
 $('valveBtn').addEventListener('click',function(){valve=!valve;if(valve&&+$('temp').value<140){$('temp').value='140';}this.setAttribute('aria-pressed',valve?'true':'false');this.textContent=valve?'Remove the mixing valve':'Add a safe mixing valve';setTemp();});
-$('safetyQuoteBtn').addEventListener('click',function(){hist=[];cur='what';ans={what:'Safe hot water upgrade (new unit + mixing valve)'};show('owner');location.hash='quotes';});
+$('safetyQuoteBtn').addEventListener('click',function(){hist=[];cur='what';ans={what:'Safe hot water upgrade (new unit + mixing valve)'};show('owner');jumpTo('quotes','#flow');});
 $('moreReasonsBtn').addEventListener('click',function(){var list=$('reasonsList');var open=list.classList.toggle('all');this.textContent=open?'Show fewer reasons':'Show all 10 reasons';});
-$('heroForm').addEventListener('submit',function(e){e.preventDefault();if(setZip($('heroZip').value,null)){location.hash='check';}else{$('heroZip').focus();}});
-$('heroUrgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
+$('heroForm').addEventListener('submit',function(e){e.preventDefault();if(setZip($('heroZip').value,$('heroZipErr'))){jumpTo('check','#check .hc-res');}else{$('heroZip').focus();}});
+$('heroZip').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length===5){$('heroZipErr').hidden=true;}});
+$('heroUrgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');jumpTo('quotes','#flow');});
 $('resQuotes').addEventListener('click',function(){hist=[];cur='what';ans={what:state.syms.leak?'Leaking':'Old unit',type:$('htype').value==='tankless'?'Tankless':'Tank'};if(state.ageText){ans.age=state.ageText;}show('owner',false);});
 $('zipEditBtn').addEventListener('click',function(){var b=$('zipBox');b.hidden=!b.hidden;if(!b.hidden){$('zip').focus();$('zip').select();}});
 $('hcAgePills').addEventListener('click',function(e){var b=e.target.closest('[data-age-val]');if(!b)return;state.ageVal=b.getAttribute('data-age-val');state.ageText=state.ageVal?b.textContent:'';var all=this.children;for(var i=0;i<all.length;i++){all[i].setAttribute('aria-pressed',all[i]===b?'true':'false');}check();});
@@ -936,7 +953,12 @@ $('segMethod').addEventListener('click',function(e){var b=e.target.closest('butt
 $('backBtn').addEventListener('click',function(){if(hist.length){show(hist.pop(),false);}});
 $('contactForm').addEventListener('submit',function(e){e.preventDefault();submitContact();});
 $('restartBtn').addEventListener('click',function(){ans={};hist=[];show('what',false);});
-$('urgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');location.hash='quotes';});
+$('urgentBtn').addEventListener('click',function(){hist=[];cur='what';pick('what','Leaking');jumpTo('quotes','#flow');});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1);
+  if(id&&$(id)){e.preventDefault();jumpTo(id);}
+});
 /* old #read-<key> links now go to the real guide pages */
 var ART={odds:'how-long-do-water-heaters-last',floods:'water-heater-failure-flood-cost',timing:'planned-vs-emergency-water-heater-replacement',repair:'repair-or-replace-water-heater',energy:'old-water-heater-energy-cost',upgrade:'tank-vs-tankless-vs-heat-pump-water-heater',sizing:'what-size-water-heater-do-i-need',safety:'old-water-heater-safety',hardwater:'hard-water-water-heater-lifespan',rules:'2029-water-heater-standards'};
 if(location.hash.indexOf('#read-')===0&&ART[location.hash.slice(6)]){location.replace('articles/'+ART[location.hash.slice(6)]+'.html');}
