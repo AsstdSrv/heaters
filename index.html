@@ -149,127 +149,127 @@ input[type=range]{width:100%;accent-color:var(--ember);height:28px;margin:0}
 
 <style>
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.zip-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border-radius:999px;background:var(--ground);border:1px solid var(--line);font-size:14px;align-self:flex-start}
-.zip-pill button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ember);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.tap-q{display:flex;flex-direction:column;gap:8px}.tap-q>span{font-size:15px;font-weight:700}
-.scan-hint{font-size:13px;color:var(--steel);margin-top:2px}.scan-hint a{font-weight:600;color:var(--ember);text-underline-offset:3px}
-.pill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pill-row{display:flex;flex-wrap:wrap;gap:8px}
-.pick-btn{min-height:46px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:center;transition:border-color .12s,background .12s}
-.pick-btn:hover{border-color:var(--ink)}
-.pick-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.pick-btn.warn[aria-pressed="true"]{background:var(--ember-soft);border-color:var(--ember);color:var(--ember)}
-.more-opts summary{font-size:13px;font-weight:600;color:var(--steel);cursor:pointer;user-select:none}
-.more-opts summary:hover{color:var(--ink)}
 .live-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:5px 10px;border-radius:999px;align-self:flex-start}
 .live-pill.closed{color:var(--steel);background:var(--ground)}
 .live-pill.closed .dot-live{background:var(--steel);box-shadow:none}
-.verdict{font:800 clamp(26px,3vw,34px)/1.08 var(--display);color:var(--ember);margin:2px 0 0}
-.verdict.low{color:var(--ok)}
-.bar{display:flex;gap:6px}.bar i{flex:1;height:10px;border-radius:5px;background:var(--line)}.bar i.on{background:var(--ember)}.bar.low i.on{background:var(--ok)}
-.price-box{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:10px;background:var(--ground);border:1px solid var(--line)}
-.price-box b{font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
 .call-proof{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--steel);justify-content:center}
 .call-proof span{display:inline-flex;align-items:center;gap:4px}.call-proof b{color:var(--ok)}
-.sub-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--steel)}
-.sub-acts a,.sub-acts button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.sub-acts a:hover,.sub-acts button:hover{color:var(--ember)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row .field{flex:1 1 180px}
 .ok{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600;font-size:14px}
 .facts{list-style:none;margin:0;padding:0}.facts li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.facts li span:last-child{font-weight:600;text-align:right}
+/* Hybrid Home Check */
+.hc-shell{max-width:760px;margin:0 auto;transition:max-width .18s ease}
+.hc-shell.narrow{max-width:620px}
+.hc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hc-zip-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zip-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px}
+.zip-pill button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ember);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hc-zip-edit{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hc-zip-edit input{width:92px;height:34px;padding:0 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--surface);font-size:14px;font-weight:600}
+.hc-step-meta{display:inline-flex;align-items:center;gap:8px}
+.hc-step-lbl{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--steel)}
+.hc-dots{display:inline-flex;align-items:center;gap:5px}
+.hc-dots i{display:block;height:6px;width:9px;border-radius:99px;background:var(--line);transition:width .18s ease,background .18s ease}
+.hc-dots i.on{background:var(--ember)}.hc-dots i.cur{width:22px;background:var(--ember)}
+.hc-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(16,22,28,.04)}
+@media (max-width:600px){.hc-card{padding:20px}}
+@keyframes hcFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hc-view{display:flex;flex-direction:column;gap:20px;animation:hcFade .18s ease-out}
+.hc-head h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;line-height:1.08}
+.hc-head p{font-size:15px;color:var(--steel);margin-top:6px}
+.hc-triage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.hc-triage-grid{grid-template-columns:minmax(0,1fr)}}
+.hc-triage{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;transition:border-color .14s,background .14s,transform .12s,box-shadow .14s}
+.hc-triage:hover{border-color:var(--ink);background:var(--ground);transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,22,28,.06)}
+.hc-triage.urgent:hover{border-color:var(--ember);background:var(--ember-soft)}
+.hc-triage-eyebrow{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--steel)}
+.hc-triage.urgent .hc-triage-eyebrow{color:var(--ember)}
+.hc-triage-title{font:800 19px/1.15 var(--display);color:var(--ink);margin-top:6px}
+.hc-triage-desc{font-size:13.5px;line-height:1.45;color:var(--steel);margin-top:5px}
+.hc-triage-cta{font-size:13px;font-weight:700;color:var(--ink)}
+.hc-triage.urgent .hc-triage-cta{color:var(--ember)}
+.hc-foot-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--steel)}
+.hc-foot-row a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.hc-foot-row a:hover{color:var(--ember)}
+.hc-live-inline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ok)}
+.hc-live-inline.closed{color:var(--steel)}
+.hc-live-inline.closed .dot-live{background:var(--steel);box-shadow:none}
+.hc-top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-link{font:inherit;font-size:13px;font-weight:600;color:var(--steel);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hc-link:hover{color:var(--ink)}
+.hc-link.strong{color:var(--ink)}.hc-link.strong:hover{color:var(--ember)}
+.hc-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--ground);color:var(--ink)}
+.hc-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.hc-badge.ember{background:var(--ember-soft);color:var(--ember)}
+.hc-chips-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hc-sep{color:var(--line);font-size:12px;margin:0 2px;user-select:none}
+.hc-chip{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .12s,background .12s,color .12s}
+.hc-chip:hover{border-color:var(--ink)}
+.hc-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.hc-chip.warn[aria-pressed="true"]{background:var(--ember-soft);border-color:var(--ember);color:var(--ember)}
+.hc-age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.hc-age-grid{grid-template-columns:minmax(0,1fr)}}
+.hc-tile{display:flex;flex-direction:column;gap:3px;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;transition:border-color .12s,background .12s}
+.hc-tile:hover{border-color:var(--ink);background:var(--ground)}
+.hc-tile.soft{background:var(--ground)}
+.hc-tile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.hc-tile b{font-size:15.5px;font-weight:700;color:var(--ink)}
+.hc-tile span{font-size:12.5px;color:var(--steel)}
+.hc-sym-list{display:flex;flex-direction:column;gap:10px}
+.hc-sym-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);transition:border-color .12s,background .12s}
+.hc-sym-row:hover{border-color:var(--ink);background:var(--ground)}
+.hc-sym-tag{font:600 11px/1 var(--mono);letter-spacing:.05em;color:var(--steel)}
+.hc-sym-tag.urgent{color:var(--ember)}
+.hc-chk{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--steel);cursor:pointer;align-self:flex-start}
+.hc-chk input{width:16px;height:16px;accent-color:var(--ember)}
+.hc-verdict-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.hc-verdict-main{flex:1 1 280px;min-width:0}
+.hc-eyebrow{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ember)}
+.hc-eyebrow.ok{color:var(--ok)}.hc-eyebrow.ink{color:var(--steel)}
+.hc-verdict{font:800 clamp(26px,3.2vw,34px)/1.08 var(--display);color:var(--ember);margin-top:6px}
+.hc-verdict.ok{color:var(--ok)}.hc-verdict.ink{color:var(--ink)}
+.hc-verdict-why{font-size:14.5px;color:var(--steel);margin-top:6px;line-height:1.5}
+.hc-price-box{flex:none;padding:12px 16px;border-radius:12px;background:var(--ground);border:1px solid var(--line)}
+.hc-price-box .small{color:var(--steel)}
+.hc-price-box b{display:block;font:800 24px/1.15 var(--display);font-variant-numeric:tabular-nums;margin-top:2px}
+.hc-shutoff{padding:14px 16px;border-radius:12px;background:var(--ember-soft);border:1px solid rgba(193,61,10,.35);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.hc-shutoff b{color:var(--ember)}
+.hc-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:10px;background:var(--ground);border:1px solid var(--line)}
+.hc-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:7px;border:0;background:transparent;font-size:13.5px;font-weight:600;color:var(--steel);cursor:pointer;transition:background .12s,color .12s,box-shadow .12s}
+.hc-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(16,22,28,.12)}
+.hc-inline-form{display:flex;gap:8px;flex-wrap:wrap}
+.hc-inline-form input{flex:1 1 220px;height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--surface);font-size:15px;min-width:0}
+.hc-inline-form .btn{flex:none}
+@media (max-width:480px){.hc-inline-form .btn{width:100%}}
+.hc-div{display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--steel)}
+.hc-div::before,.hc-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.hc-serial-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+@media (max-width:560px){.hc-serial-grid{grid-template-columns:minmax(0,1fr)}}
+.hc-serial-grid select,.hc-serial-grid input{height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;width:100%;min-width:0}
+.hc-serial-grid input{border-color:var(--ink)}
+.hc-decoded{padding:16px;border-radius:12px;border:1px solid rgba(193,61,10,.35);background:var(--ember-soft);display:flex;flex-direction:column;gap:12px}
+.hc-decoded.young{border-color:rgba(23,102,58,.3);background:var(--ok-soft)}
+.hc-decoded-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-decoded-age{font:800 26px/1.1 var(--display);color:var(--ember);margin-top:4px}
+.hc-decoded.young .hc-decoded-age{color:var(--ok)}
+.hc-uncov{padding:16px;border-radius:12px;background:var(--cold-soft);display:flex;flex-direction:column;gap:10px}
+.hc-done-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hc-done-row button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<section class="band" id="check" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
-<div class="stack" style="gap:8px;max-width:42em;margin-bottom:24px"><h2>Home Check</h2><p class="muted">Tap two quick answers to see where your heater stands and what a local swap costs.</p></div>
-<div class="split" style="align-items:start">
-<form class="stack" id="checkForm" novalidate style="gap:20px">
-<div class="stack" style="gap:10px">
-<div class="zip-pill"><span>Checking ZIP <b id="zipShow">60614</b></span><button type="button" id="zipEditBtn">Change</button></div>
-<div class="field" id="zipBox" hidden style="max-width:220px"><label for="zip">Enter 5-digit ZIP</label><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614"><span class="err" id="zipErr" hidden>Enter a 5-digit ZIP code.</span></div>
-</div>
-
-<div class="tap-q">
-<span>1. How old is your water heater?</span>
-<div class="pill-grid" id="hcAgePills" role="group" aria-label="Water heater age">
-<button type="button" class="pick-btn" data-age-val="4" aria-pressed="false">Under 6 yrs</button>
-<button type="button" class="pick-btn" data-age-val="8" aria-pressed="false">6 – 9 yrs</button>
-<button type="button" class="pick-btn" data-age-val="12" aria-pressed="false">10+ yrs</button>
-<button type="button" class="pick-btn" data-age-val="" aria-pressed="true">Not sure</button>
-</div>
-<span class="scan-hint">Not sure of the age? <a href="#age-scan">Snap a photo of the sticker to check exact age →</a></span>
-</div>
-
-<div class="tap-q">
-<span>2. Notice any warning signs? <span class="muted" style="font-weight:400">(optional)</span></span>
-<div class="pill-row" id="hcSymPills" role="group" aria-label="Warning signs">
-<button type="button" class="pick-btn warn" data-sym="rumble" aria-pressed="false">Popping noise</button>
-<button type="button" class="pick-btn warn" data-sym="rust" aria-pressed="false">Rusty water</button>
-<button type="button" class="pick-btn warn" data-sym="leak" aria-pressed="false">Water on floor</button>
+<section class="band" id="check" style="background:var(--ground);border-block:1px solid var(--line)"><div class="wrap">
+<div class="hc-shell" id="hcShell">
+<div class="hc-meta">
+<div class="hc-zip-row">
+<div class="zip-pill"><span>Home Check · ZIP <b id="zipShow">60614</b></span><button type="button" id="zipEditBtn">Change</button></div>
+<div class="hc-zip-edit" id="zipBox" hidden>
+<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="60614" aria-label="Enter 5-digit ZIP">
+<span class="err" id="zipErr" hidden>Enter a 5-digit ZIP code.</span>
 </div>
 </div>
-
-<details class="more-opts">
-<summary>+ Add home year or tankless unit (optional)</summary>
-<div class="grid2" style="margin-top:12px">
-<div class="field"><label for="built">Year home was built</label><input id="built" inputmode="numeric" maxlength="4"></div>
-<div class="field"><label for="htype">Heater type</label><select id="htype"><option value="tank">Standard tank</option><option value="tankless">Tankless</option></select></div>
+<div class="hc-step-meta" id="hcStepMeta" aria-hidden="true"></div>
 </div>
-</details>
-
-<p class="small muted"><span class="tag">Sample</span> Area info is sample data for this demo. Type any ZIP starting with <b>5</b> to test our no-installer flow.</p>
-</form>
-
-<div class="card stack hc-res" aria-live="polite" style="gap:14px">
-<div class="stack" style="gap:6px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<span class="small muted" id="resWhere">ZIP 60614</span>
-<span class="tag" id="resConf">Area estimate</span>
-</div>
-<div class="live-pill" id="hcHoursStatus"><span class="dot-live" aria-hidden="true"></span><span id="hcHoursText">Local pro answering now</span></div>
-<div class="verdict" id="resBand">Plan ahead soon</div>
-<div class="bar" id="resBar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<p id="resWhy" style="font-size:15px;color:var(--steel);margin-top:4px">Hard water in 60614 wears tanks out faster. Most quit around year 10–11.</p>
-</div>
-
-<div class="price-box">
-<div><div class="small muted">Typical swap near you</div><b id="resPrice">$900 – $2,500</b></div>
-<span class="tag" id="resWaterTag">Hard water</span>
-</div>
-
-<div id="resCovered" class="stack" style="gap:10px">
-<div id="resCallPrimary" class="stack" style="gap:8px" hidden>
-<a class="btn ember" id="resCallMain" href="tel:+15550100142" data-call="hc-high">Call (555) 010-0142 — Free Local Quote</a>
-<div class="call-proof"><span><b>✓</b> Direct to 1 local pro</span><span><b>✓</b> Free phone quote</span><span><b>✓</b> No dispatch fee</span></div>
-<button class="btn" type="button" id="resCbBtn">Have a pro call me in 5 min →</button>
-</div>
-<div id="resQuotePrimary" class="stack" style="gap:10px">
-<a class="btn ember" href="#quotes" id="resQuotes">See my exact local quote →</a>
-<div class="sub-acts" id="resCallWrap">
-<span><span class="dot-live" style="display:inline-block;margin-right:6px" aria-hidden="true"></span><a href="tel:+15550100142" data-call="hc-mid">Call (555) 010-0142</a></span>
-<button type="button" id="resCbBtn2">Get a 5-min callback</button>
-</div>
-</div>
-<a class="btn" href="#emergency" id="resUrgent" hidden>Water on the floor: 3 shutoff steps right now</a>
-<div class="sub-acts" style="padding-top:4px;border-top:1px solid var(--line)">
-<span class="small muted">1 vetted local plumber — never spammed.</span>
-<button type="button" id="toggleEmailBtn">Not ready? Email me this result</button>
-</div>
-</div>
-
-<div id="resNoCov" class="stack" hidden style="background:var(--cold-soft);border-radius:10px;padding:14px;gap:6px">
-<h3>We don't have a plumber in this ZIP yet.</h3><p class="small">We won't promise quotes we can't deliver. Leave your email below and we'll send one note when one opens near you.</p>
-</div>
-
-<div id="emailPanel" class="stack" hidden style="gap:10px;padding-top:12px;border-top:1px solid var(--line)">
-<form class="row" id="reportForm" novalidate>
-<div class="field"><label for="reportEmail">Email me this result (no calls, ever)</label><input id="reportEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-<button class="btn ink" type="submit" id="reportBtn">Email my report</button>
-</form>
-<button class="btn" type="button" id="remindBtn" style="min-height:42px;font-size:14px">Remind me when it turns 10</button>
-<p class="err" id="reportErr" hidden>Enter an email address like name@example.com.</p>
-<p class="ok" id="reportOk" hidden></p>
-<p class="small muted">Email only — never triggers a call or text. Estimate from area data, not an inspection.</p>
-</div>
-</div>
+<input id="hcCamInput" type="file" accept="image/*" capture="environment" hidden>
+<div class="hc-card" id="hcCard" aria-live="polite"></div>
+<p class="small muted" style="text-align:center;margin-top:14px"><span class="tag">Sample</span> Area info is sample data for this demo. Type any ZIP starting with <b>5</b> to test our no-installer flow.</p>
 </div>
 </div></section>
 
@@ -1007,67 +1007,391 @@ function setTemp(){
   updateGrowth();
 }
 
-/* ---------- Home Check & call-first routing ---------- */
-var state={zip:'60614',builtEdited:false,ageVal:'',ageText:'',decodedAge:null,decodedLabel:'',syms:{rumble:false,rust:false,leak:false},emailOpen:false};
+/* ---------- Home Check hybrid triage + guided flow ---------- */
+var state={
+  zip:'60614',
+  hcView:'triage', /* triage | urgent | plan | check_age | check_lookup | check_sym | check_result */
+  planAge:'10+',planType:'tank',planSym:null,planTab:'quote',
+  ageBucket:null,ageLabel:'',
+  decodedAge:null,decodedLabel:'',decodedBrand:'',decodedSerial:'',decodedDateStr:'',
+  hcScanPreview:null,hcSerialInput:'',hcSerialBrand:'auto',hcSerialErr:'',
+  sym:'none',symLabel:'',isTankless:false,resultTab:'quote',
+  hcFormErr:'',hcSubmitted:null
+};
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function isOpenNow(){var hr=new Date().getHours();return hr>=7&&hr<20;}
 function area(z){var h=0;for(var i=0;i<z.length;i++){h=(h*31+z.charCodeAt(i))%9973;}return {median:1958+(h%58),hard:['Soft','Moderately hard','Hard','Very hard'][h%4],covered:z.charAt(0)!=='5'};}
-function curve(a){var c=[[4,5],[7,12],[9,25],[11,45],[13,62]];for(var i=0;i<c.length;i++){if(a<=c[i][0])return c[i][1];}return 75;}
 function updateHoursUI(){
   var open=isOpenNow(),ar=area(state.zip);
-  var pill=$('hcHoursStatus'),cbPill=$('cbHoursPill');
-  if(pill){
-    pill.hidden=!ar.covered;
-    pill.className='live-pill'+(open?'':' closed');
-    $('hcHoursText').textContent=open?'Local pro answering now in ZIP '+state.zip:'After hours · Book an 8am local callback';
-  }
+  var cbPill=$('cbHoursPill');
   if(cbPill){
     cbPill.className='live-pill'+(open?'':' closed');
     $('cbHoursText').textContent=open?'Answering now in ZIP '+state.zip:'After hours · Book an 8–10am callback';
   }
+  var hcLive=$('hcLiveInline');
+  if(hcLive){
+    hcLive.hidden=!ar.covered;
+    hcLive.className='hc-live-inline'+(open?'':' closed');
+    var hcLiveTxt=$('hcLiveText');
+    if(hcLiveTxt){
+      var urgentPrefix=hcLive.getAttribute('data-urgent')==='1'?'Urgent local pro ':'Local pro ';
+      hcLiveTxt.textContent=open?(urgentPrefix+'answering now in ZIP '+state.zip):'After hours · Book an 8am local callback';
+    }
+  }
   if($('emLineTag')){$('emLineTag').textContent=open?'Open local line · Sample':'After-hours local line · Sample';}
+}
+function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+function phoneOk(v){return (v||'').replace(/\D/g,'').length===10;}
+function hcUncoveredHtml(){
+  var html='<div class="hc-uncov">';
+  html+='<h3 style="font-size:17px">We don\'t have a plumber in ZIP '+escHtml(state.zip)+' yet.</h3>';
+  html+='<p class="small" style="color:var(--steel)">We won\'t promise quotes we can\'t deliver. Leave your email for one note when a vetted local pro opens here.</p>';
+  if(state.hcSubmitted==='notify'){
+    html+='<div class="ok hc-done-row"><span>You\'re on the list for ZIP '+escHtml(state.zip)+'. Prototype only — nothing was sent.</span><button type="button" id="hcResetSub">Done</button></div>';
+  }else{
+    html+='<form id="hcMainForm" class="hc-inline-form" novalidate data-kind="notify"><input id="hcMainInput" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address"><button type="submit" class="btn ink">Notify me</button></form>';
+    if(state.hcFormErr){html+='<p class="err">'+escHtml(state.hcFormErr)+'</p>';}
+  }
+  html+='</div>';
+  return html;
+}
+function renderHcTriage(ar){
+  var open=isOpenNow();
+  var html='<div class="hc-view">';
+  html+='<div class="hc-head"><h2>What\'s going on with your water heater?</h2><p>Pick your situation to see local pricing and your best next step in ZIP '+escHtml(state.zip)+'.</p></div>';
+  html+='<div class="hc-triage-grid">';
+  html+='<button type="button" class="hc-triage urgent" data-hc-go="urgent"><div><div class="hc-triage-eyebrow">Urgent help</div><div class="hc-triage-title">Leaking or acting up</div><div class="hc-triage-desc">Water on the floor, rusty hot water, or no hot water.</div></div><span class="hc-triage-cta">Shutoff + fast pro →</span></button>';
+  html+='<button type="button" class="hc-triage" data-hc-go="plan"><div><div class="hc-triage-eyebrow">Most common</div><div class="hc-triage-title">Older unit — want a price</div><div class="hc-triage-desc">6+ years old, popping noise, or planning a swap.</div></div><span class="hc-triage-cta">See local swap cost →</span></button>';
+  html+='<button type="button" class="hc-triage" data-hc-go="check_age"><div><div class="hc-triage-eyebrow">Quick check</div><div class="hc-triage-title">Not sure how much life is left</div><div class="hc-triage-desc">Check risk by age, serial #, or tank sticker photo.</div></div><span class="hc-triage-cta">Check my heater →</span></button>';
+  html+='</div>';
+  html+='<div class="hc-foot-row"><span>10-second check · 1 vetted local plumber · Never spammed</span>';
+  if(ar.covered){
+    html+='<span id="hcLiveInline" class="hc-live-inline'+(open?'':' closed')+'"><span class="dot-live" aria-hidden="true"></span><span id="hcLiveText">'+(open?'Local pro answering now in ZIP '+escHtml(state.zip):'After hours · Book an 8am local callback')+'</span></span>';
+  }
+  html+='</div></div>';
+  return html;
+}
+function renderHcUrgent(ar){
+  var open=isOpenNow();
+  var html='<div class="hc-view">';
+  html+='<div class="hc-top-bar"><button type="button" class="hc-link" data-hc-go="triage">← All situations</button><span class="hc-badge ember">Urgent help</span></div>';
+  html+='<div class="hc-head"><h2 style="color:var(--ember)">Stop the leak first, then get a local pro</h2><p>7 in 10 water heaters fail with water on the floor. Do these three steps before anything else:</p></div>';
+  html+='<div class="hc-shutoff"><div><b>1.</b> Shut the cold water valve on the pipe above the tank.</div><div><b>2.</b> Gas: turn the dial to off. Electric: flip the heater breaker.</div><div><b>3.</b> Stay out of standing water near outlets or cords.</div></div>';
+  if(!ar.covered){
+    html+=hcUncoveredHtml();
+  }else if(state.hcSubmitted==='urgent'){
+    html+='<div class="ok hc-done-row"><span>Urgent callback requested for ZIP '+escHtml(state.zip)+'. Prototype only — nothing was sent.</span><button type="button" id="hcResetSub">Done</button></div>';
+  }else{
+    html+='<div class="stack" style="gap:10px">';
+    html+='<span id="hcLiveInline" data-urgent="1" class="hc-live-inline'+(open?'':' closed')+'"><span class="dot-live" aria-hidden="true"></span><span id="hcLiveText">'+(open?'Urgent local pro answering now in ZIP '+escHtml(state.zip):'After hours · Book an 8am local callback')+'</span></span>';
+    html+='<form id="hcMainForm" class="hc-inline-form" novalidate data-kind="urgent"><input id="hcMainInput" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your mobile number — (555) 234-5678" aria-label="Mobile number"><button type="submit" class="btn ember">Get 5-min callback</button></form>';
+    if(state.hcFormErr){html+='<p class="err">'+escHtml(state.hcFormErr)+'</p>';}
+    html+='<div class="hc-foot-row"><span>Direct to 1 licensed pro · No dispatch fee for phone quote</span><span>Or call <a href="tel:+15550100142" data-call="hc-urgent">(555) 010-0142</a></span></div>';
+    html+='</div>';
+  }
+  html+='</div>';
+  return html;
+}
+function renderHcPlan(ar){
+  var price=state.planType==='tankless'?'$1,400 – $4,000':'$900 – $2,500';
+  var isHigh=state.planAge==='10+'||state.planSym==='rust';
+  var html='<div class="hc-view">';
+  html+='<div class="hc-top-bar"><button type="button" class="hc-link" data-hc-go="triage">← All situations</button><button type="button" class="hc-link" data-hc-go="check_lookup">Not sure of exact age? Check sticker →</button></div>';
+  html+='<div class="hc-chips-row">';
+  html+='<button type="button" class="hc-chip" data-plan-age="6-9" aria-pressed="'+(state.planAge==='6-9'?'true':'false')+'">6–9 yrs</button>';
+  html+='<button type="button" class="hc-chip" data-plan-age="10+" aria-pressed="'+(state.planAge==='10+'?'true':'false')+'">10+ yrs</button>';
+  html+='<span class="hc-sep" aria-hidden="true">|</span>';
+  html+='<button type="button" class="hc-chip" data-plan-type="tank" aria-pressed="'+(state.planType==='tank'?'true':'false')+'">Standard tank</button>';
+  html+='<button type="button" class="hc-chip" data-plan-type="tankless" aria-pressed="'+(state.planType==='tankless'?'true':'false')+'">Tankless</button>';
+  html+='<span class="hc-sep" aria-hidden="true">|</span>';
+  html+='<button type="button" class="hc-chip warn" data-plan-sym="rumble" aria-pressed="'+(state.planSym==='rumble'?'true':'false')+'">Popping</button>';
+  html+='<button type="button" class="hc-chip warn" data-plan-sym="rust" aria-pressed="'+(state.planSym==='rust'?'true':'false')+'">Rusty water</button>';
+  html+='</div>';
+  html+='<div class="hc-verdict-row"><div class="hc-verdict-main">';
+  html+='<div class="hc-eyebrow">'+(isHigh?'Replace before it leaks':'Plan ahead soon')+'</div>';
+  html+='<div class="hc-verdict ink" style="font-variant-numeric:tabular-nums">'+price+'</div>';
+  html+='<p class="hc-verdict-why">Typical installed '+(state.planType==='tankless'?'tankless':'tank')+' swap in ZIP '+escHtml(state.zip)+' ('+ar.hard.toLowerCase()+' water). Planning ahead avoids emergency replacement markups.</p>';
+  html+='</div></div>';
+  if(!ar.covered){
+    html+=hcUncoveredHtml();
+  }else if(state.hcSubmitted==='quote'||state.hcSubmitted==='callback'){
+    var doneTxt=state.hcSubmitted==='callback'?'Callback scheduled for ZIP '+escHtml(state.zip)+' (within 5 min).':'Written quote requested from 1 local pro in ZIP '+escHtml(state.zip)+'.';
+    html+='<div class="ok hc-done-row"><span>'+doneTxt+' Prototype only — nothing was sent.</span><button type="button" id="hcResetSub">Done</button></div>';
+  }else{
+    html+='<div class="stack" style="gap:10px">';
+    html+='<div class="hc-seg" role="group" aria-label="Choose how to connect">';
+    html+='<button type="button" data-plan-tab="quote" aria-pressed="'+(state.planTab==='quote'?'true':'false')+'">Get written quote</button>';
+    html+='<button type="button" data-plan-tab="callback" aria-pressed="'+(state.planTab==='callback'?'true':'false')+'"><span class="dot-live" aria-hidden="true"></span>5-min callback</button>';
+    html+='</div>';
+    html+='<form id="hcMainForm" class="hc-inline-form" novalidate data-kind="'+state.planTab+'">';
+    if(state.planTab==='callback'){
+      html+='<input id="hcMainInput" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your mobile number — (555) 234-5678" aria-label="Mobile number"><button type="submit" class="btn ember">Call me in 5 min</button>';
+    }else{
+      html+='<input id="hcMainInput" type="text" autocomplete="email" placeholder="Mobile number or email" aria-label="Mobile number or email"><button type="submit" class="btn ember">Get my free quote →</button>';
+    }
+    html+='</form>';
+    if(state.hcFormErr){html+='<p class="err">'+escHtml(state.hcFormErr)+'</p>';}
+    html+='<div class="hc-foot-row"><span>1 vetted local plumber · Never spammed</span><span>Or call <a href="tel:+15550100142" data-call="hc-plan">(555) 010-0142</a></span></div>';
+    html+='</div>';
+  }
+  html+='</div>';
+  return html;
+}
+function renderHcCheckAge(){
+  var html='<div class="hc-view">';
+  html+='<div class="hc-top-bar"><button type="button" class="hc-link" data-hc-go="triage">← All situations</button></div>';
+  html+='<div class="hc-head"><h2>How old is your water heater?</h2><p>Tap your best guess — or use your tank sticker to check the exact year.</p></div>';
+  html+='<div class="hc-age-grid">';
+  html+='<button type="button" class="hc-tile" data-hc-age="4" data-hc-age-lbl="Under 6 years"><b>Under 6 years</b><span>Usually plenty of life left</span></button>';
+  html+='<button type="button" class="hc-tile" data-hc-age="8" data-hc-age-lbl="6 – 9 years"><b>6 – 9 years</b><span>Entering typical swap window</span></button>';
+  html+='<button type="button" class="hc-tile" data-hc-age="12" data-hc-age-lbl="10+ years"><b>10+ years</b><span>Past average tank lifespan</span></button>';
+  html+='<button type="button" class="hc-tile soft" data-hc-go="check_lookup"><div class="hc-tile-head"><b>Not sure</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--steel)" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><span>Snap a photo or enter serial #</span></button>';
+  html+='</div></div>';
+  return html;
+}
+function renderHcCheckLookup(){
+  var html='<div class="hc-view" style="gap:16px">';
+  html+='<div class="hc-top-bar"><button type="button" class="hc-link" data-hc-go="check_age">← Back</button><span class="hc-badge">Runs on your device · Nothing uploaded</span></div>';
+  html+='<div class="hc-head"><h2>Find your exact tank age</h2><p>Snap the silver rating sticker halfway down the side of your tank, or enter the serial number below.</p></div>';
+  html+='<div class="cam-row">';
+  html+='<label class="btn ink cam-btn" for="hcCamInput"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Snap a photo of sticker</span></label>';
+  html+='<button type="button" class="btn" id="hcSampleBtn" style="font-size:14px">Try sample sticker</button>';
+  html+='</div>';
+  if(state.hcScanPreview){
+    html+='<div class="scan-box"><img id="hcScanThumb" src="'+escHtml(state.hcScanPreview.thumb)+'" alt="Sticker preview"><div class="stack" style="gap:3px;min-width:0"><b id="hcScanStatus" style="font-size:14px">'+escHtml(state.hcScanPreview.status)+'</b><span id="hcScanSub" class="small muted" style="word-break:break-word">'+escHtml(state.hcScanPreview.sub)+'</span></div></div>';
+  }
+  if(state.decodedAge!==null){
+    var young=state.decodedAge<8;
+    var ageStr=state.decodedAge===0?'Under 1 year old':state.decodedAge===1?'1 year old':state.decodedAge+' years old';
+    html+='<div class="hc-decoded'+(young?' young':'')+'">';
+    html+='<div class="hc-decoded-top"><div><div class="hc-step-lbl">'+escHtml(state.decodedBrand+(state.decodedSerial?' · '+state.decodedSerial:''))+'</div><div class="hc-decoded-age">'+ageStr+'</div></div><span class="small muted" style="font-weight:600">Made '+escHtml(state.decodedDateStr)+'</span></div>';
+    html+='<button type="button" class="btn ember" id="hcContinueDecoded">Continue with '+state.decodedAge+' '+(state.decodedAge===1?'year':'years')+' →</button>';
+    html+='</div>';
+  }
+  html+='<div class="hc-div">or enter serial number</div>';
+  html+='<form id="hcSerialForm" class="stack" style="gap:8px" novalidate><div class="hc-serial-grid">';
+  html+='<select id="hcBrandSel" aria-label="Brand">';
+  [['auto','Auto-detect brand'],['rheem','Rheem / Ruud / GE'],['aosmith','A.O. Smith / State / Whirlpool'],['bradford','Bradford White'],['date','Other (date e.g. 03/2014)']].forEach(function(b){
+    html+='<option value="'+b[0]+'"'+(state.hcSerialBrand===b[0]?' selected':'')+'>'+b[1]+'</option>';
+  });
+  html+='</select>';
+  html+='<input id="hcSerialInput" value="'+escHtml(state.hcSerialInput)+'" placeholder="Serial # (e.g. 0314A28914)" autocomplete="off" spellcheck="false" aria-label="Serial number">';
+  html+='<button type="submit" class="btn ink" style="min-height:44px;padding:0 16px;font-size:14px">Check</button>';
+  html+='</div>';
+  if(state.hcSerialErr){html+='<p class="err">'+escHtml(state.hcSerialErr)+'</p>';}
+  html+='</form>';
+  html+='<div class="hc-foot-row" style="padding-top:12px;border-top:1px solid var(--line)"><span>Not near your heater right now?</span><button type="button" class="hc-link strong" id="hcSkipLookup">Skip &amp; use area average →</button></div>';
+  html+='</div>';
+  return html;
+}
+function renderHcCheckSym(){
+  var hasDec=state.decodedAge!==null;
+  var badge=hasDec?('✓ '+state.ageLabel):('Age: '+(state.ageLabel||'Not sure'));
+  var html='<div class="hc-view">';
+  html+='<div class="hc-top-bar"><button type="button" class="hc-link" id="hcBackFromSym">← Back</button><span class="hc-badge'+(hasDec?' ok':'')+'">'+escHtml(badge)+'</span></div>';
+  html+='<div class="hc-head"><h2>Notice any warning signs?</h2><p>Tap the closest match to see your verdict and local swap price.</p></div>';
+  html+='<div class="hc-sym-list">';
+  [['none','None — seems to work fine',''],['rumble','Popping or rumbling noises','SEDIMENT'],['rust','Rusty or lukewarm hot water','CORROSION'],['leak','Water or dampness on the floor','URGENT']].forEach(function(item){
+    html+='<button type="button" class="hc-sym-row" data-hc-sym="'+item[0]+'" data-hc-sym-lbl="'+item[1]+'"><span>'+item[1]+'</span>'+(item[2]?'<span class="hc-sym-tag'+(item[0]==='leak'?' urgent':'')+'">'+item[2]+'</span>':'')+'</button>';
+  });
+  html+='</div>';
+  html+='<label class="hc-chk"><input type="checkbox" id="hcTanklessChk"'+(state.isTankless?' checked':'')+'><span>I have a tankless water heater</span></label>';
+  html+='</div>';
+  return html;
+}
+function renderHcCheckResult(ar){
+  var open=isOpenNow();
+  var price=state.isTankless?'$1,400 – $4,000':'$900 – $2,500';
+  var hasDec=state.decodedAge!==null;
+  var ageNum=hasDec?state.decodedAge:(state.ageBucket==='4'?4:state.ageBucket==='8'?8:state.ageBucket==='12'?12:7);
+  var eff=state.isTankless?Math.max(0,ageNum-8):ageNum;
+  var isHigh=state.sym==='rust'||eff>=10;
+  var isLow=!isHigh&&state.sym==='none'&&(hasDec?eff<6:state.ageBucket==='4');
+  var isUnknown=!hasDec&&state.ageBucket==='unknown'&&state.sym==='none';
+  var riskTag=isHigh?'Failure risk: high':isLow?'Failure risk: low':isUnknown?'Area estimate':'Failure risk: moderate';
+  var verdict=isHigh?(eff>=12||state.sym==='rust'?'Replace before it leaks':'Near the end of its life'):isLow?'Looking good':isUnknown?'Typical local swap cost':'Plan ahead soon';
+  var toneCls=isLow?' ok':isUnknown?' ink':'';
+  var why;
+  if(state.sym==='rust'){why='Rusty hot water is an early sign of internal corrosion. Getting a local price check now avoids a sudden leak.';}
+  else if(hasDec&&ageNum>=10){why='Your '+state.decodedBrand+' sticker puts this heater at '+ageNum+' years old (made '+state.decodedDateStr+'). Average tank failure age is 10.7 years.';}
+  else if(isHigh){why='Most tanks quit around year 10–11, and 7 in 10 end with water on the floor. Replacing on your schedule beats an emergency swap.';}
+  else if(isLow){why=hasDec?'Your '+state.decodedBrand+' tank is '+ageNum+' '+(ageNum===1?'year':'years')+' old — no rush to replace. Set a free Year-10 reminder below.':'No rush to buy — your heater likely has years left. Set a free Year-10 reminder or price an upgrade anytime.';}
+  else{why=ar.hard+' water in ZIP '+state.zip+' wears tanks down faster. Knowing your exact local price now avoids an emergency markup later.';}
+
+  var html='<div class="hc-view">';
+  html+='<div class="hc-top-bar"><div class="hc-chips-row">';
+  if(state.ageLabel){html+='<span class="hc-badge'+(hasDec?' ok':'')+'">'+(hasDec?'✓ ':'')+escHtml(state.ageLabel)+'</span>';}
+  if(state.sym!=='none'&&state.symLabel){html+='<span class="hc-badge ember">'+escHtml(state.symLabel)+'</span>';}
+  if(state.isTankless){html+='<span class="hc-badge">Tankless</span>';}
+  html+='</div><button type="button" class="hc-link" data-hc-go="triage">Start over</button></div>';
+
+  html+='<div class="hc-verdict-row"><div class="hc-verdict-main">';
+  html+='<div class="hc-eyebrow'+toneCls+'">'+riskTag+'</div>';
+  html+='<div class="hc-verdict'+toneCls+'">'+verdict+'</div>';
+  html+='<p class="hc-verdict-why">'+escHtml(why)+'</p>';
+  html+='</div><div class="hc-price-box"><div class="small">Typical swap</div><b>'+price+'</b></div></div>';
+
+  if(!ar.covered){
+    html+=hcUncoveredHtml();
+  }else if(state.hcSubmitted){
+    var doneMsg=state.hcSubmitted==='remind'?'Reminder set for year 10 (email only — never triggers a call).':state.hcSubmitted==='callback'?'Callback scheduled for ZIP '+escHtml(state.zip)+' (within 5 min).':'Written quote requested from 1 local pro in ZIP '+escHtml(state.zip)+'.';
+    html+='<div class="ok hc-done-row"><span>'+doneMsg+' Prototype only — nothing was sent.</span><button type="button" id="hcResetSub">Done</button></div>';
+  }else{
+    html+='<div class="stack" style="gap:10px">';
+    if(isLow){
+      html+='<div class="hc-seg" role="group" aria-label="Choose next step">';
+      html+='<button type="button" data-res-tab="remind" aria-pressed="'+(state.resultTab==='remind'?'true':'false')+'">Free Year-10 reminder</button>';
+      html+='<button type="button" data-res-tab="quote" aria-pressed="'+(state.resultTab==='quote'?'true':'false')+'">Price an upgrade</button>';
+      html+='</div>';
+      html+='<form id="hcMainForm" class="hc-inline-form" novalidate data-kind="'+state.resultTab+'">';
+      if(state.resultTab==='remind'){
+        html+='<input id="hcMainInput" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address"><button type="submit" class="btn ink">Remind me at yr 10</button>';
+      }else{
+        html+='<input id="hcMainInput" type="text" autocomplete="email" placeholder="Mobile number or email" aria-label="Mobile number or email"><button type="submit" class="btn ember">Get my quote →</button>';
+      }
+      html+='</form>';
+      if(state.hcFormErr){html+='<p class="err">'+escHtml(state.hcFormErr)+'</p>';}
+      html+='<div class="hc-foot-row"><span>'+(state.resultTab==='remind'?'Email only — never triggers a call or text.':'1 vetted local plumber in ZIP '+escHtml(state.zip)+' · Never spammed.')+'</span></div>';
+    }else{
+      if(isHigh){
+        html+='<span id="hcLiveInline" class="hc-live-inline'+(open?'':' closed')+'"><span class="dot-live" aria-hidden="true"></span><span id="hcLiveText">'+(open?'Local pro answering now in ZIP '+escHtml(state.zip):'After hours · Book an 8am local callback')+'</span></span>';
+      }
+      html+='<div class="hc-seg" role="group" aria-label="Choose how to connect">';
+      html+='<button type="button" data-res-tab="quote" aria-pressed="'+(state.resultTab==='quote'?'true':'false')+'">Get written quote</button>';
+      html+='<button type="button" data-res-tab="callback" aria-pressed="'+(state.resultTab==='callback'?'true':'false')+'"><span class="dot-live" aria-hidden="true"></span>5-min callback</button>';
+      html+='</div>';
+      html+='<form id="hcMainForm" class="hc-inline-form" novalidate data-kind="'+state.resultTab+'">';
+      if(state.resultTab==='callback'){
+        html+='<input id="hcMainInput" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your mobile number — (555) 234-5678" aria-label="Mobile number"><button type="submit" class="btn ember">Call me in 5 min</button>';
+      }else{
+        html+='<input id="hcMainInput" type="text" autocomplete="email" placeholder="Mobile number or email" aria-label="Mobile number or email"><button type="submit" class="btn ember">Get my quote →</button>';
+      }
+      html+='</form>';
+      if(state.hcFormErr){html+='<p class="err">'+escHtml(state.hcFormErr)+'</p>';}
+      html+='<div class="hc-foot-row"><span>1 vetted local plumber · Never spammed</span><span>Or call <a href="tel:+15550100142" data-call="hc-result">(555) 010-0142</a></span></div>';
+    }
+    html+='</div>';
+  }
+  html+='</div>';
+  return html;
+}
+function renderHomeCheck(){
+  var ar=area(state.zip);
+  var shell=$('hcShell'),meta=$('hcStepMeta'),card=$('hcCard');
+  if(!card)return;
+  if(shell){shell.className='hc-shell'+(state.hcView==='triage'?'':' narrow');}
+  if(meta){
+    if(state.hcView.indexOf('check_')===0){
+      var idx=state.hcView==='check_age'||state.hcView==='check_lookup'?1:state.hcView==='check_sym'?2:3;
+      var lbl=state.hcView==='check_lookup'?'Age lookup':('Step '+idx+' of 3');
+      var dots='';
+      for(var i=1;i<=3;i++){dots+='<i class="'+(i===idx?'cur':i<idx?'on':'')+'"></i>';}
+      meta.innerHTML='<span class="hc-step-lbl">'+lbl+'</span><span class="hc-dots">'+dots+'</span>';
+    }else{
+      meta.innerHTML='';
+    }
+  }
+  if(state.hcView==='triage')card.innerHTML=renderHcTriage(ar);
+  else if(state.hcView==='urgent')card.innerHTML=renderHcUrgent(ar);
+  else if(state.hcView==='plan')card.innerHTML=renderHcPlan(ar);
+  else if(state.hcView==='check_age')card.innerHTML=renderHcCheckAge();
+  else if(state.hcView==='check_lookup')card.innerHTML=renderHcCheckLookup();
+  else if(state.hcView==='check_sym')card.innerHTML=renderHcCheckSym();
+  else card.innerHTML=renderHcCheckResult(ar);
+  wireHomeCheck();
+}
+function wireHomeCheck(){
+  var card=$('hcCard');if(!card)return;
+  card.querySelectorAll('[data-hc-go]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.hcView=b.getAttribute('data-hc-go');
+      state.hcFormErr='';state.hcSubmitted=null;state.hcSerialErr='';
+      check();
+    });
+  });
+  card.querySelectorAll('[data-plan-age]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.planAge=b.getAttribute('data-plan-age');
+      state.planTab=state.planAge==='10+'?'callback':'quote';
+      state.hcFormErr='';state.hcSubmitted=null;check();
+    });
+  });
+  card.querySelectorAll('[data-plan-type]').forEach(function(b){
+    b.addEventListener('click',function(){state.planType=b.getAttribute('data-plan-type');state.hcFormErr='';state.hcSubmitted=null;check();});
+  });
+  card.querySelectorAll('[data-plan-sym]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-plan-sym');
+      state.planSym=state.planSym===v?null:v;
+      if(state.planSym==='rust'){state.planTab='callback';}
+      state.hcFormErr='';state.hcSubmitted=null;check();
+    });
+  });
+  card.querySelectorAll('[data-plan-tab]').forEach(function(b){
+    b.addEventListener('click',function(){state.planTab=b.getAttribute('data-plan-tab');state.hcFormErr='';state.hcSubmitted=null;check();});
+  });
+  card.querySelectorAll('[data-hc-age]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.decodedAge=null;state.decodedLabel='';state.decodedBrand='';state.decodedSerial='';state.decodedDateStr='';state.hcScanPreview=null;
+      state.ageBucket=b.getAttribute('data-hc-age');state.ageLabel=b.getAttribute('data-hc-age-lbl');
+      state.hcView='check_sym';state.hcFormErr='';state.hcSubmitted=null;check();
+    });
+  });
+  card.querySelectorAll('[data-hc-sym]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.sym=b.getAttribute('data-hc-sym');state.symLabel=b.getAttribute('data-hc-sym-lbl');
+      state.hcFormErr='';state.hcSubmitted=null;
+      if(state.sym==='leak'){state.hcView='urgent';check();return;}
+      var hasDec=state.decodedAge!==null;
+      var ageNum=hasDec?state.decodedAge:(state.ageBucket==='4'?4:state.ageBucket==='8'?8:state.ageBucket==='12'?12:7);
+      var eff=state.isTankless?Math.max(0,ageNum-8):ageNum;
+      var isHigh=state.sym==='rust'||eff>=10;
+      var isLow=!isHigh&&state.sym==='none'&&(hasDec?eff<6:state.ageBucket==='4');
+      state.resultTab=isHigh?'callback':isLow?'remind':'quote';
+      state.hcView='check_result';check();
+    });
+  });
+  card.querySelectorAll('[data-res-tab]').forEach(function(b){
+    b.addEventListener('click',function(){state.resultTab=b.getAttribute('data-res-tab');state.hcFormErr='';state.hcSubmitted=null;check();});
+  });
+  if($('hcTanklessChk')){$('hcTanklessChk').addEventListener('change',function(){state.isTankless=this.checked;});}
+  if($('hcBackFromSym')){$('hcBackFromSym').addEventListener('click',function(){state.hcView=(state.decodedAge!==null||state.ageBucket==='unknown')?'check_lookup':'check_age';check();});}
+  if($('hcSampleBtn')){$('hcSampleBtn').addEventListener('click',function(){runSampleSticker(true);});}
+  if($('hcContinueDecoded')){$('hcContinueDecoded').addEventListener('click',function(){state.hcView='check_sym';state.hcFormErr='';state.hcSubmitted=null;check();});}
+  if($('hcSkipLookup')){$('hcSkipLookup').addEventListener('click',function(){state.decodedAge=null;state.decodedLabel='';state.ageBucket='unknown';state.ageLabel='Age unknown';state.hcView='check_sym';state.hcFormErr='';state.hcSubmitted=null;check();});}
+  if($('hcBrandSel')){$('hcBrandSel').addEventListener('change',function(){state.hcSerialBrand=this.value;});}
+  if($('hcSerialInput')){$('hcSerialInput').addEventListener('input',function(){state.hcSerialInput=this.value;});}
+  if($('hcSerialForm')){
+    $('hcSerialForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var raw=$('hcSerialInput').value.trim(),br=$('hcBrandSel').value;
+      state.hcSerialInput=raw;state.hcSerialBrand=br;
+      var dec=decodeSerial(raw,br);
+      if(!dec){state.hcSerialErr='Could not match that format. Pick your brand above or type a date like 03/2014.';check();if($('hcSerialInput'))$('hcSerialInput').focus();return;}
+      state.hcSerialErr='';$('sBrand').value=br;$('sNum').value=dec.serial;
+      applyDecoded(dec,true);
+    });
+  }
+  if($('hcMainForm')){
+    $('hcMainForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var kind=this.getAttribute('data-kind'),v=$('hcMainInput').value.trim(),err='';
+      if(kind==='urgent'||kind==='callback'){if(!phoneOk(v))err='Enter a 10-digit mobile number.';}
+      else if(kind==='remind'||kind==='notify'){if(!emailOk(v))err='Enter an email address like name@example.com.';}
+      else{if(!phoneOk(v)&&!emailOk(v))err='Enter a 10-digit mobile number or a valid email address.';}
+      if(err){state.hcFormErr=err;check();if($('hcMainInput')){$('hcMainInput').value=v;$('hcMainInput').focus();}return;}
+      state.hcFormErr='';state.hcSubmitted=kind;check();
+    });
+  }
+  if($('hcResetSub')){$('hcResetSub').addEventListener('click',function(){state.hcSubmitted=null;state.hcFormErr='';check();});}
 }
 function check(){
   var ar=area(state.zip);
-  if(!state.builtEdited){$('built').value=ar.median;}
-  var yb=parseInt($('built').value,10);if(!(yb>1800&&yb<=2026)){yb=ar.median;}
-  var homeAge=2026-yb,hasDecoded=state.decodedAge!==null,known=hasDecoded||state.ageVal!=='',est=hasDecoded?state.decodedAge:(state.ageVal!==''?+state.ageVal:(homeAge<12?homeAge:7));
-  var isTankless=$('htype').value==='tankless';
-  var eff=est+(ar.hard==='Hard'?1:ar.hard==='Very hard'?2:0);if(isTankless){eff=Math.max(0,eff-8);}
-  var p=curve(eff),leak=state.syms.leak;
-  if(state.syms.rumble)p+=12;if(state.syms.rust)p+=22;if(leak)p=95;
-  p=clamp(p,3,96);
-  var n=p<15?1:p<35?2:p<60?3:4;
-  var verdict=leak?'Replace before it floods':n===1?'Looking good':n===2?'Plan ahead soon':n===3?'Near the end of its life':'Replace before it leaks';
-  var why;
-  if(leak){why='Water on the floor usually means the inner tank rusted through. Shut off the cold valve above the tank first.';}
-  else if(state.syms.rust){why='Rusty hot water is an early warning sign of corrosion inside the tank. Worth calling for a free local price check now.';}
-  else if(state.syms.rumble){why='Popping noises come from gritty buildup trapping heat on the bottom. Flushing helps young tanks; older tanks are nearing replacement.';}
-  else if(hasDecoded&&est>=10){why='Your decoded sticker puts this heater at '+est+' years old ('+state.decodedLabel+'). Average tank failure age is 10.7 years — planning ahead beats an emergency flood.';}
-  else if(n===1){why='No rush to buy. Your heater likely has years left — set a free email reminder for year 10.';}
-  else if(n>=3){why='Most tanks quit around year 10–11, and '+ar.hard.toLowerCase()+' water in '+state.zip+' wears them down faster. Planning ahead beats an emergency swap.';}
-  else{why=ar.hard+' water in '+state.zip+' wears tanks out faster (homes near you average ~'+ar.median+'). Good time to know your local price.';}
-
   $('zipShow').textContent=state.zip;
-  $('resWhere').textContent='ZIP '+state.zip;
-  $('resConf').textContent=hasDecoded?'Sticker decoded ('+est+' yrs)':known?'Unit estimate':state.builtEdited?'Home estimate':'Area estimate';
-  $('resBand').textContent=verdict;
-  $('resBand').className='verdict'+(n===1?' low':'');
-  $('resBar').className='bar'+(n===1?' low':'');
-  var bars=$('resBar').children;for(var i=0;i<bars.length;i++){bars[i].className=i<n?'on':'';}
-  $('resWhy').textContent=why;
-  $('resPrice').textContent=isTankless?'$1,400 – $4,000':'$900 – $2,500';
-  $('resWaterTag').textContent=ar.hard+' water';
-
-  var callFirst=ar.covered&&(n>=3||leak);
-  $('resCovered').hidden=!ar.covered;$('resNoCov').hidden=ar.covered;$('resUrgent').hidden=!leak;
-  if($('resCallPrimary')){$('resCallPrimary').hidden=!callFirst;}
-  if($('resQuotePrimary')){$('resQuotePrimary').hidden=callFirst;}
-  if($('resCallMain')){$('resCallMain').textContent=leak?'Call (555) 010-0142 — Urgent Local Help':'Call (555) 010-0142 — Free Local Quote';}
-  $('emailPanel').hidden=ar.covered&&!state.emailOpen;
   ['topCallBtn','heroCallWrap','mobCallBtn','mobCbBtn','emPhoneWrap','urgentBtn','tankNudgeCall','qCallBtn','intentCallBtn','intentCbBtn'].forEach(function(id){var el=$(id);if(el)el.hidden=!ar.covered;});
   if($('scanCallActions')&&!$('scanResult').hidden){$('scanCallActions').hidden=!ar.covered||(state.decodedAge!==null&&state.decodedAge<8);}
-  $('reportBtn').textContent=ar.covered?'Email my report':'Notify me';
   $('conCovered').hidden=!ar.covered;$('conNoCov').hidden=ar.covered;$('conArea').textContent='Licensed installer serving ZIP '+state.zip;
+  renderHomeCheck();
   updateHoursUI();
 }
 function setZip(v,errEl){
@@ -1076,7 +1400,7 @@ function setZip(v,errEl){
   if(errEl){errEl.hidden=true;}
   if($('heroZipErr'))$('heroZipErr').hidden=true;
   if($('zipErr'))$('zipErr').hidden=true;
-  state.zip=v;state.builtEdited=false;$('zip').value=v;$('heroZip').value=v;
+  state.zip=v;state.hcSubmitted=null;state.hcFormErr='';$('zip').value=v;$('heroZip').value=v;
   try{localStorage.setItem('heaters.zip',v);}catch(x){}
   check();return true;
 }
@@ -1088,13 +1412,6 @@ function jumpTo(id,flashSel){
     var f=document.querySelector(flashSel);
     if(f){f.classList.remove('flash-focus');void f.offsetWidth;f.classList.add('flash-focus');}
   }
-}
-function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
-function capture(kind){
-  var v=$('reportEmail').value.trim();
-  if(!emailOk(v)){$('reportErr').hidden=false;$('reportOk').hidden=true;$('reportEmail').focus();return;}
-  $('reportErr').hidden=true;$('reportOk').hidden=false;
-  $('reportOk').textContent=(kind==='remind'?'Reminder set for year 10.':area(state.zip).covered?'Report on its way.':'We\'ll send one email when an installer is available.')+' Prototype only: nothing was sent, and on the live site this never triggers a call.';
 }
 
 /* ---------- Serial number decoder + mobile camera scanner ---------- */
@@ -1172,7 +1489,7 @@ function decodeSerial(raw,brand){
   /* Auto-detect order */
   return tryBW()||tryRheem()||tryAOSmith();
 }
-function applyDecoded(res){
+function applyDecoded(res,fromHc){
   var age=Math.max(0,2026-res.year);
   var dateStr=MONTHS[res.month]+' '+res.year;
   $('scanGuide').hidden=true;$('scanResult').hidden=false;
@@ -1193,13 +1510,17 @@ function applyDecoded(res){
 
   /* Sync exact age to 3D tank and Home Check */
   state.decodedAge=age;state.decodedLabel='made '+dateStr;
-  state.ageVal=String(age);state.ageText=age+' years (decoded)';
-  var bucket=age<6?'4':age<10?'8':'12';
-  var pills=$('hcAgePills').children;
-  for(var i=0;i<pills.length;i++){pills[i].setAttribute('aria-pressed',pills[i].getAttribute('data-age-val')===bucket?'true':'false');}
+  state.decodedBrand=res.brand;state.decodedSerial=res.serial;state.decodedDateStr=dateStr;
+  state.ageBucket=age<6?'4':age<10?'8':'12';
+  state.ageLabel=(age===0?'<1 yr':age+' yrs')+' ('+res.brand.split(' ')[0]+')';
+  state.hcSerialInput=res.serial;
+  state.hcSerialErr='';
   setAge(Math.min(15,age));
   check();
-  if(!reduced){var sc=$('scanCard');sc.classList.remove('flash-focus');void sc.offsetWidth;sc.classList.add('flash-focus');}
+  if(!reduced){
+    var flashEl=$(fromHc?'hcCard':'scanCard');
+    if(flashEl){flashEl.classList.remove('flash-focus');void flashEl.offsetWidth;flashEl.classList.add('flash-focus');}
+  }
 }
 
 /* Lazy-loaded client-side OCR + BarcodeDetector for mobile camera photos */
@@ -1265,66 +1586,77 @@ function preprocessPhoto(file){
     img.src=url;
   });
 }
-function scanImageFile(file){
+function scanImageFile(file,target){
   if(!file)return;
-  $('scanPreviewBox').hidden=false;
-  $('scanStatus').textContent='Preparing photo on your phone...';
-  $('scanSub').textContent='Nothing is uploaded.';
-  $('serialErr').hidden=true;
+  var isHc=target==='hc';
+  function setStatus(status,sub,thumb){
+    if(isHc){
+      state.hcScanPreview={thumb:thumb||(state.hcScanPreview?state.hcScanPreview.thumb:''),status:status,sub:sub};
+      if($('hcScanStatus')){$('hcScanStatus').textContent=status;$('hcScanSub').textContent=sub;if(thumb&&$('hcScanThumb'))$('hcScanThumb').src=thumb;}
+      else{renderHomeCheck();}
+    }else{
+      $('scanPreviewBox').hidden=false;
+      $('scanStatus').textContent=status;
+      $('scanSub').textContent=sub;
+      if(thumb)$('scanThumb').src=thumb;
+    }
+  }
+  if(isHc){state.hcSerialErr='';state.hcScanPreview={thumb:'',status:'Preparing photo on your device...',sub:'Nothing is uploaded.'};renderHomeCheck();}
+  else{$('serialErr').hidden=true;setStatus('Preparing photo on your phone...','Nothing is uploaded.');}
+
   preprocessPhoto(file).then(function(prep){
-    $('scanThumb').src=prep.thumbUrl;
+    setStatus('Preparing photo on your device...','Nothing is uploaded.',prep.thumbUrl);
+    var brandVal=isHc?state.hcSerialBrand:$('sBrand').value;
     var tryBarcode=window.BarcodeDetector?new window.BarcodeDetector({formats:['code_128','code_39','qr_code']}).detect(prep.canvas).catch(function(){return [];}):Promise.resolve([]);
     return tryBarcode.then(function(codes){
       for(var i=0;i<codes.length;i++){
         var raw=codes[i].rawValue||'';
-        var dec=decodeSerial(raw,$('sBrand').value);
+        var dec=decodeSerial(raw,brandVal);
         if(dec){
-          $('sNum').value=dec.serial;
-          $('scanStatus').textContent='Barcode read: '+dec.serial;
-          $('scanSub').textContent='Decoded '+dec.brand+' ('+MONTHS[dec.month]+' '+dec.year+').';
-          applyDecoded(dec);
+          $('sNum').value=dec.serial;state.hcSerialInput=dec.serial;
+          setStatus('Barcode read: '+dec.serial,'Decoded '+dec.brand+' ('+MONTHS[dec.month]+' '+dec.year+').',prep.thumbUrl);
+          applyDecoded(dec,isHc);
           return true;
         }
       }
-      $('scanStatus').textContent='Reading sticker text on your phone...';
-      $('scanSub').textContent='First scan downloads the local reader (~2 sec).';
+      setStatus('Reading sticker text on your device...','First scan downloads the local reader (~2 sec).',prep.thumbUrl);
       return loadTesseract().then(function(T){
-        return T.recognize(prep.canvas,'eng',{logger:function(m){if(m.status==='recognizing text'&&m.progress){$('scanStatus').textContent='Reading sticker... '+Math.round(m.progress*100)+'%';}}});
+        return T.recognize(prep.canvas,'eng',{logger:function(m){if(m.status==='recognizing text'&&m.progress){setStatus('Reading sticker... '+Math.round(m.progress*100)+'%','Nothing is uploaded.');}}});
       }).then(function(out){
         var parsed=parseOcrText(out&&out.data?out.data.text:'');
-        if(parsed.brand&&parsed.brand!=='auto'){$('sBrand').value=parsed.brand;}
-        if(parsed.serial){$('sNum').value=parsed.serial;}
+        if(parsed.brand&&parsed.brand!=='auto'){$('sBrand').value=parsed.brand;state.hcSerialBrand=parsed.brand;}
+        if(parsed.serial){$('sNum').value=parsed.serial;state.hcSerialInput=parsed.serial;}
         if(parsed.decoded){
-          $('scanStatus').textContent='Read serial: '+parsed.decoded.serial;
-          $('scanSub').textContent='Detected '+parsed.decoded.brand+'. Edit below if a character looks off.';
-          applyDecoded(parsed.decoded);
+          setStatus('Read serial: '+parsed.decoded.serial,'Detected '+parsed.decoded.brand+'. Edit below if a character looks off.',prep.thumbUrl);
+          applyDecoded(parsed.decoded,isHc);
         }else{
-          $('scanStatus').textContent='Could not read the serial clearly';
-          $('scanSub').textContent='Try again with your phone flash on, or type the serial below.';
-          $('sNum').focus();
+          setStatus('Could not read the serial clearly','Try again with your phone flash on, or type the serial below.',prep.thumbUrl);
+          if(isHc){renderHomeCheck();if($('hcSerialInput'))$('hcSerialInput').focus();}else{$('sNum').focus();}
         }
       });
     });
   }).catch(function(){
-    $('scanStatus').textContent='Photo reader unavailable right now';
-    $('scanSub').textContent='Type the serial number from your sticker below for instant decoding.';
-    $('sNum').focus();
+    setStatus('Photo reader unavailable right now','Type the serial number from your sticker below for instant decoding.');
+    if(isHc){if($('hcSerialInput'))$('hcSerialInput').focus();}else{$('sNum').focus();}
   });
 }
-function runSampleSticker(){
+function runSampleSticker(fromHc){
   var c=document.createElement('canvas');c.width=420;c.height=280;var x=c.getContext('2d');
   x.fillStyle='#D8DCDF';x.fillRect(0,0,420,280);x.strokeStyle='#10161C';x.lineWidth=6;x.strokeRect(10,10,400,260);
   x.fillStyle='#10161C';x.font='bold 34px Arial';x.fillText('RHEEM  PROG50-38N',26,64);
   x.font='bold 28px monospace';x.fillText('SERIAL: 0314A28914',26,126);
   x.font='22px monospace';x.fillText('50 GAL   38,000 BTU/H',26,174);x.fillText('NATURAL GAS   120V',26,210);
   x.font='18px Arial';x.fillText('Sample rating sticker',26,248);
+  var url=c.toDataURL('image/png');
   $('scanPreviewBox').hidden=false;
-  $('scanThumb').src=c.toDataURL('image/png');
+  $('scanThumb').src=url;
   $('scanStatus').textContent='Sample sticker read: 0314A28914';
   $('scanSub').textContent='Detected Rheem · Try your own sticker with the camera button above.';
   $('sBrand').value='rheem';$('sNum').value='0314A28914';$('serialErr').hidden=true;
+  state.hcSerialBrand='rheem';state.hcSerialInput='0314A28914';state.hcSerialErr='';
+  state.hcScanPreview={thumb:url,status:'Sample sticker read: 0314A28914',sub:'Detected Rheem / Ruud · Made March 2014'};
   var dec=decodeSerial('0314A28914','rheem');
-  if(dec)applyDecoded(dec);
+  if(dec)applyDecoded(dec,!!fromHc);
 }
 
 /* ---------- quote check ---------- */
@@ -1418,33 +1750,26 @@ $('temp').addEventListener('input',setTemp);
 $('valveBtn').addEventListener('click',function(){valve=!valve;if(valve&&+$('temp').value<140){$('temp').value='140';}this.setAttribute('aria-pressed',valve?'true':'false');this.textContent=valve?'Remove the mixing valve':'Add a safe mixing valve';setTemp();});
 $('safetyQuoteBtn').addEventListener('click',function(){hist=[];cur='what';ans={what:'Safe hot water upgrade (new unit + mixing valve)'};show('owner');jumpTo('quotes','#flow');});
 $('moreReasonsBtn').addEventListener('click',function(){var list=$('reasonsList');var open=list.classList.toggle('all');this.textContent=open?'Show fewer reasons':'Show all 10 reasons';});
-$('heroForm').addEventListener('submit',function(e){e.preventDefault();if(setZip($('heroZip').value,$('heroZipErr'))){jumpTo('check','#check .hc-res');}else{$('heroZip').focus();}});
+$('heroForm').addEventListener('submit',function(e){e.preventDefault();if(setZip($('heroZip').value,$('heroZipErr'))){jumpTo('check','#hcCard');}else{$('heroZip').focus();}});
 $('heroZip').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length===5){$('heroZipErr').hidden=true;}});
 $('heroUrgentBtn').addEventListener('click',function(){openCallbackModal(true);});
-$('resQuotes').addEventListener('click',function(){hist=[];cur='what';ans={what:state.syms.leak?'Leaking':'Old unit',type:$('htype').value==='tankless'?'Tankless':'Tank'};if(state.ageText){ans.age=state.ageText;}show('owner',false);});
-['resCbBtn','resCbBtn2','scanCbBtn','urgentBtn','mobCbBtn','intentCbBtn'].forEach(function(id){var el=$(id);if(el)el.addEventListener('click',function(){openCallbackModal(true);});});
+['scanCbBtn','urgentBtn','mobCbBtn','intentCbBtn'].forEach(function(id){var el=$(id);if(el)el.addEventListener('click',function(){openCallbackModal(true);});});
 $('zipEditBtn').addEventListener('click',function(){var b=$('zipBox');b.hidden=!b.hidden;if(!b.hidden){$('zip').focus();$('zip').select();}});
-$('hcAgePills').addEventListener('click',function(e){var b=e.target.closest('[data-age-val]');if(!b)return;state.decodedAge=null;state.decodedLabel='';state.ageVal=b.getAttribute('data-age-val');state.ageText=state.ageVal?b.textContent:'';var all=this.children;for(var i=0;i<all.length;i++){all[i].setAttribute('aria-pressed',all[i]===b?'true':'false');}check();});
-$('hcSymPills').addEventListener('click',function(e){var b=e.target.closest('[data-sym]');if(!b)return;var k=b.getAttribute('data-sym');state.syms[k]=!state.syms[k];b.setAttribute('aria-pressed',state.syms[k]?'true':'false');check();});
-$('toggleEmailBtn').addEventListener('click',function(){state.emailOpen=!state.emailOpen;$('emailPanel').hidden=!state.emailOpen;if(state.emailOpen){$('reportEmail').focus();}});
-$('scanRemindBtn').addEventListener('click',function(){state.emailOpen=true;$('emailPanel').hidden=false;jumpTo('check','#emailPanel');setTimeout(function(){$('reportEmail').focus();},300);});
-$('checkForm').addEventListener('submit',function(e){e.preventDefault();});
-$('zip').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length===5){setZip(this.value,$('zipErr'));}});
-$('zip').addEventListener('change',function(){setZip(this.value,$('zipErr'));});
-$('built').addEventListener('input',function(){state.builtEdited=true;check();});
-$('htype').addEventListener('change',check);
-$('reportForm').addEventListener('submit',function(e){e.preventDefault();capture('report');});
-$('remindBtn').addEventListener('click',function(){capture('remind');});
+$('scanRemindBtn').addEventListener('click',function(){state.hcView='check_result';state.sym='none';state.resultTab='remind';state.hcSubmitted=null;state.hcFormErr='';check();jumpTo('check','#hcCard');setTimeout(function(){if($('hcMainInput'))$('hcMainInput').focus();},300);});
+$('zip').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length===5&&setZip(this.value,$('zipErr'))){$('zipBox').hidden=true;}});
+$('zip').addEventListener('change',function(){if(setZip(this.value,$('zipErr'))){$('zipBox').hidden=true;}});
+$('zip').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(setZip(this.value,$('zipErr'))){$('zipBox').hidden=true;}}});
+$('hcCamInput').addEventListener('change',function(){if(this.files&&this.files[0]){scanImageFile(this.files[0],'hc');this.value='';}});
 
 /* Camera + serial form events */
-$('camInput').addEventListener('change',function(){if(this.files&&this.files[0]){scanImageFile(this.files[0]);this.value='';}});
-$('sampleScanBtn').addEventListener('click',runSampleSticker);
+$('camInput').addEventListener('change',function(){if(this.files&&this.files[0]){scanImageFile(this.files[0],'scan');this.value='';}});
+$('sampleScanBtn').addEventListener('click',function(){runSampleSticker(false);});
 $('serialForm').addEventListener('submit',function(e){
   e.preventDefault();
   var dec=decodeSerial($('sNum').value,$('sBrand').value);
   if(!dec){$('serialErr').hidden=false;$('serialErr').textContent='Could not match that format. Pick your brand above or type a date like 03/2014.';$('sNum').focus();return;}
   $('serialErr').hidden=true;
-  applyDecoded(dec);
+  applyDecoded(dec,false);
 });
 
 $('quoteForm').addEventListener('submit',function(e){e.preventDefault();});
@@ -1473,7 +1798,7 @@ $('cbForm').addEventListener('submit',function(e){
 $('cbCloseBtn').addEventListener('click',closeCallbackModal);
 $('cbDoneClose').addEventListener('click',closeCallbackModal);
 $('cbModal').addEventListener('click',function(e){if(e.target===this)closeCallbackModal();});
-$('cbGoEmail').addEventListener('click',function(){closeCallbackModal();state.emailOpen=true;$('emailPanel').hidden=false;jumpTo('check','#emailPanel');});
+$('cbGoEmail').addEventListener('click',function(){closeCallbackModal();state.hcView='plan';state.hcSubmitted=null;state.hcFormErr='';check();jumpTo('check','#hcCard');setTimeout(function(){if($('hcMainInput'))$('hcMainInput').focus();},300);});
 $('cbCopyBtn').addEventListener('click',function(){
   var btn=this;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('(555) 010-0142').then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1800);}).catch(function(){});}
